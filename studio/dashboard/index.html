@@ -49,6 +49,7 @@
   .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #2C2C2E; }
   .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .thumb video { object-fit: contain; background: #000; }
+  .thumb video.preview { object-fit: cover; pointer-events: none; }
   .thumb .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
                   color: #AEAEB2; font-size: 13px; text-align: center; padding: 4px; }
   .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 28px;
@@ -414,20 +415,31 @@ async function renderDetail(id) {
   loadPosters(video, main);
 }
 
-/// The clips' small pictures (Posters/<clip file>.jpg), shown before a clip is loaded.
+/// The clips' small pictures (Posters/<clip file>.jpg), shown before a clip is loaded. A clip without
+/// one (videos made before ADR 63) shows its first kept frame: the browser reads only the start of the file.
 async function loadPosters(video, main) {
   const clips = video.project.clips || [];
-  const paths = clips.map((c) => `${POSTERS}/${c.fileName}.jpg`);
-  const names = paths.filter((p) => video.files[p]).map((p) => fileRecordName(video.id, p, 0));
-  if (!names.length) return;
+  const names = clips.map((clip) => {
+    const poster = `${POSTERS}/${clip.fileName}.jpg`;
+    if (video.files[poster]) return fileRecordName(video.id, poster, 0);
+    const file = video.files[clip.fileName];
+    return file && parts(file) === 1 ? fileRecordName(video.id, clip.fileName, 0) : null;
+  });
+  if (!names.some(Boolean)) return;
   try {
-    const urls = await fetchAssetURLs(names);
+    const urls = await fetchAssetURLs(names.filter(Boolean));
     clips.forEach((clip, index) => {
-      const url = urls[fileRecordName(video.id, paths[index], 0)];
+      const url = names[index] && urls[names[index]];
       const element = main.querySelector(`.clip .thumb[data-clip="${index}"]`);
       if (!url || !element || element.classList.contains("playing")) return;
-      element.querySelector(".empty").remove();
-      element.insertAdjacentHTML("afterbegin", `<img src="${escapeHTML(url)}" alt="" loading="lazy">`);
+      element.querySelector(".empty")?.remove();
+      if (names[index].includes(`~${POSTERS}~`)) {
+        element.insertAdjacentHTML("afterbegin", `<img src="${escapeHTML(url)}" alt="" loading="lazy">`);
+      } else {
+        const start = clip.keptRanges && clip.keptRanges.length ? clip.keptRanges[0].start : 0;
+        element.insertAdjacentHTML("afterbegin",
+          `<video class="preview" muted playsinline preload="metadata" src="${escapeHTML(url)}#t=${Math.max(start, 0.1)}"></video>`);
+      }
     });
   } catch (error) {
     console.warn("Posters", error);
@@ -441,6 +453,7 @@ async function playClip(video, clip, element) {
   element.classList.add("playing");
   element.insertAdjacentHTML("beforeend", `<div class="spinner"></div>${count > 1 ? `<div class="progress"><div></div></div>` : ""}`);
   element.querySelector(".play")?.remove();
+  element.querySelector("video.preview")?.remove();
   try {
     const names = Array.from({ length: count }, (_, part) => fileRecordName(video.id, clip.fileName, part));
     const urls = await fetchAssetURLs(names);
@@ -486,6 +499,7 @@ async function playClip(video, clip, element) {
 function showClipError(element, text) {
   const empty = element.querySelector(".empty") || element.appendChild(Object.assign(document.createElement("div"), { className: "empty" }));
   element.querySelector("img")?.remove();
+  element.querySelector("video.preview")?.remove();
   empty.textContent = text;
 }
 
