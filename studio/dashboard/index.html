@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Emdalex Studio — Dashboard</title>
+<link rel="apple-touch-icon" href="/studio/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/studio/icon.png">
+<style>
+  :root {
+    color-scheme: light dark;
+    --red: #C8261C; --link: #B3261E; --meta: #6C6C70;
+    --bg: #FFFFFF; --card: #F2F2F7; --line: rgba(128,128,128,.3); --text: #1C1C1E;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --link: #FF6B5E; --meta: #AEAEB2; --bg: #000000; --card: #1C1C1E; --text: #F2F2F7; }
+  }
+  * { box-sizing: border-box; }
+  body { font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; background: var(--bg); color: var(--text); }
+  a { color: var(--link); }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  header img { width: 48px; height: 48px; flex: none; }
+  header h1 { font-size: 24px; margin: 0; flex: 1; }
+  header .sub { display: block; font-size: 15px; font-weight: 400; color: var(--meta); }
+  .notice { padding: 16px 20px; border-radius: 16px; background: var(--card); margin: 16px 0; }
+  .notice strong { display: block; margin-bottom: 4px; }
+  .error { border-left: 4px solid var(--red); }
+  .muted { color: var(--meta); font-size: 15px; }
+  [hidden] { display: none !important; }
+  #apple-sign-in-button { margin-top: 12px; min-height: 40px; }
+  #apple-sign-out-button { min-height: 32px; }
+
+  .toolbar { display: flex; align-items: center; gap: 12px; margin: 8px 0 12px; }
+  .toolbar .count { flex: 1; color: var(--meta); font-size: 15px; }
+  button.plain { font: inherit; font-size: 15px; color: var(--link); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+
+  .rows { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 16px; background: var(--card);
+         color: inherit; text-decoration: none; }
+  .row:hover { outline: 2px solid var(--line); }
+  .row .thumb { width: 160px; flex: none; }
+  .row .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .info { min-width: 0; flex: 1; }
+  .row .meta, .meta { color: var(--meta); font-size: 15px; }
+  .row .chev { color: var(--meta); font-size: 24px; padding-right: 8px; }
+
+  .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #2C2C2E; }
+  .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb video { object-fit: contain; background: #000; }
+  .thumb video.preview { object-fit: cover; pointer-events: none; }
+  .thumb .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                  color: #AEAEB2; font-size: 13px; text-align: center; padding: 4px; }
+  .play { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 28px;
+          background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  .play::after { content: ""; margin-left: 5px; border-style: solid; border-width: 12px 0 12px 20px;
+                 border-color: transparent transparent transparent #fff; }
+  .spinner { position: absolute; left: 50%; top: 50%; width: 32px; height: 32px; margin: -16px 0 0 -16px;
+             border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .progress { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); }
+  .progress div { height: 100%; width: 0; border-radius: 2px; background: #fff; }
+
+  .back { display: inline-block; margin-bottom: 12px; font-size: 17px; text-decoration: none; }
+  .detail h2 { font-size: 24px; margin: 16px 0 4px; word-break: break-word; }
+  .detail .cover { max-width: 640px; }
+  .description { white-space: pre-wrap; margin: 12px 0; }
+  dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 16px 0; font-size: 15px; }
+  dl.facts dt { color: var(--meta); }
+  dl.facts dd { margin: 0; word-break: break-word; }
+  h3 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--meta); margin: 24px 0 8px; }
+  .clips { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .clip { background: var(--card); border-radius: 16px; padding: 8px; }
+  .clip .thumb { cursor: pointer; }
+  .clip .thumb.playing { cursor: default; }
+  .clip .line { display: flex; gap: 8px; margin: 8px 4px 0; font-size: 15px; }
+  .clip .line .n { font-weight: 600; }
+  .clip .line .meta { flex: 1; text-align: right; }
+  .clip .text { margin: 4px 4px 0; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+  .clip .tags { margin: 4px 4px 0; font-size: 13px; color: var(--meta); }
+  .clip .note { margin: 4px 4px 0; font-size: 13px; color: var(--meta); }
+
+  @media (max-width: 560px) {
+    .row .thumb { width: 112px; }
+    .row .chev { display: none; }
+    dl.facts { grid-template-columns: 1fr; gap: 0; }
+    dl.facts dd { margin-bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <img src="/studio/icon.png" width="48" height="48" alt="">
+  <h1>Emdalex Studio <span class="sub">Your videos in iCloud</span></h1>
+  <div id="apple-sign-out-button" hidden></div>
+</header>
+
+<div id="setup" class="notice error" hidden>
+  <strong>The dashboard is not set up yet.</strong>
+  The iCloud API token is missing on this page.
+</div>
+
+<div id="signin" class="notice" hidden>
+  <strong>Sign in with your Apple Account</strong>
+  Use the same Apple Account as iCloud on your iPhone. The page shows the videos Emdalex Studio keeps in your iCloud. It only shows them: nothing is changed or deleted.
+  <div id="apple-sign-in-button"></div>
+</div>
+
+<div id="status" class="notice" hidden></div>
+
+<main id="list" hidden>
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <button class="plain" id="reload" type="button">Refresh</button>
+  </div>
+  <div class="rows" id="rows"></div>
+</main>
+
+<main id="detail" class="detail" hidden></main>
+
+<script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script>
+<script>
+"use strict";
+
+// CloudKit Console → iCloud.com.emdalex.studio → Tokens & Keys → API Token (allowed origin emdalex.com).
+const API_TOKEN = "45d2c2fa39e828509bbe84e1841b9c947911b5ab6d816b7013c9b8fea1b0dd4d";
+const CONTAINER_ID = "iCloud.com.emdalex.studio";
+// Production for App Store / TestFlight builds; ?env=development for builds run from Xcode.
+const ENVIRONMENT = new URLSearchParams(location.search).get("env") === "development" ? "development" : "production";
+
+// Same as the iOS app (CloudKitVideoBackend, CloudFileSync, ProjectStore)
+const VIDEOS_ZONE = { zoneName: "Videos" };
+const FILES_ZONE = { zoneName: "VideoFiles" };
+const THUMBNAIL = "thumbnail.jpg";
+const POSTERS = "Posters";
+
+const TRANSITIONS = {
+  cut: "Cut", crossDissolve: "Dissolve", fadeBlack: "Fade to black", fadeWhite: "Fade to white",
+  slide: "Slide", push: "Push", wipe: "Wipe", zoom: "Zoom", spin: "Spin", mist: "Mist",
+  whipPan: "Whip pan", lightLeak: "Light leak", circle: "Circle", ripple: "Ripple", swirl: "Swirl",
+  burn: "Burn", morph: "Morph", glitch: "Glitch"
+};
+
+const $ = (id) => document.getElementById(id);
+let database = null;
+let videos = [];          // newest edit first
+let thumbURLs = {};       // video id → download URL of thumbnail.jpg
+
+// MARK: Formatting
+
+function escapeHTML(text) {
+  return String(text ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/// "5:09", "1:05:09" — like StreamDuration in the app.
+function duration(seconds) {
+  const total = Math.max(0, Math.round(seconds || 0));
+  const h = Math.floor(total / 3600), m = Math.floor(total / 60) % 60, s = total % 60;
+  const ss = String(s).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
+}
+
+function seconds(value) { return `${(Math.round(value * 10) / 10).toFixed(1)} s`; }
+
+function size(bytes) {
+  if (!bytes) return "0 KB";
+  const units = ["KB", "MB", "GB"];
+  let value = bytes / 1024, unit = 0;
+  while (value >= 1000 && unit < units.length - 1) { value /= 1024; unit++; }
+  return `${value < 10 ? value.toFixed(1) : Math.round(value)} ${units[unit]}`;
+}
+
+/// "11:07, 18 Nov" (this year) or "11:07, 18 Nov 2025" — like rowDateFormat in the app.
+function date(value) {
+  if (value == null) return "";
+  const d = new Date(value);
+  if (isNaN(d)) return "";
+  const time = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+  const day = d.toLocaleDateString("en-GB", { day: "numeric", month: "short",
+    year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
+  return `${time}, ${day}`;
+}
+
+function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
+
+// MARK: Records
+
+function bytesToJSON(base64) {
+  if (!base64) return null;
+  try {
+    const raw = atob(base64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) {
+    console.warn("Not JSON", e);
+    return null;
+  }
+}
+
+/// A `Video` record → { id, name, editedAt, project (project.json), files (path → CloudFile) }.
+function videoFromRecord(record) {
+  const f = record.fields || {};
+  const project = bytesToJSON(f.manifest && f.manifest.value);
+  if (!project) return null;
+  const files = {};
+  for (const file of bytesToJSON(f.files && f.files.value) || []) files[file.path] = file;
+  return {
+    id: record.recordName,
+    name: (f.name && f.name.value) || project.name || "",
+    editedAt: (f.editedAt && f.editedAt.value) || (record.modified && record.modified.timestamp),
+    project,
+    files
+  };
+}
+
+/// Like CloudFileSync.recordName.
+function fileRecordName(videoID, path, part) {
+  return `${videoID}~${path.replace(/\//g, "~")}~p${part}`;
+}
+
+function parts(file) { return Math.max(1, Math.ceil((file.size || 0) / (100 * 1024 * 1024))); }
+
+function assetURL(record, fileName) {
+  const asset = record && record.fields && record.fields.asset && record.fields.asset.value;
+  if (!asset || !asset.downloadURL) return null;
+  return asset.downloadURL.replace("${f}", encodeURIComponent(fileName));
+}
+
+/// Download URLs of files (part 0 unless given): record name → URL. Missing files are left out.
+async function fetchAssetURLs(names) {
+  const result = {};
+  for (let i = 0; i < names.length; i += 100) {
+    const chunk = names.slice(i, i + 100);
+    const response = await database.fetchRecords(chunk, { zoneID: FILES_ZONE, desiredKeys: ["asset"] });
+    if (response.hasErrors && !response.records) throw response.errors[0];
+    for (const record of response.records || []) {
+      if (record.serverErrorCode) continue;
+      const name = record.recordName;
+      const fileName = name.split("~").slice(-2, -1)[0] || "file";
+      const url = assetURL(record, fileName);
+      if (url) result[name] = url;
+    }
+  }
+  return result;
+}
+
+async function loadVideos() {
+  const records = [];
+  let syncToken = null, more = true;
+  while (more) {
+    const response = await database.fetchRecordZoneChanges({ zoneID: VIDEOS_ZONE, syncToken, resultsLimit: 200 });
+    if (response.hasErrors) throw response.errors[0];
+    const zone = response.zones && response.zones[0];
+    if (!zone) break;
+    records.push(...(zone.records || []).filter((r) => !r.deleted && r.recordType === "Video"));
+    syncToken = zone.syncToken;
+    more = !!zone.moreComing && !!syncToken;
+  }
+  return records.map(videoFromRecord).filter(Boolean)
+    .sort((a, b) => (b.editedAt || 0) - (a.editedAt || 0));
+}
+
+// MARK: List
+
+function totalSize(video) {
+  return Object.values(video.files).reduce((sum, f) => sum + (f.size || 0), 0);
+}
+
+/// Length of the created video with the transitions, like VideoProject.assembledDuration.
+function assembledDuration(project) {
+  const lengths = (project.clips || []).map((c) => c.duration || 0);
+  const settings = project.settings || {};
+  const transition = settings.transition === "cut" ? 0 : (settings.transitionDuration ?? 0.5);
+  let total = lengths.reduce((a, b) => a + b, 0);
+  for (let i = 1; i < lengths.length; i++) {
+    total -= Math.min(transition, lengths[i - 1] / 2, lengths[i] / 2);
+  }
+  return Math.max(0, total);
+}
+
+function metaLine(video) {
+  const clips = (video.project.clips || []).length;
+  const parts = [plural(clips, "clip", "clips")];
+  if (clips) parts.push(duration(assembledDuration(video.project)));
+  const bytes = totalSize(video);
+  if (bytes) parts.push(`${size(bytes)} in iCloud`);
+  return parts.join(" · ");
+}
+
+function thumbHTML(url, emptyText) {
+  return url ? `<img src="${escapeHTML(url)}" alt="" loading="lazy">`
+             : `<div class="empty">${escapeHTML(emptyText)}</div>`;
+}
+
+function renderList() {
+  $("count").textContent = videos.length ? plural(videos.length, "video", "videos") : "";
+  $("rows").innerHTML = videos.length ? videos.map((v) => `
+    <a class="row" href="#video=${encodeURIComponent(v.id)}">
+      <div class="thumb">${thumbHTML(thumbURLs[v.id], "No thumbnail")}</div>
+      <div class="info">
+        <div class="title">${escapeHTML(v.name || "Untitled video")}</div>
+        <div class="meta">${escapeHTML(metaLine(v))}</div>
+        <div class="meta">Edited ${escapeHTML(date(v.editedAt))}</div>
+      </div>
+      <span class="chev">›</span>
+    </a>`).join("")
+    : `<div class="notice"><strong>No videos in iCloud yet.</strong>Turn on Settings → iCloud → Use iCloud in Emdalex Studio on your iPhone. Videos appear here once iCloud has them.</div>`;
+}
+
+async function refresh() {
+  showStatus("Loading your videos…");
+  try {
+    videos = await loadVideos();
+    const names = videos.filter((v) => v.files[THUMBNAIL]).map((v) => fileRecordName(v.id, THUMBNAIL, 0));
+    const urls = names.length ? await fetchAssetURLs(names) : {};
+    thumbURLs = {};
+    for (const v of videos) thumbURLs[v.id] = urls[fileRecordName(v.id, THUMBNAIL, 0)] || null;
+    showStatus(null);
+    route();
+  } catch (error) {
+    if (isZoneMissing(error)) {
+      videos = [];
+      showStatus(null);
+      route();
+      return;
+    }
+    showError("Could not load the videos.", error);
+  }
+}
+
+function isZoneMissing(error) {
+  return error && (error.serverErrorCode === "ZONE_NOT_FOUND" || /zone.*not.*found/i.test(error.reason || ""));
+}
+
+// MARK: Details
+
+function soundLine(sound) {
+  if (!sound) return null;
+  const parts = [];
+  if (sound.music) parts.push(`Music: ${sound.music.title || "track"}`);
+  const voices = (sound.voices || []).length;
+  if (voices) parts.push(plural(voices, "voiceover", "voiceovers"));
+  return parts.length ? parts.join(" · ") : null;
+}
+
+function clipNote(clip) {
+  const notes = [];
+  const fileLength = clip.fileDuration;
+  if (fileLength && Math.abs(fileLength - clip.duration) > 0.05) {
+    notes.push(`Trimmed: ${seconds(clip.duration)} of ${seconds(fileLength)}. Here the whole file plays, from the start of the kept part.`);
+  }
+  return notes.join(" ");
+}
+
+function tagsLine(clip) {
+  const tags = (clip.tags || []).slice().sort((a, b) => a.at - b.at);
+  return tags.length ? tags.map((t) => `${seconds(t.at)}: ${t.text}`).join(" · ") : "";
+}
+
+async function renderDetail(id) {
+  const video = videos.find((v) => v.id === id);
+  const main = $("detail");
+  if (!video) {
+    main.innerHTML = `<a class="back" href="#">‹ Videos</a><div class="notice">This video is not in iCloud.</div>`;
+    return;
+  }
+  const p = video.project;
+  const clips = p.clips || [];
+  const settings = p.settings || {};
+  const transition = settings.transition === "cut" ? "Cut"
+    : `${TRANSITIONS[settings.transition] || settings.transition || "Dissolve"} · ${settings.transitionDuration ?? 0.5} s`;
+  const facts = [
+    ["Clips", clips.length ? `${clips.length} · ${duration(assembledDuration(p))}` : "No clips yet"],
+    ["Transition", clips.length > 1 ? transition : null],
+    ["Frame rate", settings.keepsOriginalFrameRate === false ? `${settings.frameRate} fps` : null],
+    ["Sound", soundLine(p.sound)],
+    ["In iCloud", totalSize(video) ? size(totalSize(video)) : null],
+    ["Created", date(p.createdAt)],
+    ["Edited", date(video.editedAt)]
+  ].filter(([, value]) => value);
+  const youTube = p.youTube && (p.youTube.url || `https://youtu.be/${p.youTube.videoID}`);
+
+  main.innerHTML = `
+    <a class="back" href="#">‹ Videos</a>
+    <div class="thumb cover">${thumbHTML(thumbURLs[id], "No thumbnail")}</div>
+    <h2>${escapeHTML(video.name || "Untitled video")}</h2>
+    ${p.videoDescription ? `<div class="description">${escapeHTML(p.videoDescription)}</div>` : ""}
+    <dl class="facts">
+      ${facts.map(([k, v]) => `<dt>${escapeHTML(k)}</dt><dd>${escapeHTML(v)}</dd>`).join("")}
+      ${youTube ? `<dt>YouTube</dt><dd><a href="${escapeHTML(youTube)}" target="_blank" rel="noopener">Video on YouTube</a></dd>` : ""}
+    </dl>
+    ${clips.length ? `<h3>Clips</h3><div class="clips">${clips.map((clip, index) => {
+      const file = video.files[clip.fileName];
+      const note = file ? clipNote(clip) : "This clip is only on the iPhone: iCloud does not have it yet.";
+      return `
+      <div class="clip">
+        <div class="thumb" data-clip="${index}">
+          <div class="empty">${file ? "" : "Not in iCloud"}</div>
+          ${file ? `<div class="play"></div>` : ""}
+        </div>
+        <div class="line"><span class="n">${index + 1}</span><span class="meta">${escapeHTML(duration(clip.duration))}${file ? ` · ${escapeHTML(size(file.size))}` : ""}</span></div>
+        ${clip.clipDescription ? `<div class="text">${escapeHTML(clip.clipDescription)}</div>` : ""}
+        ${tagsLine(clip) ? `<div class="tags">🏷 ${escapeHTML(tagsLine(clip))}</div>` : ""}
+        ${note ? `<div class="note">${escapeHTML(note)}</div>` : ""}
+      </div>`;
+    }).join("")}</div>` : ""}`;
+
+  for (const element of main.querySelectorAll(".clip .thumb")) {
+    const clip = clips[Number(element.dataset.clip)];
+    if (video.files[clip.fileName]) element.addEventListener("click", () => playClip(video, clip, element), { once: true });
+  }
+  loadPosters(video, main);
+}
+
+/// The clips' small pictures (Posters/<clip file>.jpg), shown before a clip is loaded. A clip without
+/// one (videos made before ADR 63) shows its first kept frame: the browser reads only the start of the file.
+async function loadPosters(video, main) {
+  const clips = video.project.clips || [];
+  const names = clips.map((clip) => {
+    const poster = `${POSTERS}/${clip.fileName}.jpg`;
+    if (video.files[poster]) return fileRecordName(video.id, poster, 0);
+    const file = video.files[clip.fileName];
+    return file && parts(file) === 1 ? fileRecordName(video.id, clip.fileName, 0) : null;
+  });
+  if (!names.some(Boolean)) return;
+  try {
+    const urls = await fetchAssetURLs(names.filter(Boolean));
+    clips.forEach((clip, index) => {
+      const url = names[index] && urls[names[index]];
+      const element = main.querySelector(`.clip .thumb[data-clip="${index}"]`);
+      if (!url || !element || element.classList.contains("playing")) return;
+      element.querySelector(".empty")?.remove();
+      if (names[index].includes(`~${POSTERS}~`)) {
+        element.insertAdjacentHTML("afterbegin", `<img src="${escapeHTML(url)}" alt="" loading="lazy">`);
+      } else {
+        const start = clip.keptRanges && clip.keptRanges.length ? clip.keptRanges[0].start : 0;
+        element.insertAdjacentHTML("afterbegin",
+          `<video class="preview" muted playsinline preload="metadata" src="${escapeHTML(url)}#t=${Math.max(start, 0.1)}"></video>`);
+      }
+    });
+  } catch (error) {
+    console.warn("Posters", error);
+  }
+}
+
+/// Loads the clip's file from iCloud only now (clips can be large) and plays it.
+async function playClip(video, clip, element) {
+  const file = video.files[clip.fileName];
+  const count = parts(file);
+  element.classList.add("playing");
+  element.insertAdjacentHTML("beforeend", `<div class="spinner"></div>${count > 1 ? `<div class="progress"><div></div></div>` : ""}`);
+  element.querySelector(".play")?.remove();
+  element.querySelector("video.preview")?.remove();
+  try {
+    const names = Array.from({ length: count }, (_, part) => fileRecordName(video.id, clip.fileName, part));
+    const urls = await fetchAssetURLs(names);
+    if (names.some((n) => !urls[n])) throw new Error("iCloud does not have all of this clip yet.");
+    let src;
+    if (count === 1) {
+      src = urls[names[0]];
+    } else {
+      // Sent in parts of 100 MB (CloudFileSync.partSize): put back together here
+      const bar = element.querySelector(".progress div");
+      const blobs = [];
+      for (let i = 0; i < count; i++) {
+        const response = await fetch(urls[names[i]]);
+        if (!response.ok) throw new Error(`Part ${i + 1} of ${count}: ${response.status}`);
+        blobs.push(await response.blob());
+        bar.style.width = `${Math.round((i + 1) / count * 100)}%`;
+      }
+      src = URL.createObjectURL(new Blob(blobs, { type: "video/quicktime" }));
+    }
+    const start = clip.keptRanges && clip.keptRanges.length ? clip.keptRanges[0].start : 0;
+    const player = document.createElement("video");
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "auto";
+    player.addEventListener("loadedmetadata", () => { if (start > 0) player.currentTime = start; }, { once: true });
+    player.addEventListener("canplay", () => element.querySelector(".spinner")?.remove(), { once: true });
+    player.addEventListener("error", () => {
+      element.querySelector(".spinner")?.remove();
+      showClipError(element, "This browser cannot play the clip (HEVC). Try Safari.");
+    }, { once: true });
+    player.src = src;
+    element.querySelector(".progress")?.remove();
+    element.appendChild(player);
+    player.play().catch(() => {});
+  } catch (error) {
+    console.error(error);
+    element.querySelector(".spinner")?.remove();
+    element.querySelector(".progress")?.remove();
+    showClipError(element, error.message || "Could not load the clip.");
+  }
+}
+
+function showClipError(element, text) {
+  const empty = element.querySelector(".empty") || element.appendChild(Object.assign(document.createElement("div"), { className: "empty" }));
+  element.querySelector("img")?.remove();
+  element.querySelector("video.preview")?.remove();
+  empty.textContent = text;
+}
+
+// MARK: Screens
+
+function route() {
+  const match = location.hash.match(/^#video=(.+)$/);
+  const signedIn = !!database;
+  $("list").hidden = !signedIn || !!match;
+  $("detail").hidden = !signedIn || !match;
+  if (!signedIn) return;
+  if (match) {
+    renderDetail(decodeURIComponent(match[1]));
+    window.scrollTo(0, 0);
+  } else {
+    renderList();
+  }
+}
+
+function showStatus(text) {
+  const box = $("status");
+  box.hidden = !text;
+  box.className = "notice";
+  box.textContent = text || "";
+}
+
+function showError(title, error) {
+  console.error(error);
+  const box = $("status");
+  box.hidden = false;
+  box.className = "notice error";
+  const reason = error && (error.reason || error.serverErrorCode || error.message) || "";
+  box.innerHTML = `<strong>${escapeHTML(title)}</strong><span class="muted">${escapeHTML(reason)}</span>`;
+}
+
+// MARK: Sign in
+
+function signedIn(container) {
+  database = container.privateCloudDatabase;
+  $("signin").hidden = true;
+  $("apple-sign-out-button").hidden = false;
+  refresh();
+  container.whenUserSignsOut().then(() => signedOut(container));
+}
+
+function signedOut(container) {
+  database = null;
+  videos = [];
+  thumbURLs = {};
+  $("signin").hidden = false;
+  $("apple-sign-out-button").hidden = true;
+  showStatus(null);
+  route();
+  container.whenUserSignsIn().then(() => signedIn(container)).catch(() => signedOut(container));
+}
+
+function start() {
+  if (!API_TOKEN || API_TOKEN.startsWith("PASTE_")) {
+    $("setup").hidden = false;
+    return;
+  }
+  if (!window.CloudKit) {
+    showError("Could not reach iCloud.", { message: "CloudKit JS did not load." });
+    return;
+  }
+  CloudKit.configure({
+    containers: [{
+      containerIdentifier: CONTAINER_ID,
+      apiTokenAuth: {
+        apiToken: API_TOKEN,
+        persist: true,
+        signInButton: { id: "apple-sign-in-button", theme: "black" },
+        signOutButton: { id: "apple-sign-out-button", theme: "black" }
+      },
+      environment: ENVIRONMENT
+    }]
+  });
+  const container = CloudKit.getDefaultContainer();
+  showStatus("Connecting to iCloud…");
+  container.setUpAuth().then((identity) => {
+    showStatus(null);
+    if (identity) signedIn(container); else signedOut(container);
+  }).catch((error) => showError("Could not connect to iCloud.", error));
+  $("reload").addEventListener("click", refresh);
+}
+
+window.addEventListener("hashchange", route);
+start();
+</script>
+</body>
+</html>
