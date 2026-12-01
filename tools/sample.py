@@ -28,7 +28,13 @@ import tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "studio" / "sample"
-SKIP = {"project.json", "assembled-new.mp4", ".DS_Store"}
+SKIP = {"project.json", "assembled-new.mp4", ".DS_Store",
+        # Keys of the clips as they are on the phone (the compressed clips differ: "Updated"),
+        # and the old Edit Video mark (ADR 55)
+        "assembled.edited", "assembled-clips.key", "assembled-picture.key", "assembled-edit.key",
+        "assembled-result.created"}
+RESULT_KEY = "assembled-result.key"
+EDIT = "assembled-edit.json"
 SAFE = re.compile(r"^[A-Za-z0-9._-]+$")
 MAX_TOTAL = 60 * 1024 * 1024   # the app downloads it on any network: keep it small
 VIDEO_EXT = {".mov", ".mp4", ".m4v"}
@@ -40,6 +46,37 @@ def safe_name(name: str) -> str:
     stem, dot, ext = name.rpartition(".")
     stem = re.sub(r"[^A-Za-z0-9_-]+", "-", stem if dot else name).strip("-") or "file"
     return f"{stem}.{ext}" if dot else stem
+
+
+def swift_json(value) -> str:
+    """JSON as the app's JSONEncoder with .sortedKeys writes it: no spaces, whole doubles
+    without ".0", "/" escaped."""
+    if isinstance(value, dict):
+        return "{" + ",".join(f"{swift_json(k)}:{swift_json(value[k])}" for k in sorted(value)) + "}"
+    if isinstance(value, list):
+        return "[" + ",".join(swift_json(v) for v in value) + "]"
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, float) and value.is_integer():
+        return str(int(value))
+    if isinstance(value, (int, float)):
+        return repr(value)
+    return json.dumps(value, ensure_ascii=False).replace("/", "\\/")
+
+
+def result_key(project: dict) -> str:
+    """`assembled-result.key` of a video without Edit Video edits (iOS `VideoEditStore.resultKey`):
+    without it the app counts the video's music as newer than the created video — In progress,
+    Edit Video "Edited", no SHARE ON YouTube (2026-12-01)."""
+    sound = project.get("sound") or {}
+    music = sound.get("music")
+    key = {"edit": {"ducksUnderVoice": True, "holds": [], "texts": [], "voiceVolume": 1, "voices": []},
+           "clipsVolume": sound.get("clipsVolume", 0.5),
+           "musicVolume": sound.get("musicVolume", 0.5) if music else 0}
+    if music:
+        key["music"] = {k: music[k] for k in ("duration", "fadesIn", "fadesOut", "fileName", "id", "loops", "title")
+                        if k in music}
+    return swift_json(key)
 
 
 def duration(path: Path) -> float:
@@ -133,6 +170,16 @@ def main() -> None:
             if not all(SAFE.match(part) for part in rel.split("/")):
                 sys.exit(f"Not a URL-safe path: {rel}")
             files.append((path, rel))
+
+        # The created video is current: the app must not show the sample as In progress
+        if (src / EDIT).exists():
+            if renames or not (src / RESULT_KEY).exists():
+                sys.exit("Edit Video edits: tap Create Video in the app, and keep the music file's name URL-safe.")
+        else:
+            files = [(p, r) for p, r in files if r != RESULT_KEY]
+            key_file = Path(tmp) / RESULT_KEY
+            key_file.write_text(result_key(project))
+            files.append((key_file, RESULT_KEY))
 
         total = sum(p.stat().st_size for p, _ in files)
         if total > MAX_TOTAL:
