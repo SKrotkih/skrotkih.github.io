@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Emdalex Gallery: rebuilds studio/gallery/gallery.json (read by the apps) and the credits page
-studio/gallery/index.html from the files in studio/gallery/. macOS only (uses sips and afinfo).
+studio/gallery/index.html from the files in studio/gallery/. macOS only (uses sips and afinfo; videos also ffmpeg / ffprobe).
 
 Layout:
   studio/gallery/images/<category>/<file>.jpg|jpeg|png   pictures (made <= 2560 px, JPEG)
   studio/gallery/images/<category>/thumbs/<file>.jpg     previews, 480 px wide (made by this script)
   studio/gallery/music/<category>/<file>.mp3|m4a         songs
+  studio/gallery/videos/<category>/<file>.mp4            short background videos (the app's template
+                                                         Preview plays one); keep them compact:
+                                                         H.264 720p, ~1.5 Mbit/s, faststart
+  studio/gallery/videos/<category>/thumbs/<file>.jpg     poster frames, 480 px wide (made by this script)
   <category>/_category.json   optional: {"title": "Toy Cars", "order": 3}
   <category>/credits.json     required for every file: {"<file>": {"title": "...", "author": "...",
                               "license": "CC0", "source": "https://..."}}
@@ -24,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent / "studio" / "gallery"
 ALLOWED_LICENSES = {"CC0", "Public Domain", "Emdalex"}
 IMAGE_EXT = {".jpg", ".jpeg", ".png"}
 MUSIC_EXT = {".mp3", ".m4a"}
+VIDEO_EXT = {".mp4", ".m4v", ".mov"}
 MAX_SIDE = 2560
 THUMB_WIDTH = 480
 
@@ -108,6 +113,35 @@ def build_music(folder):
     return items
 
 
+def video_info(path):
+    """(width, height, seconds) of the first video stream."""
+    out = run("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+              "stream=width,height:format=duration", "-of", "default=noprint_wrappers=1", str(path))
+    values = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
+    return int(values["width"]), int(values["height"]), round(float(values["duration"]), 1)
+
+
+def build_videos(folder):
+    info = credits(folder)
+    thumbs = folder / "thumbs"
+    thumbs.mkdir(exist_ok=True)
+    items = []
+    for file in sorted(p for p in folder.iterdir() if p.suffix.lower() in VIDEO_EXT):
+        meta = entry_meta(folder, file, info)
+        if meta is None:
+            continue
+        w, h, duration = video_info(file)
+        thumb = thumbs / (file.stem + ".jpg")
+        if not thumb.exists() or thumb.stat().st_mtime < file.stat().st_mtime:
+            run("ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", str(file), "-frames:v", "1",
+                "-vf", f"scale={THUMB_WIDTH}:-2", "-q:v", "4", str(thumb))
+        items.append({"id": f"{folder.name}/{file.stem}", "title": meta.get("title") or file.stem,
+                      "file": file.relative_to(ROOT).as_posix(), "thumb": thumb.relative_to(ROOT).as_posix(),
+                      "width": w, "height": h, "duration": duration,
+                      "author": meta.get("author"), "license": meta["license"], "source": meta.get("source")})
+    return items
+
+
 def build(kind, builder):
     base = ROOT / kind
     if not base.exists():
@@ -147,19 +181,22 @@ Everything here is free to use, also on YouTube: public domain (CC0) or made by 
 In the app: Images or Sounds → Add from Emdalex Gallery.</p>
 {section("Pictures", manifest["images"])}
 {section("Music", manifest["music"])}
+{section("Videos", manifest["videos"])}
 </body></html>
 """
 
 
 def main():
-    manifest = {"version": 1, "images": build("images", build_images), "music": build("music", build_music)}
+    manifest = {"version": 1, "images": build("images", build_images), "music": build("music", build_music),
+                "videos": build("videos", build_videos)}
     if errors:
         print("Not added (fix and run again):\n  " + "\n  ".join(errors), file=sys.stderr)
     (ROOT / "gallery.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     (ROOT / "index.html").write_text(credits_page(manifest))
     n_img = sum(len(c["items"]) for c in manifest["images"])
     n_mus = sum(len(c["items"]) for c in manifest["music"])
-    print(f"gallery.json: {n_img} pictures, {n_mus} songs")
+    n_vid = sum(len(c["items"]) for c in manifest["videos"])
+    print(f"gallery.json: {n_img} pictures, {n_mus} songs, {n_vid} videos")
     sys.exit(1 if errors else 0)
 
 
