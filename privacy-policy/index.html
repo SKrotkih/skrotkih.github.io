@@ -35,13 +35,13 @@
   <li>your e-mail address,</li>
   <li>an OAuth access token and refresh token for the YouTube channel you selected (your own channel, or a brand-account channel you manage).</li>
 </ul>
-<p><strong>Why:</strong> the name and picture are shown in the app’s side menu so you can see which account is signed in; the streams you create carry a short tag in the last line of their description — your name and an anonymous ID of your phone (a random identifier made by the app on first launch, not linked to the device hardware or your account) — so that members of a shared channel can tell whose stream is whose. The tag is stored on YouTube as part of the stream and is deleted together with it. The tokens let the app call the YouTube API on your behalf.</p>
+<p><strong>Why:</strong> the name and picture are shown on the app’s More tab so you can see which account is signed in; the streams you create carry a short tag in the last line of their description — your name and an anonymous ID of your phone (a random identifier made by the app on first launch, not linked to the device hardware or your account) — so that members of a shared channel can tell whose stream is whose. The tag is stored on YouTube as part of the stream and is deleted together with it. The tokens let the app call the YouTube API on your behalf.</p>
 <p><strong>Where:</strong> on iPhone, tokens are stored in the iOS Keychain on your device; on Android, they are managed by Google Play services on your device, and the app does not store them itself; name, e-mail and picture are kept in the app’s memory and local storage on your device only. Nothing is transmitted to us.</p>
 
 <h3>1.2 YouTube data (via the YouTube Data API)</h3>
 <p>The app uses <strong>YouTube API Services</strong> with the OAuth scope <code>https://www.googleapis.com/auth/youtube.force-ssl</code>. With it the app, acting as you:</p>
 <ul>
-  <li><strong>reads</strong> the list of live broadcasts on your channel — title, description, scheduled and actual start/end times, privacy status, thumbnail, status (scheduled, live, completed) — to show them on the app’s Scheduled, Ready, Live and Completed tabs;</li>
+  <li><strong>reads</strong> the list of live broadcasts on your channel — title, description, scheduled and actual start/end times, privacy status, thumbnail, status (scheduled, live, completed) — to show them on the app’s Scheduled, Live and Completed tabs;</li>
   <li><strong>creates</strong> live broadcasts and the associated live streams (the RTMP ingestion address your phone streams to) when you schedule or start a stream;</li>
   <li><strong>updates</strong> a broadcast’s title, description, start time and privacy status when you edit it;</li>
   <li><strong>starts and ends</strong> broadcasts (transitions to “live” and “complete”) when you go live or press Finish;</li>
@@ -86,7 +86,7 @@
 
 <h2>4. Data retention and deletion</h2>
 <ul>
-  <li><strong>On your device:</strong> tokens, profile details and cached thumbnails are removed when you sign out (side menu → Log Out) or delete the app; the app’s settings and the anonymous phone ID are removed when you delete the app.</li>
+  <li><strong>On your device:</strong> tokens, profile details and cached thumbnails are removed when you sign out (More → Log Out) or delete the app; the app’s settings and the anonymous phone ID are removed when you delete the app.</li>
   <li><strong>On YouTube:</strong> streams and recordings belong to your channel, not to the app. Delete them in the app or in <a href="https://studio.youtube.com">YouTube Studio</a>; deletion is performed in your YouTube account and is final.</li>
   <li><strong>With us:</strong> there is nothing to retain or delete, because we hold no data.</li>
   <li>Step-by-step instructions: <a href="/delete-data/">Delete your data</a>.</li>
@@ -95,7 +95,7 @@
 <h2>5. Your choices and controls</h2>
 <ul>
   <li><strong>Revoke the app’s access</strong> to your Google account at any time on the <a href="https://myaccount.google.com/permissions">Google account permissions page</a> (<a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>). The app then can no longer act on your channel or, for Emdalex Studio, see your Google Photos selections.</li>
-  <li><strong>Sign out</strong> in the app’s side menu to remove tokens and profile data from your device.</li>
+  <li><strong>Sign out</strong> on the app’s More tab to remove tokens and profile data from your device.</li>
   <li><strong>Camera, microphone, location and notification</strong> permissions can be changed at any time in iOS Settings → Emdalex Streams or in Android Settings → Apps → Emdalex Streams → Permissions. The app streams only while you have started a stream and only with camera and microphone access granted.</li>
   <li><strong>Privacy of your streams:</strong> new streams are <em>unlisted</em> by default; you choose private, unlisted or public for each stream.</li>
 </ul>

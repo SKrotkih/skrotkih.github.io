@@ -106,7 +106,7 @@
     </figure>
     The app needs this permission to create, start and stop streams on your channel. If the box is left empty, the sign-in does not finish: on iPhone the app shows <em>YouTube permissions</em> — tap <kbd>Grant</kbd> and tick the box; on Android the app asks you to sign in again — tap <kbd>Sign in with Google</kbd> and tick the box this time.</li>
 </ol>
-<p>The channel you are signed in to is shown at the top of the side menu (tap <kbd>☰</kbd> in the top-left corner). To switch to another channel, open the side menu, tap <kbd>Log Out</kbd> and sign in again, choosing the other channel in step 4.</p>
+<p>The channel you are signed in to is shown at the top of the <kbd>More</kbd> tab (the last one, <kbd>⋯</kbd>). To switch to another channel, open <kbd>More</kbd>, tap <kbd>Log Out</kbd> and sign in again, choosing the other channel in step 4.</p>
 <h3 id="sign-in-no-channel">No YouTube channel yet</h3>
 <p>If the Google account you signed in with has no YouTube channel, the app shows <strong>This Google account has no YouTube channel yet</strong> instead of the main screen. You are already signed in — nothing to repeat:</p>
 <ol>
@@ -119,16 +119,30 @@
 <div class="note">You stay signed in: next time the app opens straight on the main screen.</div>
 
 <h2 id="screen">The main screen</h2>
-<p>At the bottom there are four tabs — a stream moves through them from left to right:</p>
+<p>At the bottom there are five tabs: <strong>Scheduled</strong> · <strong>Live</strong> · <strong>Stream</strong> · <strong>Completed</strong> · <strong>More</strong>. A stream moves from Scheduled to Live to Completed.</p>
 <ul>
-  <li><strong>Scheduled</strong> — streams planned for later. The <kbd>+</kbd> button in the header creates a new one.</li>
-  <li><strong>Ready</strong> — streams that start within the next 15 minutes, with a countdown. A stream that was not started in time moves to <em>Expired</em> (red date); tap it to set a new time.</li>
+  <li id="ready"><strong>Scheduled</strong> — everything planned, in sections. The <kbd>+</kbd> button in the header creates a new stream.
+    <ul>
+      <li><strong>Ready to start</strong> (at the top) — streams that start within the next 15 minutes, with a countdown. They start by themselves at their time; tap your own to go live at once.</li>
+      <li><strong>Scheduled</strong> — streams further ahead. A stream moves up to <em>Ready to start</em> by itself 15 minutes before its start.</li>
+      <li><strong>Drafts</strong> — streams saved without a start time, kept only on this phone.</li>
+      <li><strong>Expired</strong> — your streams that were not started in time (red date); tap one to set a new time.</li>
+    </ul>
+    A number on the tab's icon shows streams in <em>Ready to start</em> you have not seen yet.</li>
   <li><strong>Live</strong> — streams on air right now, from this phone or any other phone signed in to the same channel.</li>
-  <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title or sort by date.</li>
+  <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: everything that starts a stream right now (<a href="#stream-tab">below</a>).</li>
+  <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title or sort by date. <kbd>⋯</kbd> in the header opens History, Favorites and Categories.</li>
+  <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, settings, this guide, templates and media (<a href="#more">below</a>).</li>
 </ul>
 <p>Your own streams are marked with a <strong>dot</strong> before the title: green for public, blue for unlisted, red for private. Only you can start, edit, finish or delete them; on a group channel you see the others' streams too, but cannot change them. To delete one of your streams, swipe its row to the left.</p>
-<p id="stream-tab">The round red <kbd>▶</kbd> button above the tabs opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now: <a href="#go-live"><kbd>Camera</kbd></a>, <a href="#from-file"><kbd>Video file</kbd></a>, <a href="#another-phone-camera"><kbd>Another phone</kbd></a> and <a href="#use-as-camera"><kbd>Use as a camera</kbd></a>. The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
-<p>The side menu (<kbd>☰</kbd>) has <kbd>Quick Start</kbd> (the introduction again), <kbd>Open the guide</kbd> (this page), <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, the frame rate of camera streams) and <kbd>Log Out</kbd>.</p>
+<p id="stream-tab">The round red <kbd>▶</kbd> button opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now, in three sections: <strong>Start a stream</strong> — <a href="#go-live"><kbd>Camera</kbd></a> and <a href="#from-file"><kbd>Video file</kbd></a>; <strong>Picture in Picture</strong> — <a href="#another-phone-camera"><kbd>Another phone</kbd></a> and <a href="#use-as-camera"><kbd>Use as a camera</kbd></a> (two phones on the same Wi-Fi and YouTube channel: one is the camera, the other streams its picture, full screen or in a corner); and <a href="#always-on"><kbd>Always on</kbd></a>. The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
+<p id="more">The <strong>More</strong> tab (<kbd>⋯</kbd>, the last one) has four sections:</p>
+<ul>
+  <li><strong>Profile</strong> — the channel you are signed in to, <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, frame rate and quality, subscribers) and <kbd>Log Out</kbd>.</li>
+  <li><strong>Support</strong> — <kbd>Quick Start</kbd> (the introduction again), <kbd>Open the guide</kbd> (this page) and <kbd>About us</kbd>.</li>
+  <li><strong>Templates</strong> — <kbd>Add and edit templates</kbd>, with how many you have: texts, a logo, a frame and music shown on your streams.</li>
+  <li><strong>Media</strong> — <kbd>Sounds</kbd> and <kbd>Images</kbd> for your templates, kept only on this phone.</li>
+</ul>
 
 <h2 id="go-live">Go live right now</h2>
 <p>The quickest way to stream: no form, no planning — what this phone's camera sees goes straight to your YouTube channel. Nothing is recorded or kept on the phone; the recording is on YouTube when you finish.</p>
@@ -145,7 +159,7 @@
 <p>YouTube has no pause, so the app makes one. On air, tap <kbd>Pause</kbd> (left of the stop button): viewers see a black screen saying <em>Paused — back soon</em> and hear nothing; the camera and the microphone are off. The stream itself goes on — the timer keeps counting, and the stream length limit too (90 minutes unless raised in Settings). Tap <kbd>Resume</kbd> and the camera is back in the same stream; the recording on YouTube is one video with the pause in it. To end the stream, resume first. Pause works for camera streams.</p>
 
 <h3 id="sound-control">Start, pause and stop with snaps or claps</h3>
-<p>Phone on a tripod a few steps away? Turn on side menu → <kbd>Settings</kbd> → <em>Sound control</em> (off by default), then snap your fingers or clap in an even rhythm, about half a second apart: <strong>three times</strong> on the main screen to start a stream, <strong>three times</strong> on the camera screen to stop it, <strong>twice</strong> on air to pause or resume. Two notes going up mean the app is doing it. <a href="/support/sound-control/">Control the app with snaps or claps</a></p>
+<p>Phone on a tripod a few steps away? Turn on <kbd>More</kbd> → <kbd>Settings</kbd> → <em>Sound control</em> (off by default), then snap your fingers or clap in an even rhythm, about half a second apart: <strong>three times</strong> on the main screen to start a stream, <strong>three times</strong> on the camera screen to stop it, <strong>twice</strong> on air to pause or resume. Two notes going up mean the app is doing it. <a href="/support/sound-control/">Control the app with snaps or claps</a></p>
 
 <h2 id="schedule">Schedule a stream</h2>
 <ol>
@@ -159,15 +173,15 @@
     </ul>
   </li>
   <li>Set the <strong>Start</strong> time (at least one minute from now) and the <strong>Duration</strong>.</li>
-  <li>Tap <kbd>Save</kbd>. The stream appears on <strong>Scheduled</strong>, and 15 minutes before the start it moves to <strong>Ready</strong>.</li>
+  <li>Tap <kbd>Save</kbd>. The stream appears on <strong>Scheduled</strong>, and 15 minutes before the start it moves up to the <strong>Ready to start</strong> section.</li>
 </ol>
-<p><strong>At the start time</strong> the app goes live by itself if it is open. If the app is in the background, you get a <em>Time to go live</em> notification — tap it and the stream starts. You can also start earlier: on the <strong>Ready</strong> tab tap <kbd>GO LIVE FROM CAMERA</kbd> on your stream. Phone on a tripod and you won't be holding it at the start? Let it <a href="#wake">wake up for the stream</a>.</p>
+<p><strong>At the start time</strong> the app goes live by itself if it is open. If the app is in the background, you get a <em>Time to go live</em> notification — tap it and the stream starts. You can also start earlier: on <strong>Scheduled</strong> → <em>Ready to start</em> tap your stream (<em>Tap to go live now</em>). Phone on a tripod and you won't be holding it at the start? Let it <a href="#wake">wake up for the stream</a>.</p>
 
 <h3 id="wake">Wake the phone for your stream</h3>
-<p>Turn on side menu → <kbd>Settings</kbd> → <em>My scheduled streams</em> → <kbd>Wake me for my streams</kbd> (off by default). Then, at the start time of each stream you scheduled, the phone rings an alarm and wakes up — even when it is locked, the screen is off or the app is closed:</p>
+<p>Turn on <kbd>More</kbd> → <kbd>Settings</kbd> → <em>My scheduled streams</em> → <kbd>Wake me for my streams</kbd> (off by default). Then, at the start time of each stream you scheduled, the phone rings an alarm and wakes up — even when it is locked, the screen is off or the app is closed:</p>
 <ul>
   <li><strong>iPhone</strong> (iOS 26 or later): a full-screen <em>Time to go live</em> alarm, on the Lock Screen too. Tap <kbd>Go live</kbd>, unlock the phone, and the app opens and starts the stream. iPhone does not let any app turn on the camera by itself, so this one tap is needed. The first time, iPhone asks whether the app may set alarms — tap <kbd>Allow</kbd>.</li>
-  <li><strong>Android:</strong> a red <em>Time to go live</em> screen over the lock screen with a 10-second countdown. When it reaches zero, the stream starts by itself — no need to unlock the phone. Tap <kbd>Go live now</kbd> to start at once, or <kbd>Cancel</kbd> to keep the stream waiting on the <strong>Ready</strong> tab. The phone has to allow notifications, <em>Alarms &amp; reminders</em> and, on Android 14 and later, <em>full-screen notifications</em>: if one is missing, a red line under the switch says which — tap it to open the right page of the phone's settings.</li>
+  <li><strong>Android:</strong> a red <em>Time to go live</em> screen over the lock screen with a 10-second countdown. When it reaches zero, the stream starts by itself — no need to unlock the phone. Tap <kbd>Go live now</kbd> to start at once, or <kbd>Cancel</kbd> to keep the stream waiting in <strong>Scheduled</strong> → <em>Ready to start</em>. The phone has to allow notifications, <em>Alarms &amp; reminders</em> and, on Android 14 and later, <em>full-screen notifications</em>: if one is missing, a red line under the switch says which — tap it to open the right page of the phone's settings.</li>
 </ul>
 <p>No alarm while the app is open — it starts the stream itself, as always — or for a stream switched to <kbd>⋯</kbd> → <kbd>Don't start automatically</kbd>. The reminder a minute before the start stays. Set the phone up before you leave it: on a tripod, on a charger, camera pointing where you want it.</p>
 <p>To change a scheduled stream, tap it. Two of your own streams cannot overlap in time — the app tells you if they do.</p>
@@ -210,7 +224,7 @@
 <p>Instead of the camera you can broadcast videos from your phone's library — for example, recordings made earlier.</p>
 <div class="note"><strong>Even quicker: share them.</strong> In Photos, Gallery or Files select one or several videos, tap <kbd>Share</kbd> → <kbd>Emdalex Streams</kbd> — the app opens and streams them right away. <a href="/support/share-video/">Share a video straight to your YouTube</a></div>
 <ol>
-  <li>Tap the round red <kbd>▶</kbd> button above the tabs and then the <kbd>Video file</kbd> tile (or, for a scheduled stream on the <strong>Ready</strong> tab, <kbd>⋯</kbd> → <kbd>Go live from a video file</kbd>).</li>
+  <li>Tap the round red <kbd>▶</kbd> button above the tabs and then the <kbd>Video file</kbd> tile (or, for a scheduled stream in <strong>Scheduled</strong> → <em>Ready to start</em>, <kbd>⋯</kbd> → <kbd>Go live from a video file</kbd>).</li>
   <li>Pick one video or several. They play in the order you picked them.</li>
   <li>The app connects to YouTube showing the first frame of the first video. As soon as you are on air, the videos play from the very beginning, one after another, with 3 seconds of black screen between them.</li>
   <li>When the last video ends, the stream finishes by itself.</li>
@@ -220,7 +234,7 @@
 <p>The first video sets the shape of the stream (upright or sideways); videos of another shape are shown with black bars. A stream runs at most 90 minutes (or the longer limit set in Settings), so the app takes the videos in order while they fit — one long video is always taken (the stream simply stops at the limit); the rest are left out and the app tells you. On Android a video whose sound is recorded differently from the first one's plays without sound — the app tells you that too.</p>
 
 <h2 id="another-phone">Use another phone as the camera</h2>
-<p>Have two phones? One can be the camera and the other the one that streams. Put the camera phone where the view is best — on a tripod, across the room — and keep the other one in your hands to start, pause and stop the stream. Or show both at once: your camera full screen and the other phone's picture in a corner.</p>
+<p>Have two phones? One can be the camera and the other the one that streams. Put the camera phone where the view is best — on a tripod, across the room — and keep the other one in your hands to start, pause and stop the stream. Or show both at once: your camera full screen and the other phone's picture in a corner. Both tiles, <kbd>Another phone</kbd> and <kbd>Use as a camera</kbd>, are in the <strong>Picture in Picture</strong> section of the Stream tab.</p>
 <div class="note"><strong>What you need.</strong> Both phones have Emdalex Streams (the latest version), are signed in to the same YouTube channel and are on the same Wi-Fi (no Wi-Fi? <a href="#no-wifi">use a hotspot</a>). iPhone and Android phones work with each other. Nothing goes through the internet between the two phones — only the finished stream goes to YouTube.</div>
 
 <h3 id="use-as-camera">This phone as the camera</h3>
@@ -242,7 +256,7 @@
 </ol>
 <p>Pause, stop and the Finish form are on the phone that streams, the same as for any stream.</p>
 
-<h3 id="picture-in-picture">Picture in picture: two cameras at once</h3>
+<h3 id="picture-in-picture">Corner picture: two cameras at once</h3>
 <ol>
   <li>On the camera phone, open <a href="#use-as-camera"><kbd>Use as a camera</kbd></a>.</li>
   <li>On the other phone, go live from its own camera as usual.</li>
@@ -274,7 +288,7 @@
 
 <h3 id="always-on-recordings">Recordings</h3>
 <p>By default an Always on stream keeps no recording: it is one stream with one link for as long as it runs, and when you stop it, it is removed from YouTube. YouTube may not keep a recording of a stream longer than 12 hours anyway.</p>
-<p>To keep recordings, turn on <em>Side menu → Settings → Always on → Save recordings</em> before you start. Then every 11 hours the stream starts a new part with a new link — viewers see a break of about a minute — and every part stays in <strong>Completed</strong>. The tile shows which way it is: <em>Recordings saved in 11-hour parts</em> or <em>No recording is kept</em>.</p>
+<p>To keep recordings, turn on <em>More → Settings → Always on → Save recordings</em> before you start. Then every 11 hours the stream starts a new part with a new link — viewers see a break of about a minute — and every part stays in <strong>Completed</strong>. The tile shows which way it is: <em>Recordings saved in 11-hour parts</em> or <em>No recording is kept</em>.</p>
 
 <h3 id="always-on-watch">Watch an Always on stream</h3>
 <p>Always on streams of your channel are at the top of the <strong>Live</strong> tab, in their own <em>Always on</em> section. Tap one to watch it. If the camera phone goes offline, the app asks whether to keep waiting; with recordings saved, the app moves on to the next part by itself.</p>
@@ -305,7 +319,7 @@
 <h2 id="watch">Watch streams and recordings</h2>
 <ul>
   <li><strong>Your own channel:</strong> tap a stream on the <strong>Live</strong> or <strong>Completed</strong> tab and it plays right in the app. Use the arrow buttons on the sides of the player to move to the previous or the next recording.</li>
-  <li><strong>A group channel:</strong> YouTube does not let apps play group-channel streams inside them, so they open on YouTube. The first time, the app asks where — in a built-in browser or in the YouTube app. You can change this later in the side menu → <kbd>Settings</kbd> → <em>Watch group streams</em>.</li>
+  <li><strong>A group channel:</strong> YouTube does not let apps play group-channel streams inside them, so they open on YouTube. The first time, the app asks where — in a built-in browser or in the YouTube app. You can change this later in <kbd>More</kbd> → <kbd>Settings</kbd> → <em>Watch group streams</em>.</li>
 </ul>
 <p>When someone in your group goes live, the app tells you — how and how soon is explained in <a href="#notifications">Notifications when a stream starts</a>. Live video on YouTube runs about 10–30 seconds behind; that is normal.</p>
 
@@ -326,7 +340,7 @@
 <h3 id="subscribers">Send a recording to your subscribers</h3>
 <p>Keep your own list of people who want to see your streams — family, a team, a class — and send them a finished stream by e-mail in a few taps.</p>
 <ol>
-  <li><strong>Make the list:</strong> side menu → <kbd>Settings</kbd> → <em>Subscribers</em> → <kbd>My subscribers</kbd>. Type an address and tap <kbd>Add</kbd>, or tap <kbd>Choose from Contacts</kbd> and pick a contact (the app sees only the address you pick). To remove an address, swipe it to the left on iPhone or tap <kbd>✕</kbd> on Android.</li>
+  <li><strong>Make the list:</strong> <kbd>More</kbd> → <kbd>Settings</kbd> → <em>Subscribers</em> → <kbd>My subscribers</kbd>. Type an address and tap <kbd>Add</kbd>, or tap <kbd>Choose from Contacts</kbd> and pick a contact (the app sees only the address you pick). To remove an address, swipe it to the left on iPhone or tap <kbd>✕</kbd> on Android.</li>
   <li><strong>Send:</strong> on the <strong>Completed</strong> tab tap <kbd>⋯</kbd> on your stream → <kbd>Send to subscribers</kbd>. Everyone on the list is ticked — untick whoever should not get it, change the <strong>Subject</strong> if you like (it is the stream's title), and tap <kbd>Send</kbd>.</li>
   <li>Your mail app opens with the message ready: the title, the link to the recording and its notes. Tap <kbd>Send</kbd> there.</li>
 </ol>
@@ -344,7 +358,7 @@
   <li><strong>Streams started right away</strong> (the <kbd>▶</kbd> button, videos shared from Photos) cannot be known in advance. iPhone wakes the app in the background now and then and the app checks the list — but when is up to iPhone: after a few minutes or a few hours, and not at all in Low Power Mode or after you swipe the app away. So such a notification may come late, or not come.</li>
   <li><strong>While the app is open</strong> you see a banner within half a minute, and the <strong>Live</strong> tab shows the number of streams on air.</li>
   <li><strong>Your own scheduled streams</strong> remind you with a sound a minute before the start (<em>Your stream starts in a minute</em>) and with <em>Time to go live</em> at the start time — or with an alarm, if you turned on <a href="#wake">Wake me for my streams</a>.</li>
-  <li id="add-to-calendar"><strong>Put a member's stream in your calendar.</strong> On the <strong>Scheduled</strong> or <strong>Ready</strong> tab tap <kbd>⋯</kbd> on another member's stream → <kbd>Add to Calendar</kbd>: your phone's calendar opens with the stream (title, time, link) — tap Add there. The calendar reminds you whatever the app is doing: on iPhone a minute before the start, on Android with the calendar's usual reminder. If the stream is moved later, the calendar is not updated — add it again. For your own streams use the <a href="#stream-form">Add to Calendar</a> switch on the stream form.</li>
+  <li id="add-to-calendar"><strong>Put a member's stream in your calendar.</strong> On the <strong>Scheduled</strong> tab tap <kbd>⋯</kbd> on another member's stream → <kbd>Add to Calendar</kbd>: your phone's calendar opens with the stream (title, time, link) — tap Add there. The calendar reminds you whatever the app is doing: on iPhone a minute before the start, on Android with the calendar's usual reminder. If the stream is moved later, the calendar is not updated — add it again. For your own streams use the <a href="#stream-form">Add to Calendar</a> switch on the stream form.</li>
   <li><strong>Android:</strong> the same notification at the start time of every scheduled stream. On the minute when the app may set alarms: on Android 12 and later it asks once — tap <kbd>Allow</kbd> and turn on <em>Allow setting alarms and reminders</em> (or later: Settings → Apps → Special app access → Alarms &amp; reminders). Without it the notification comes within 10 minutes of the start. And Android lets the app check the list every 15 minutes in the background, so a stream started right away is announced too — <em>“Anna is live now”</em>, up to about 15 minutes late. The app asks once for permission to show notifications.</li>
 </ul>
 <p>Notifications about other members' streams arrive silently — a phone ringing next to someone who is streaming would be heard on air. Only your own stream sounds: the reminder a minute before it and the <a href="#wake">alarm</a> at its start, when nothing is on air yet.</p>
@@ -355,7 +369,7 @@
 <p>To look through your group's streams on a computer, open <a href="/dashboard/">emdalex.com/dashboard</a> and tap <kbd>Sign in with Google</kbd>. Choose the same Google account and the same channel as in the app.</p>
 <ul>
   <li><strong>On air now</strong> — big cards at the top, with the number of viewers.</li>
-  <li><strong>Scheduled · Ready · Live · Completed</strong> — the same tabs as in the app, with search by title and filters by member and by category.</li>
+  <li><strong>Scheduled · Ready · Live · Completed</strong> — the same lists as in the app (in the app, Ready is the <em>Ready to start</em> section of Scheduled), with search by title and filters by member and by category.</li>
   <li>Click a stream to watch it on YouTube (a new tab).</li>
   <li>The page updates by itself every minute while it is open.</li>
 </ul>
@@ -371,14 +385,14 @@
   <li><strong>Videos from your library:</strong> streamed at most at 720p (the longer side at most 1280 pixels; 1920 with 1080p in Settings) and 30 frames per second, whatever their own quality — a 4K video is scaled down. The first video sets the shape of the stream.</li>
   <li><strong>Length:</strong> at most 90 minutes on air per stream (up to 4 hours if raised in Settings), a pause included. The recording stays on YouTube when the app stops the stream. <a href="#always-on">Always on</a> streams have no limit.</li>
   <li><strong>Orientation:</strong> a camera stream keeps the orientation it started with until the end.</li>
-  <li><strong>Scheduling:</strong> at least one minute ahead; two of your own streams cannot overlap (an Unlimited stream counts as the full length limit). A stream reaches Ready 15 minutes before its start.</li>
+  <li><strong>Scheduling:</strong> at least one minute ahead; two of your own streams cannot overlap (an Unlimited stream counts as the full length limit). A stream moves to <em>Ready to start</em> 15 minutes before its start.</li>
   <li><strong>Title:</strong> up to 100 characters, without &lt; and &gt;.</li>
   <li><strong>Leaving the app:</strong> the stream needs the app on screen. If the connection drops, the app keeps reconnecting for up to 45 seconds. On Android, answering a call or switching to another app stops the stream (the recording up to that moment is kept); on iPhone a phone call only pauses the picture and sound.</li>
   <li><strong>The app's daily request limit:</strong> YouTube gives the app a fixed number of requests per day, shared by all its users. If it runs out, a new stream cannot start until the limit resets at midnight Pacific time (about 10:00 in Kyiv) — the app shows the exact time. A stream already on air goes on.</li>
 </ul>
 
 <h3 id="limits-settings">Limits you can raise in Settings</h3>
-<p>Side menu → Settings → Streaming. The defaults are the recommended values; change them only when you need to.</p>
+<p>More → Settings → Streaming. The defaults are the recommended values; change them only when you need to.</p>
 <ul>
   <li><strong>Frame rate</strong> — 30 fps (default) or 60 fps for fast motion. More data and battery; a dim room looks grainier.</li>
   <li><strong>Picture quality</strong> — 720p (default) or 1080p. 1080p uses about twice the mobile data (around 2 GB per hour instead of 1), needs a strong upload (6 Mbit/s or more) and warms the phone faster.</li>
@@ -475,13 +489,13 @@
 <p>Yes. Deleting a stream removes the broadcast, its recording and its stream key from YouTube. This cannot be undone.</p>
 
 <h3>Sign-in keeps failing</h3>
-<p>Open the side menu, tap <kbd>Log Out</kbd> and sign in again. On Google's permission screen make sure the box next to <em>See, edit, and permanently delete your YouTube videos…</em> is ticked — see <a href="#sign-in">Sign in</a>, step 5.</p>
+<p>Open the <kbd>More</kbd> tab, tap <kbd>Log Out</kbd> and sign in again. On Google's permission screen make sure the box next to <em>See, edit, and permanently delete your YouTube videos…</em> is ticked — see <a href="#sign-in">Sign in</a>, step 5.</p>
 <h3>The app opened on the sign-in screen by itself</h3>
 <p>Google no longer accepts the app's access — for example it was removed on <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>, or after a password change. Tap <kbd>Sign in with Google</kbd> and go through the steps again. A lost internet connection never signs you out.</p>
 
 <h2 id="revoke-access">Remove the app's access to your Google Account</h2>
 <p>When you signed in, Google asked you to allow Emdalex Streams to access your YouTube account. You can take that permission away at any time. The app keeps nothing anywhere else, so this is all there is to remove.</p>
-<p><kbd>Log Out</kbd> in the app's side menu already removes the access (that is why Google asks for the permission again at the next sign-in). If you no longer have the phone, or want to make sure, remove it in Google's settings of the account you chose as the <em>channel</em> when signing in:</p>
+<p><kbd>Log Out</kbd> on the app's <kbd>More</kbd> tab already removes the access (that is why Google asks for the permission again at the next sign-in). If you no longer have the phone, or want to make sure, remove it in Google's settings of the account you chose as the <em>channel</em> when signing in:</p>
 <ul>
   <li><strong>Your own channel</strong> — your Google account: in a browser go to <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> and sign in if asked. (From the Google or Gmail app: tap your picture → <kbd>Manage your Google Account</kbd> → <kbd>Security</kbd> → <kbd>Your connections to third-party apps &amp; services</kbd>.)</li>
   <li><strong>A group channel</strong> — the group's Brand Account, not your own account: go to <a href="https://myaccount.google.com/brandaccounts">myaccount.google.com/brandaccounts</a>, choose the group channel → <kbd>View general account info</kbd> (the group's name is now at the top) → <kbd>Security</kbd> → <kbd>Your connections to third-party apps &amp; services</kbd>.</li>
