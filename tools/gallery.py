@@ -8,7 +8,9 @@ Layout:
   studio/gallery/music/<category>/<file>.mp3|m4a         songs
   studio/gallery/videos/<category>/<file>.mp4            short background videos (the app's template
                                                          Preview plays one); keep them compact:
-                                                         H.264 720p, ~1.5 Mbit/s, faststart
+                                                         H.264 720p SDR BT.709, ~1.5 Mbit/s, faststart
+                                                         (iPhone HDR/HLG: avconvert --preset
+                                                         Preset1280x720 to SDR first, or it looks washed out)
   studio/gallery/videos/<category>/thumbs/<file>.jpg     poster frames, 480 px wide (made by this script)
   <category>/_category.json   optional: {"title": "Toy Cars", "order": 3}
   <category>/credits.json     required for every file: {"<file>": {"title": "...", "author": "...",
