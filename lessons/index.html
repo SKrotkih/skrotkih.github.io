@@ -247,6 +247,8 @@ function render(lessons, currentID) {
       }
       if (!API_KEY) { state.textContent = "Lessons are not available yet."; return; }
       lessons = await loadLessons(listID);
+      // Remembered in this browser: the teacher page (/teacher/) links back to these lessons
+      try { localStorage.setItem("emdalexLessonsList", listID); } catch (_) {}
     }
     render(lessons, params.get("v"));
   } catch (error) {
