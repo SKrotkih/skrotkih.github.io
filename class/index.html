@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emdalex Streams — Class</title>
+<meta name="robots" content="noindex">
+<!--
+  A class's (group's) lessons for students (1.4, Class schedule). The teachers' apps add every
+  lesson of a repeating series with this group to the group's Unlisted playlist a week ahead;
+  Class schedule → Students' page gives /class/?list=<playlist ID> (link and QR code).
+  No sign-in, no backend: the page reads the playlist with the browser API key of /lessons/
+  (playlists.list + playlistItems.list + videos.list, about 3 units per load) and shows the lesson
+  on air, the next one with a countdown, the week ahead and the recordings. "Add to calendar"
+  downloads an .ics: each lesson of the week as a weekly event with a reminder 10 minutes before,
+  linking back here (a calendar file does not update itself: add it again when the schedule changes).
+  While a lesson is close or on air the page reloads its data every minute.
+  /class/?demo=1 shows sample lessons (no API calls).
+-->
+<style>
+  :root {
+    color-scheme: dark;
+    --brand-red: #C8261C; --on-red: #FFFFFF;
+    --ground: #000000; --card: #1C1C1E; --card-2: #2C2C2E; --separator: #38383A;
+    --text: #FFFFFF; --meta: #AEAEB2;
+    --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px; --space-xl: 20px;
+    --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text);
+         font: 15px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 2; background: var(--brand-red); color: var(--on-red); }
+  .bar { max-width: 1100px; margin: 0 auto; height: 54px; padding: 0 var(--space-lg); display: flex; align-items: center; }
+  .bar h1 { font-size: 17px; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  main { max-width: 1100px; margin: 0 auto; padding: var(--space-lg); }
+  .center { text-align: center; padding: 64px var(--space-lg); color: var(--meta); }
+  .lesson { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-lg); align-items: start; }
+  .player { position: relative; aspect-ratio: 16 / 9; background: var(--card); border-radius: var(--radius-lg); overflow: hidden; }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .info { background: var(--card); border-radius: var(--radius-lg); padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-md); }
+  .info h2 { font-size: 20px; line-height: 26px; margin: 0; }
+  .date { font-size: 12px; color: var(--meta); font-variant-numeric: tabular-nums; }
+  .label { font-size: 13px; font-weight: 700; color: var(--meta); text-transform: uppercase; margin: 0 0 var(--space-xs); }
+  .materials { display: block; background: var(--brand-red); color: var(--on-red); text-decoration: none; text-align: center;
+               border-radius: var(--radius-md); padding: 12px 16px; font-weight: 600; font-size: 17px; }
+  .materials small { display: block; font-weight: 400; font-size: 12px; opacity: .85; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .notes { color: var(--meta); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  h3 { font-size: 17px; margin: var(--space-xl) 0 var(--space-sm); }
+  .list { background: var(--card); border-radius: var(--radius-lg); overflow: hidden; }
+  .row { display: flex; gap: var(--space-md); align-items: center; padding: var(--space-sm) var(--space-md);
+         text-decoration: none; color: inherit; border-top: 1px solid var(--separator); }
+  .row:first-child { border-top: 0; }
+  .row:hover, .row.on { background: var(--card-2); }
+  .thumb { width: 112px; height: 63px; border-radius: var(--radius-sm); object-fit: cover; flex: none; background: var(--card-2); }
+  .row .t { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .row .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .link-sign { color: var(--brand-red); font-weight: 700; }
+  footer { max-width: 1100px; margin: 0 auto; padding: var(--space-xl) var(--space-lg) 48px; color: var(--meta); font-size: 12px; }
+  footer a { color: var(--meta); }
+  .badge { display: inline-block; background: var(--brand-red); color: var(--on-red); font-size: 12px; font-weight: 700;
+           border-radius: var(--radius-sm); padding: 2px 6px; margin-right: var(--space-sm); vertical-align: middle; }
+  .soon { font-size: 24px; line-height: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .button { display: block; text-align: center; text-decoration: none; border-radius: var(--radius-md); padding: 12px 16px;
+            font-weight: 600; font-size: 15px; background: var(--card-2); color: var(--text); border: 0; cursor: pointer; width: 100%; font-family: inherit; }
+  .button.red { background: var(--brand-red); color: var(--on-red); font-size: 17px; }
+  .when { font-variant-numeric: tabular-nums; color: var(--meta); font-size: 13px; flex: none; text-align: right; }
+  @media (max-width: 760px) {
+    .lesson { grid-template-columns: 1fr; }
+    .thumb { width: 80px; height: 45px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="bar"><h1 id="heading">Class</h1></div></header>
+<main id="main"><div class="center" id="state">Loading lessons…</div></main>
+<footer>
+  Lessons streamed with <a href="/">Emdalex Streams</a>. The videos play from YouTube; this page stores nothing.
+  · <a href="/privacy-policy/">Privacy Policy</a>
+</footer>
+
+<script>
+"use strict";
+
+// The browser key of /lessons/ (its own Google Cloud project, limited to emdalex.com).
+const API_KEY = "AIzaSyAhzwCsAr5j1y71cBp_1ajoQ1ZBOZwZksE";
+const API = "https://www.googleapis.com/youtube/v3/";
+
+const MATERIALS = "Materials: ";
+const RECOMMENDATIONS = "Recommendations:";
+
+/** The description without the creator tag (last line `emdalex:{…}`, legacy `Streamer:` / `StreamerID:`). */
+function stripTag(description) {
+  const lines = (description || "").split("\n");
+  const last = (lines[lines.length - 1] || "").trim();
+  if (last.startsWith("emdalex:")) lines.pop();
+  else {
+    let n = 0;
+    while (n < 2 && lines.length && /^(Streamer|StreamerID): /.test(lines[lines.length - 1].trim())) { lines.pop(); n++; }
+  }
+  while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+  return lines.join("\n");
+}
+
+/** Notes, materials link and recommendations — the same rules as the apps' `LessonText.split`. */
+function splitLesson(body) {
+  const lines = body.split("\n");
+  let start = -1;
+  for (let i = lines.length - 1; i >= 0; i--) if (lines[i].startsWith(MATERIALS)) { start = i; break; }
+  if (start < 0) for (let i = lines.length - 1; i >= 0; i--) if (lines[i].trim() === RECOMMENDATIONS) { start = i; break; }
+  const whole = { notes: body.trim(), materials: "", recommendations: "" };
+  if (start < 0) return whole;
+  let i = start, materials = "", recommendations = [];
+  if (lines[i].startsWith(MATERIALS)) {
+    materials = lines[i].slice(MATERIALS.length).trim();
+    i++;
+    while (i < lines.length && !lines[i].trim()) i++;
+  }
+  if (i < lines.length && lines[i].trim() === RECOMMENDATIONS) recommendations = lines.slice(i + 1);
+  else if (i < lines.length) return whole;
+  return { notes: lines.slice(0, start).join("\n").trim(), materials, recommendations: recommendations.join("\n").trim() };
+}
+
+/** Only http(s) links are opened. */
+function safeLink(url) {
+  try { const u = new URL(url); return u.protocol === "https:" || u.protocol === "http:" ? u.href : ""; } catch { return ""; }
+}
+
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") node.className = v; else if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c) node.append(c);
+  return node;
+}
+
+function formatDate(iso) {
+  if (!iso) return "";
+  return new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+}
+
+async function api(path, params) {
+  const url = new URL(API + path);
+  for (const [k, v] of Object.entries({ ...params, key: API_KEY })) url.searchParams.set(k, v);
+  const response = await fetch(url);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const reason = body.error?.errors?.[0]?.reason || response.status;
+    throw new Error(String(reason));
+  }
+  return body;
+}
+
+function formatTime(iso) {
+  return new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+}
+
+/** The group's name and its lessons: {id, title, state: live|upcoming|done, start, end, thumb, embeddable, …parts}. */
+async function loadClass(listID) {
+  const info = await api("playlists", { part: "snippet", id: listID });
+  const name = info.items?.[0]?.snippet?.title || "Class";
+  const ids = [];
+  let pageToken = "";
+  do {
+    const page = await api("playlistItems", { part: "contentDetails,status", playlistId: listID, maxResults: 50,
+                                              ...(pageToken ? { pageToken } : {}) });
+    for (const item of page.items || []) {
+      if (item.status?.privacyStatus !== "private") ids.push(item.contentDetails.videoId);
+    }
+    pageToken = page.nextPageToken || "";
+  } while (pageToken && ids.length < 300);
+  const lessons = [];
+  for (let i = 0; i < ids.length; i += 50) {
+    const page = await api("videos", { part: "snippet,status,liveStreamingDetails", id: ids.slice(i, i + 50).join(",") });
+    for (const v of page.items || []) {
+      if (v.status?.privacyStatus === "private") continue;
+      const live = v.liveStreamingDetails || {};
+      const content = v.snippet.liveBroadcastContent;
+      const t = v.snippet.thumbnails || {};
+      lessons.push({
+        id: v.id, title: v.snippet.title,
+        state: content === "live" ? "live" : content === "upcoming" ? "upcoming" : "done",
+        start: live.actualStartTime || live.scheduledStartTime || v.snippet.publishedAt,
+        end: live.scheduledEndTime || "",
+        thumb: (t.medium || t.high || t.default || {}).url || "",
+        embeddable: v.status?.embeddable !== false,
+        ...splitLesson(stripTag(v.snippet.description))
+      });
+    }
+  }
+  return { name, lessons };
+}
+
+function demo() {
+  const at = (days, hours) => new Date(Date.now() + days * 86400000 + hours * 3600000).toISOString();
+  const lesson = (id, title, state, start) => ({ id, title, state, start, end: "", thumb: "https://i.ytimg.com/vi/" + id + "/mqdefault.jpg",
+                                                embeddable: true, notes: "", materials: "", recommendations: "" });
+  return { name: "9-B", lessons: [
+    lesson("M7lc1UVf-VE", "Algebra", "upcoming", at(0, 0.3)),
+    lesson("aqz-KE-bpKQ", "Physics", "upcoming", at(1, 2)),
+    lesson("M7lc1UVf-VE", "History", "upcoming", at(3, 1)),
+    { ...lesson("aqz-KE-bpKQ", "Algebra", "done", at(-2, 0)), materials: "https://drive.google.com/drive/folders/example" }
+  ]};
+}
+
+const pad = n => String(n).padStart(2, "0");
+function icsTime(date) {
+  return date.getUTCFullYear() + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate()) + "T" +
+         pad(date.getUTCHours()) + pad(date.getUTCMinutes()) + pad(date.getUTCSeconds()) + "Z";
+}
+function icsText(text) { return String(text).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+
+/** The week's lessons as weekly events with a reminder, each opening this page. */
+function calendarFile(name, upcoming) {
+  const page = location.origin + location.pathname + "?list=" + encodeURIComponent(new URLSearchParams(location.search).get("list") || "");
+  const seen = new Set();
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Emdalex Streams//Class//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
+  for (const l of upcoming) {
+    const start = new Date(l.start);
+    const key = l.title + "|" + start.getDay() + "|" + start.getHours() + ":" + start.getMinutes();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const end = l.end ? new Date(l.end) : new Date(start.getTime() + 45 * 60000);
+    lines.push("BEGIN:VEVENT", "UID:" + l.id + "@emdalex.com", "DTSTAMP:" + icsTime(new Date()),
+      "DTSTART:" + icsTime(start), "DTEND:" + icsTime(end), "RRULE:FREQ=WEEKLY",
+      "SUMMARY:" + icsText(l.title + " · " + name), "DESCRIPTION:" + icsText("Watch the lesson: " + page), "URL:" + page,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(l.title), "TRIGGER:-PT10M", "END:VALARM", "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar" });
+}
+
+function countdown(iso) {
+  const ms = new Date(iso) - Date.now();
+  if (ms <= 0) return "Starting now";
+  const m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d >= 1) return "In " + d + (d === 1 ? " day" : " days");
+  if (h >= 1) return "In " + h + " h " + (m % 60) + " min";
+  return "In " + Math.max(1, m) + " min";
+}
+
+function player(lesson) {
+  const box = el("div", { class: "player" });
+  if (lesson.embeddable) {
+    box.append(el("iframe", { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(lesson.id) + "?rel=0&autoplay=1&mute=1",
+                              title: lesson.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen" }));
+  } else {
+    const a = el("a", { class: "button red", href: "https://www.youtube.com/watch?v=" + encodeURIComponent(lesson.id), target: "_blank", rel: "noopener",
+                        text: lesson.state === "live" ? "Watch live on YouTube" : "Watch on YouTube" });
+    a.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto";
+    box.append(a);
+  }
+  return box;
+}
+
+function row(l, href, when) {
+  const link = el("a", { class: "row", href },
+    el("img", { class: "thumb", src: l.thumb, alt: "", loading: "lazy" }),
+    el("div", { class: "t" }, el("div", { class: "title" }, l.state === "live" ? el("span", { class: "badge", text: "LIVE" }) : null, l.title),
+       el("div", { class: "date", text: formatTime(l.start) })),
+    when ? el("span", { class: "when", text: when }) : null);
+  return link;
+}
+
+let refreshTimer = 0;
+
+function render(data, currentID) {
+  const { name, lessons } = data;
+  document.getElementById("heading").textContent = name;
+  document.title = name + " — Lessons";
+  const main = document.getElementById("main");
+  main.replaceChildren();
+  const live = lessons.filter(l => l.state === "live");
+  const upcoming = lessons.filter(l => l.state === "upcoming").sort((a, b) => a.start.localeCompare(b.start));
+  const done = lessons.filter(l => l.state === "done").sort((a, b) => b.start.localeCompare(a.start));
+  if (!lessons.length) {
+    main.append(el("div", { class: "center", text: "No lessons yet. They appear here a week ahead." }));
+    return;
+  }
+  const watchURL = id => { const u = new URL(location.href); u.searchParams.set("v", id); return u.pathname + u.search; };
+  const chosen = lessons.find(l => l.id === currentID);
+  const top = chosen || live[0] || upcoming[0] || done[0];
+  const info = el("div", { class: "info" });
+  if (top.state === "live") info.append(el("div", {}, el("span", { class: "badge", text: "LIVE" }), "On air now"));
+  else if (top.state === "upcoming") info.append(el("div", { class: "soon", text: countdown(top.start) }));
+  info.append(el("h2", { text: top.title }), el("div", { class: "date", text: formatTime(top.start) }));
+  if (top.state === "upcoming") {
+    info.append(el("a", { class: "button", href: "https://www.youtube.com/watch?v=" + encodeURIComponent(top.id), target: "_blank", rel: "noopener",
+                          text: "Notify me on YouTube" }));
+  }
+  const link = safeLink(top.materials);
+  if (link) {
+    const a = el("a", { class: "materials", href: link, target: "_blank", rel: "noopener" }, "Lesson materials");
+    a.append(el("small", { text: link }));
+    info.append(a);
+  }
+  if (top.recommendations) info.append(el("div", {}, el("p", { class: "label", text: "Recommendations" }), el("div", { class: "text", text: top.recommendations })));
+  if (top.notes) info.append(el("div", { class: "notes", text: top.notes }));
+  main.append(el("div", { class: "lesson" }, player(top), info));
+
+  if (live.length + upcoming.length) {
+    main.append(el("h3", { text: "This week" }));
+    const list = el("div", { class: "list" });
+    for (const l of [...live, ...upcoming]) list.append(row(l, watchURL(l.id), l.state === "live" ? "" : countdown(l.start)));
+    main.append(list);
+    if (upcoming.length) {
+      const button = el("button", { class: "button red", type: "button", text: "Add to calendar" });
+      button.style.marginTop = "var(--space-lg)";
+      button.addEventListener("click", () => {
+        const a = el("a", { href: URL.createObjectURL(calendarFile(name, upcoming)), download: name.replace(/[^\w-]+/g, "_") + ".ics" });
+        document.body.append(a); a.click(); a.remove();
+      });
+      main.append(button, el("p", { class: "notes", text: "Your calendar reminds you 10 minutes before each lesson. If the schedule changes, add it again." }));
+    }
+  }
+  if (done.length) {
+    main.append(el("h3", { text: "Recordings" }));
+    const list = el("div", { class: "list" });
+    for (const l of done) list.append(row(l, watchURL(l.id), safeLink(l.materials) ? "🔗" : ""));
+    main.append(list);
+  }
+
+  // Close to a lesson or on air: the data again every minute; else again 10 minutes before the next one
+  clearTimeout(refreshTimer);
+  const next = upcoming[0] ? new Date(upcoming[0].start) - Date.now() : Infinity;
+  const wait = live.length || next < 15 * 60000 ? 60000 : Math.min(next - 10 * 60000, 6 * 3600000);
+  if (isFinite(wait) && !new URLSearchParams(location.search).get("demo")) refreshTimer = setTimeout(load, Math.max(wait, 60000));
+}
+
+async function load() {
+  const params = new URLSearchParams(location.search);
+  const state = document.getElementById("state");
+  try {
+    let data;
+    if (params.get("demo") === "1") data = demo();
+    else {
+      const listID = params.get("list") || "";
+      if (!/^[A-Za-z0-9_-]{10,64}$/.test(listID)) {
+        if (state) state.textContent = "Open this page with the link your teacher sent: it ends with ?list=…";
+        return;
+      }
+      data = await loadClass(listID);
+    }
+    render(data, params.get("v"));
+  } catch (error) {
+    if (!state) return;   // a reload failed: the page keeps what it shows
+    state.textContent = error.message === "quotaExceeded"
+      ? "Too many visits today: please try again tomorrow."
+      : error.message === "playlistNotFound"
+        ? "This class was not found. Ask your teacher for a new link."
+        : "Lessons could not be loaded. Check the internet connection and reload the page.";
+  }
+}
+
+load();
+</script>
+</body>
+</html>
