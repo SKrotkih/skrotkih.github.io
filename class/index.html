@@ -11,7 +11,7 @@
   Class schedule → Students' page gives /class/?list=<playlist ID> (link and QR code).
   No sign-in, no backend: the page reads the playlist with the browser API key of /lessons/
   (playlists.list + playlistItems.list + videos.list, about 3 units per load) and shows the lesson
-  on air, the next one with a countdown, the week ahead and the recordings. "Add to calendar"
+  on air, the next one with a countdown, today's and tomorrow's lessons and the recordings. "Add to calendar"
   downloads an .ics: each lesson of the week as a weekly event with a reminder 10 minutes before,
   linking back here (a calendar file does not update itself: add it again when the schedule changes).
   While a lesson is close or on air the page reloads its data every minute.
@@ -299,11 +299,19 @@ function render(data, currentID) {
   if (top.notes) info.append(el("div", { class: "notes", text: top.notes }));
   main.append(el("div", { class: "lesson" }, player(top), info));
 
-  if (live.length + upcoming.length) {
-    main.append(el("h3", { text: "This week" }));
+  // Today and tomorrow: what is on YouTube now (the apps create lessons a week ahead)
+  const dayKey = d => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+  const today = new Date(), tomorrow = new Date(Date.now() + 86400000);
+  const days = [["Today", dayKey(today)], ["Tomorrow", dayKey(tomorrow)]];
+  for (const [label, key] of days) {
+    const items = [...live, ...upcoming].filter(l => l.state === "live" ? label === "Today" : dayKey(new Date(l.start)) === key);
+    main.append(el("h3", { text: label + " · " + (label === "Today" ? today : tomorrow).toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }) }));
+    if (!items.length) { main.append(el("div", { class: "notes", text: "No lessons." })); continue; }
     const list = el("div", { class: "list" });
-    for (const l of [...live, ...upcoming]) list.append(row(l, watchURL(l.id), l.state === "live" ? "" : countdown(l.start)));
+    for (const l of items) list.append(row(l, watchURL(l.id), l.state === "live" ? "" : countdown(l.start)));
     main.append(list);
+  }
+  if (live.length + upcoming.length) {
     if (upcoming.length) {
       const button = el("button", { class: "button red", type: "button", text: "Add to calendar" });
       button.style.marginTop = "var(--space-lg)";
