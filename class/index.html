@@ -263,6 +263,28 @@ function row(l, href, when) {
   return link;
 }
 
+// Copies the link to this lesson on this page, to paste into a class chat
+function copyLinkButton(url) {
+  const button = el("button", { class: "button", type: "button", text: "Copy link" });
+  let reset = 0;
+  button.addEventListener("click", async () => {
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; }
+    catch {
+      const field = el("textarea", { readonly: "" });
+      field.value = url;
+      field.style.cssText = "position:fixed;opacity:0";
+      document.body.append(field); field.select();
+      try { copied = document.execCommand("copy"); } catch {}
+      field.remove();
+    }
+    button.textContent = copied ? "Link copied" : "Could not copy: select the address in the browser";
+    clearTimeout(reset);
+    reset = setTimeout(() => { button.textContent = "Copy link"; }, 2000);
+  });
+  return button;
+}
+
 let refreshTimer = 0;
 
 function render(data, currentID) {
@@ -297,6 +319,7 @@ function render(data, currentID) {
   }
   if (top.recommendations) info.append(el("div", {}, el("p", { class: "label", text: "Recommendations" }), el("div", { class: "text", text: top.recommendations })));
   if (top.notes) info.append(el("div", { class: "notes", text: top.notes }));
+  info.append(copyLinkButton(new URL(watchURL(top.id), location.href).href));
   main.append(el("div", { class: "lesson" }, player(top), info));
 
   // Today and tomorrow: what is on YouTube now (the apps create lessons a week ahead)
