@@ -140,7 +140,7 @@
     <br id="scheduled-filter">Under the header, choose what to see: <kbd>All</kbd>, <kbd>Ready</kbd> (only <em>Ready to start</em>), <kbd>Today</kbd> or <kbd>Mine</kbd>. When there are lessons on the tab, a funnel button appears in the header: it filters lessons by <strong>Subject</strong>, <strong>Group</strong> and <strong>Day</strong>. The active filter shows as a red capsule under the buttons — tap its <kbd>✕</kbd> to remove it. Your choice stays until you change it, also after the app is closed. Nothing matches? Tap <kbd>Show all</kbd>.</li>
   <li><strong>Live</strong> — streams on air right now, from this phone or any other phone signed in to the same channel.</li>
   <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: everything that starts a stream right now (<a href="#stream-tab">below</a>).</li>
-  <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title or sort by date. <kbd>⋯</kbd> in the header opens History, Favorites and Categories.</li>
+  <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title and notes (your recent searches drop down under the field; <kbd>✕</kbd> forgets one) or sort by date. The list updates by itself: a recording's real length once YouTube has it, and copies <a href="#bad-internet">uploaded from the phone</a> — also from another member's phone. <kbd>⋯</kbd> in the header opens History, Favorites and Categories.</li>
   <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, settings, this guide, classes, templates and media (<a href="#more">below</a>).</li>
 </ul>
 <p>Your own streams are marked with a <strong>dot</strong> before the title: green for public, blue for unlisted, red for private. Only you can start, edit, finish or delete them; on a group channel you see the others' streams too, but cannot change them. To delete one of your streams, swipe its row to the left.</p>
@@ -177,24 +177,27 @@
 <ul>
   <li><strong>While you stream:</strong> once you are live, a chat button appears in the top row of the camera screen. New messages float over the picture at the bottom left for a few seconds; tap one to open the chat. The chat card has the messages and a <em>Message</em> field with <kbd>Send</kbd>. The subtitles button on the card turns the floating messages off and on (for <a href="#always-on">Always on</a> they are off at first). Viewers do not see the chat on your picture — only on YouTube.</li>
   <li><strong>While you watch:</strong> in the app's player, a stream on air has a chat button at the top. Streams of a group channel open on YouTube instead (<a href="#watch">why</a>): for them use <kbd>⋯</kbd> on the <strong>Live</strong> tab → <kbd>Chat</kbd>, which opens the chat on its own page. On iPhone the built-in browser also has a chat button at the bottom right.</li>
+  <li><strong>New messages:</strong> while the chat is closed, a red number on the chat button counts the messages you have not seen — on the camera screen and in the player (on iPhone also in the built-in browser). Not on the Always on camera screen.</li>
 </ul>
 <p>You write as the channel you are signed in to, so on a group channel all members appear under the channel's name. Viewers write from YouTube with their own accounts. A message can be up to 200 characters. There are no sounds or vibration. When the stream ends, so does the chat: YouTube does not give it to apps afterwards.</p>
 <p>To save the app's daily YouTube limit, the chat is read only while you see it, about every 10 seconds. If the limit is used up, the app says <em>Chat is unavailable now</em> — the chat still works on YouTube.</p>
 
 <h2 id="bad-internet">When the internet is bad</h2>
-<p>A scheduled stream should start on time, even when the internet does not. So while you stream from this phone's camera, the app records a copy on the phone as well. If the stream gets through to YouTube as usual, the copy is deleted. If not, the copy goes to YouTube by itself later.</p>
+<p>A scheduled stream should start on time, even when the internet does not. So while you stream from this phone's camera, from a <a href="#from-file">video file</a> or a <a href="#lessons">lesson</a>, the app records a copy on the phone as well. If the stream gets through to YouTube as usual, the copy is deleted. If not, the copy goes to YouTube by itself later.</p>
 <ul>
-  <li><strong>No internet at the start.</strong> When the stream cannot reach YouTube, a hint counts down from the 5th second: <em>No YouTube yet: recording on the phone in N s, uploaded later</em>. After 30 seconds without YouTube the app stops trying and just records on the phone, with <em>on the phone</em> next to the timer. Pause and Stop work as usual. A quick stream started with no internet at all is recorded on the phone too.</li>
+  <li><strong>No internet at the start.</strong> When the stream cannot reach YouTube, a hint counts down from the 5th second: <em>No YouTube yet: recording on the phone in N s, uploaded later</em>. After 30 seconds without YouTube the app stops trying and just records on the phone, with <em>on the phone</em> next to the timer. Pause and Stop work as usual. A quick stream started with no internet at all is recorded on the phone too. A stream from a video file starts playing anyway, and the copy has it all — your voice over it and a lesson's template music included.</li>
   <li><strong>The internet drops on air.</strong> The app reconnects by itself and keeps recording on the phone the whole time. If the network is not back within about 45 seconds, the label says <em>Connection lost: recording on the phone</em> and the stream goes on as a recording.</li>
   <li><strong>Afterwards.</strong> The Finish form opens as usual, so you can set the title, notes and category. As soon as there is internet, the app uploads the recording to your channel — also in the background. Then it shows in <strong>Completed</strong>; while YouTube is still processing it, a small red bar moves instead of the length. The scheduled stream is removed, and the description says it was recorded on the phone and uploaded afterwards. <kbd>Delete stream</kbd> on the Finish form deletes the copy instead.</li>
+  <li id="uploads"><strong>The upload on Completed.</strong> On the <strong>Completed</strong> tab (<em>All</em>) a card shows each copy that waits: its title and how far the upload is, or why it waits — no internet, or YouTube's reason, such as the channel's daily upload limit. Don't need it? Swipe the card to the left → <kbd>Delete copy</kbd>: after a confirmation the copy is deleted from the phone; what is already on YouTube stays. The other members see the uploaded video in Completed by themselves within a few minutes.</li>
+  <li><strong>A lesson's copy</strong> goes to the students' pages like a lesson streamed as usual: into the <a href="#lessons-page">Lessons</a> playlist and the playlist of its group.</li>
   <li><strong>After a drop on air</strong> the full recording from the phone replaces the live one with the gap, so the link to the recording changes.</li>
 </ul>
-<p>This works for streams from this phone's camera — not for video files, a camera from another phone, or Always on. The phone needs at least 3 GB free; with less, no copy is made. The copy is kept in the app's own folder, not in your Photos or Gallery, and is deleted after the upload. On Android, a copy is lost if the app is closed while it is recording. YouTube also limits how many videos a channel may upload a day; over that limit, the copy waits and is uploaded later.</p>
+<p>This works for streams from this phone's camera, video files and lessons — not for a camera from another phone or Always on. The phone needs at least 3 GB free; with less, no copy is made. The copy is kept in the app's own folder, not in your Photos or Gallery, and is deleted after the upload. On Android, a copy is lost if the app is closed while it is recording. YouTube also limits how many videos a channel may upload a day; over that limit, the copy waits and is uploaded later.</p>
 
 <h2 id="schedule">Schedule a stream</h2>
 <ol>
   <li>Open the <strong>Scheduled</strong> tab and tap <kbd>+</kbd> in the header (or <kbd>Schedule a stream</kbd> when the list is empty).</li>
-  <li>Enter a <strong>Title</strong> (required) and, if you like, a <strong>Description</strong>. If you allowed location, the description already holds the street address — edit or delete it as you wish.</li>
+  <li>Enter a <strong>Title</strong> (required) and, if you like, <strong>Notes</strong> (the description). If you allowed location, the notes already holds the street address — edit or delete it as you wish.</li>
   <li>Set the <strong>Start</strong> time (at least one minute from now) and the <strong>Duration</strong>. The same stream every week? Set <strong>Repeat</strong> (<a href="#repeat">repeating streams</a>).</li>
   <li>Choose <strong>Who can watch</strong>:
     <ul>
@@ -221,8 +224,8 @@
 <dl>
   <dt><strong>Title</strong> — required</dt>
   <dd>The name viewers see on YouTube. Up to 100 characters; the signs <code>&lt;</code> and <code>&gt;</code> are not allowed. While it is empty the field is outlined in red and <kbd>Save</kbd> stays off.</dd>
-  <dt><strong>Description</strong> — optional</dt>
-  <dd>Shown under the video on YouTube and in the app's lists. If you allowed location, the app fills in the street address where you are — keep it, change it or delete it. On YouTube you will also see a last line starting with <code>emdalex:</code> — it marks the stream as yours in the app; please leave it.</dd>
+  <dt><strong>Notes</strong> — optional</dt>
+  <dd>The description: tap the row and write them on a page of their own. Shown under the video on YouTube and in the app's lists. If you allowed location, the app fills in the street address where you are — keep it, change it or delete it. On YouTube you will also see a last line starting with <code>emdalex:</code> — it marks the stream as yours in the app; please leave it.</dd>
   <dt><strong>Start at a scheduled time?</strong></dt>
   <dd>On: the stream is planned for the <strong>Start</strong> date and time below — at least one minute from now. Off: it starts as soon as you press <kbd>Stream</kbd>.</dd>
   <dt><strong>Duration</strong></dt>
@@ -297,6 +300,7 @@
   <li>The stream starts from this phone's camera, and the other phone's picture appears in the bottom-right corner. The round picture-in-picture button <kbd>⧉</kbd> at the top right turns red: tap it to remove the picture, tap it again to add it back. While the stream is paused, the corner picture is hidden too.</li>
 </ol>
 <p>Already live from <kbd>Camera</kbd>? The same <kbd>⧉</kbd> button (<em>Add a camera</em>) adds the corner picture at any time.</p>
+<p id="picture-in-picture-move"><strong>Move and resize it.</strong> Drag the corner picture with a finger to any place, and pinch it with two fingers to make it bigger or smaller — before the stream and on air. Viewers see it where you put it. The next stream starts with it in the same place and size.</p>
 
 <h3 id="no-wifi">No Wi-Fi nearby</h3>
 <p>The two phones need a shared Wi-Fi network, not a router: turn on <em>Personal Hotspot</em> on one phone and connect the other one to it. Best on the phone that streams — it sends the stream to YouTube over its mobile data anyway. iPhone and Android phones can join each other's hotspot. Then open <kbd>Use as a camera</kbd> and pick the camera as usual.</p>
@@ -334,7 +338,7 @@
   <li>In the builder, give the template a <strong>Name</strong> and add what you need with the tabs <em>Lower third</em>, <em>Corner</em>, <em>Ticker</em>, <em>Logo</em>, <em>Frame</em>, <em>Pause card</em> and <em>Sound</em>. Texts can hold <code>{title}</code>, <code>{date}</code>, <code>{time}</code> and <code>{group}</code>, which are filled in on air. Choose a font, color, outline and box, and the place on the picture.</li>
   <li>Tap <kbd>Preview</kbd> to see the template over a sample video, then <kbd>Done</kbd>.</li>
 </ol>
-<p>Pick a template when you start <a href="#always-on">Always on</a> or a <a href="#lesson-now">Lesson</a>, or in the <a href="#stream-form">stream form</a> of a lesson (<em>Template</em>). On air it cannot be changed. Logos and sounds come from <em>More → Media</em>. Templates are kept only on this phone, for the account you are signed in with.</p>
+<p>Pick a template when you start <a href="#always-on">Always on</a> or a <a href="#lesson-now">Lesson</a>, or in the <a href="#stream-form">stream form</a> of a lesson (<em>Template</em>). On air it cannot be changed. Logos and sounds come from <em>More → Media</em>. Templates are kept only on this phone, for the account you are signed in with. On every Templates page the <kbd>i</kbd> opens this section.</p>
 
 <h2 id="make-music">Make your own background music</h2>
 <p>Music under a stream makes it nicer to watch — but on YouTube someone else's song can get the stream muted, blocked or claimed. With <strong>Make Music</strong> you compose a tune yourself in a few taps, no musical skills needed: it is yours, so it is safe to use. It suits a calm <a href="#always-on">Always on</a> stream — a garden, the sea, birds at a feeder — or a lesson.</p>
@@ -370,7 +374,7 @@
 <p>YouTube chat cannot carry files, so share files through that folder. Students can hand in their homework there too, if you let them add files to it.</p>
 
 <h3 id="lessons-page">All lessons in one place</h3>
-<p><em>More → Classes → Lessons</em> lists your channel's finished lessons, newest first: date, title, the materials link and <kbd>Watch</kbd>. Every lesson saved with <kbd>Done</kbd> on the Finish form is also added to an Unlisted playlist <em>Lessons</em> on your channel. Under <em>For students</em> tap <kbd>Share lessons page</kbd> and send the link: students open <em>emdalex.com/lessons</em> in a browser, with no app and no sign-in, and see each lesson with its video and materials. Private lessons are not shown there. For one page per group with the coming lessons, use <a href="#class-schedule-students">Class schedules</a>.</p>
+<p><em>More → Classes → Lessons</em> lists your channel's finished lessons, newest first: every stream of the <em>Lesson</em> category or of a repeating stream, with or without materials — date, title, the materials link and <kbd>Watch</kbd>. Every lesson finished with <kbd>Done</kbd> on the Finish form (or uploaded from the phone after <a href="#bad-internet">a lost connection</a>) is also added to an Unlisted playlist <em>Lessons</em> on your channel. Under <em>For students</em> tap <kbd>Share lessons page</kbd> and send the link: students open <em>emdalex.com/lessons</em> in a browser, with no app and no sign-in, and see each lesson with its video and materials. Private lessons are not shown there. For one page per group with the coming lessons, use <a href="#class-schedule-students">Class schedules</a>.</p>
 
 <h2 id="class-schedule">Class schedules for teachers</h2>
 <p>Teach the same classes every week? Put your timetable into the app once. Each class becomes a lesson stream on the <strong>Scheduled</strong> tab, every week, with no need to fill in the form each time. Your students get one link per group, which shows today's and tomorrow's lessons and the recordings.</p>
@@ -434,7 +438,7 @@ Tue
 <p>The lesson streams are like any scheduled stream. Start them from <em>Ready to start</em> on the Scheduled tab, and they go to <a href="#finish">Finish</a> as usual.</p>
 
 <h3 id="class-schedule-students">Pages for students</h3>
-<p>Under <em>For students</em> on the schedule page, each group has its own page. Tap <kbd>Share</kbd> to send the link, or show the QR code. Students open it in a browser, with no app and no sign-in. They see the lesson that is live now, today's and tomorrow's lessons, and the recordings, and can add the lessons to their calendar. Tell them to bookmark the page: the link stays the same all term. Lessons must be Unlisted or Public for students to watch them.</p>
+<p>Under <em>For students</em> on the schedule page, each group has its own page. Tap <kbd>Share</kbd> to send the link, or show the QR code. Students open it in a browser, with no app and no sign-in. They see the lesson that is live now, today's and tomorrow's lessons, and the recordings, and can add the lessons to their calendar. <kbd>Copy link</kbd> on a lesson copies that lesson's link, to send it on. Tell them to bookmark the page: the link stays the same all term. Lessons must be Unlisted or Public for students to watch them.</p>
 
 <h2 id="finish">Finish a stream</h2>
 <ol>
@@ -461,7 +465,7 @@ Tue
 
 <h2 id="watch">Watch streams and recordings</h2>
 <ul>
-  <li><strong>Your own channel:</strong> tap a stream on the <strong>Live</strong> or <strong>Completed</strong> tab and it plays right in the app. Use the arrow buttons on the sides of the player to move to the previous or the next recording.</li>
+  <li><strong>Your own channel:</strong> tap a stream on the <strong>Live</strong> or <strong>Completed</strong> tab and it plays right in the app. Use the arrow buttons on the sides of the player to move to the previous or the next recording. The <kbd>i</kbd> button at the top shows the title, the date, the length and the notes over the video; tap it again to hide them.</li>
   <li><strong>A group channel:</strong> YouTube does not let apps play group-channel streams inside them, so they open on YouTube. The first time, the app asks where — in a built-in browser or in the YouTube app. You can change this later in <kbd>More</kbd> → <kbd>Settings</kbd> → <em>Watch group streams</em>.</li>
 </ul>
 <p>When someone in your group goes live, the app tells you — how and how soon is explained in <a href="#notifications">Notifications when a stream starts</a>. Live video on YouTube runs about 10–30 seconds behind; that is normal.</p>
