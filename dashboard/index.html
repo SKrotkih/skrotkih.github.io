@@ -111,7 +111,7 @@
 
 <footer>
   Read-only view of your channel's streams. Everything happens in your browser: the sign-in stays in this tab only, nothing is stored or sent anywhere but to YouTube. To schedule or go live, use the Emdalex Streams app. ·
-  <a href="/support/">Support</a> · <a href="/privacy-policy/">Privacy Policy</a>
+  <a href="/streams/support/">Support</a> · <a href="/privacy-policy/">Privacy Policy</a>
 </footer>
 
 <script>
@@ -255,7 +255,7 @@ function handleError(e) {
   if (e.reason === "quotaExceeded" || e.reason === "dailyLimitExceeded") {
     showMessage("YouTube's daily request limit for Emdalex Streams is reached. The list updates again after midnight, Pacific time.");
   } else if (e.reason === "liveStreamingNotEnabled") {
-    showMessage("Live streaming is not enabled on this channel yet. ", "How to enable it", () => location.href = "/support/channel/#enable-streaming");
+    showMessage("Live streaming is not enabled on this channel yet. ", "How to enable it", () => location.href = "/streams/support/channel/#enable-streaming");
   } else if (e.reason === "noChannel" || e.reason === "youtubeSignupRequired") {
     showMessage("This Google account has no YouTube channel. Sign out and choose the account (or the brand channel) you use in the app.");
   } else {
