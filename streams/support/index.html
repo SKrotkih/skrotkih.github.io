@@ -10,6 +10,7 @@
          max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
   h1 { font-size: 30px; margin-bottom: 4px; }
   h2 { font-size: 23px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(128,128,128,.35); }
+  h2.chapter { font-size: 28px; border-top-width: 3px; }
   h3 { font-size: 17px; margin-top: 26px; }
   .meta { opacity: .7; margin-top: 0; }
   a { color: #B3261E; }
@@ -23,6 +24,8 @@
   .pages b { color: inherit; }
   .toc { font-size: 15px; }
   .toc li { margin: 4px 0; }
+  .toc-title { margin: 20px 0 4px; }
+  .toc-title + .toc { margin-top: 0; }
   figure { margin: 16px 0; text-align: center; }
   figure img { width: 280px; max-width: 100%; height: auto; border-radius: 16px; }
   figcaption { font-size: 15px; opacity: .75; margin-top: 6px; }
@@ -51,10 +54,29 @@
   Please include your phone model, iOS or Android version and, if possible, a screenshot — we usually answer within two business days.
 </div>
 
+<p class="toc-title"><strong>Start here</strong></p>
 <ul class="toc">
   <li><a href="#before">Before you start</a></li>
   <li><a href="#sign-in">Sign in</a></li>
-  <li><a href="#screen">The main screen</a></li>
+  <li><a href="#roles">Choose your role</a></li>
+</ul>
+
+<p class="toc-title"><strong><a href="#streamer">Streamer</a></strong></p>
+<ul class="toc">
+  <li><a href="#screen">The streamer's tabs</a></li>
+  <li><a href="#streamer-start">Where to start</a></li>
+</ul>
+
+<p class="toc-title"><strong><a href="#teacher">Teacher</a></strong></p>
+<ul class="toc">
+  <li><a href="#teacher-tabs">The teacher's tabs</a></li>
+  <li><a href="#lessons">Lessons</a></li>
+  <li><a href="#class-schedule">Class schedules</a></li>
+</ul>
+
+<p class="toc-title"><strong><a href="#both">Both roles</a></strong></p>
+<ul class="toc">
+  <li><a href="#stream-tab">The Stream and More tabs</a></li>
   <li><a href="#go-live">Go live right now</a></li>
   <li><a href="#schedule">Schedule a stream</a></li>
   <li><a href="#stream-form">The stream form, field by field</a></li>
@@ -68,8 +90,6 @@
   <li><a href="#always-on">Always on: a stream with no end</a></li>
   <li><a href="#templates">Templates: texts, a logo and music on your stream</a></li>
   <li><a href="#make-music">Make your own background music</a></li>
-  <li><a href="#lessons">Lessons for teachers</a></li>
-  <li><a href="#class-schedule">Class schedules for teachers</a></li>
   <li><a href="#finish">Finish a stream</a></li>
   <li><a href="#watch">Watch streams and recordings</a></li>
   <li><a href="#notifications">Notifications when a stream starts</a></li>
@@ -96,7 +116,7 @@
 
 <h3>Steps</h3>
 <ol>
-  <li>Open the app, swipe through the short introduction and tap <kbd>Get started</kbd> (or <kbd>Skip</kbd>).</li>
+  <li>Open the app, swipe through the short introduction and tap <kbd>Get started</kbd> (or <kbd>Skip</kbd>). On iPhone the app then asks <em>Who are you?</em> — tap <kbd>Streamer</kbd> or <kbd>Teacher</kbd> (<a href="#roles">what is the difference</a>).</li>
   <li>Tap <kbd>Sign in with Google</kbd>. On iPhone the system asks whether the app may use <em>google.com</em> to sign in — tap <kbd>Continue</kbd>. On Android Google's sign-in page opens in a browser tab over the app (<em>accounts.google.com</em> at the top).</li>
   <li><strong>Choose an account.</strong> Pick your Google account (your e-mail). If it is not in the list, tap <kbd>Use another account</kbd> and enter the e-mail and password.</li>
   <li><strong>Choose your account or a brand account.</strong> If your Google account has access to more than one YouTube channel, Google shows a second list. It looks similar to the first one, but now you are choosing the <em>channel</em>:
@@ -125,14 +145,22 @@
 
 <div class="note">You stay signed in: next time the app opens straight on the main screen.</div>
 
-<h2 id="screen">The main screen</h2>
+<h2 id="roles">Choose your role</h2>
+<p>The app has two sets of tabs: one for a <a href="#streamer"><strong>Streamer</strong></a> and one for a <a href="#teacher"><strong>Teacher</strong></a>. The question <em>Who are you?</em> comes once, at the first start. Change your mind at any time, except while streaming: <kbd>More</kbd> → <em>Profile</em> → <kbd>Role</kbd>; the tabs change at once.</p>
+<p>Only the tabs differ. Your channel, streams, recordings, class schedules and settings stay the same in both roles, and other members of a group channel do not see which role you chose. The role is kept on this phone.</p>
+<div class="note"><strong>Android:</strong> roles are on iPhone for now. The Android app has the <a href="#screen">streamer's tabs</a>; lessons and class schedules are in <em>More → Classes</em>, and everything planned is on the <strong>Scheduled</strong> tab.</div>
+
+<h2 id="streamer" class="chapter">Streamer</h2>
+<p>For live streams to your family, a group or your own channel.</p>
+
+<h3 id="screen">The streamer's tabs</h3>
 <p>At the bottom there are five tabs: <strong>Scheduled</strong> · <strong>Live</strong> · <strong>Stream</strong> · <strong>Completed</strong> · <strong>More</strong>. A stream moves from Scheduled to Live to Completed.</p>
 <ul>
   <li id="ready"><strong>Scheduled</strong> — everything planned, in sections. The <kbd>+</kbd> button in the header creates a new stream.
     <ul>
       <li><strong>Ready to start</strong> (at the top) — streams that start within the next 15 minutes, with a countdown. They start by themselves at their time; tap your own to go live at once.</li>
       <li><strong>Scheduled</strong> — streams further ahead. A stream moves up to <em>Ready to start</em> by itself 15 minutes before its start.</li>
-      <li><strong>Repeating</strong> — your <a href="#repeat">repeating streams</a>, such as a weekly lesson.</li>
+      <li><strong>Repeating</strong> — your <a href="#repeat">repeating streams</a>, such as a weekly training.</li>
       <li><strong>Drafts</strong> — streams saved without a start time, kept only on this phone.</li>
       <li><strong>Expired</strong> — your streams that were not started in time (red date); tap one to set a new time.</li>
     </ul>
@@ -141,15 +169,124 @@
   <li><strong>Live</strong> — streams on air right now, from this phone or any other phone signed in to the same channel.</li>
   <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: everything that starts a stream right now (<a href="#stream-tab">below</a>).</li>
   <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title and notes (your recent searches drop down under the field; <kbd>✕</kbd> forgets one) or sort by date. The list updates by itself: a recording's real length once YouTube has it, and copies <a href="#bad-internet">uploaded from the phone</a> — also from another member's phone. <kbd>⋯</kbd> in the header opens History, Favorites and Categories.</li>
-  <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, settings, this guide, classes, templates and media (<a href="#more">below</a>).</li>
+  <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, role, settings, this guide, templates and media (<a href="#more">below</a>).</li>
 </ul>
 <p>Your own streams are marked with a <strong>dot</strong> before the title: green for public, blue for unlisted, red for private. Only you can start, edit, finish or delete them; on a group channel you see the others' streams too, but cannot change them. To delete one of your streams, swipe its row to the left.</p>
-<p id="stream-tab">The round red <kbd>▶</kbd> button opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now, in two sections: <strong>Start a stream</strong> — <a href="#go-live"><kbd>Camera</kbd></a>, <a href="#from-file"><kbd>Video file</kbd></a>, <a href="#always-on"><kbd>Always on</kbd></a> and <a href="#lesson-now"><kbd>Lesson</kbd></a>; <strong>Two phones</strong> — <a href="#use-as-camera"><kbd>Use as a camera</kbd></a>, then <a href="#another-phone-camera"><kbd>Remote camera</kbd></a> and <a href="#picture-in-picture"><kbd>Picture in Picture</kbd></a> (two phones on the same Wi-Fi and YouTube channel: one is the camera, the other streams its picture, full screen or in a corner). The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
-<p id="more">The <strong>More</strong> tab (<kbd>⋯</kbd>, the last one) has five sections:</p>
+<h3 id="streamer-start">Where to start</h3>
 <ul>
-  <li><strong>Profile</strong> — the channel you are signed in to, <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, frame rate, quality and stream length, <a href="#always-on-recordings">Always on recordings</a>, subscribers) and <kbd>Log Out</kbd>.</li>
+  <li><strong>Now:</strong> the red <kbd>▶</kbd> button → <kbd>Camera</kbd> — <a href="#go-live">Go live right now</a>.</li>
+  <li><strong>Later:</strong> <kbd>+</kbd> on <strong>Scheduled</strong> — <a href="#schedule">Schedule a stream</a>, once or <a href="#repeat">every week</a>.</li>
+  <li><strong>A video you already have:</strong> <a href="#from-file">Stream videos from your library</a>.</li>
+  <li><strong>All day long:</strong> <a href="#always-on">Always on</a>.</li>
+  <li><strong>With your group:</strong> <a href="/streams/support/group/">A channel for your group</a>.</li>
+</ul>
+
+<h2 id="teacher" class="chapter">Teacher</h2>
+<p>For lessons on air, a weekly timetable and recordings for your students.</p>
+
+<h3 id="teacher-tabs">The teacher's tabs</h3>
+<p>At the bottom there are five tabs: <strong>Today</strong> · <strong>Classes</strong> · <strong>Stream</strong> · <strong>Lessons</strong> · <strong>More</strong>.</p>
+<ul>
+  <li><strong>Today</strong> — what is on air now is at the top, then <em>Ready to start</em> (the next 15 minutes, with a countdown), the rest of <em>Today</em> and <em>Coming up</em>. Streams that are not lessons are here too, as are your repeating streams, drafts and expired streams. A lesson starts by itself at its time while the app is open; tap your own in <em>Ready to start</em> to go live at once. The <a href="#scheduled-filter">filter</a> by subject, group and day is in the header.</li>
+  <li><strong>Classes</strong> — your <a href="#class-schedule">class schedules</a>: put the timetable in once, and the lessons come every week.</li>
+  <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: start something right now, for example a <a href="#lesson-now">lesson</a>.</li>
+  <li><strong>Lessons</strong> — the recordings. <kbd>Lessons</kbd> shows only lessons: tap one for its materials and <kbd>Watch the lesson</kbd>. <kbd>All</kbd>, <kbd>Mine</kbd> and <kbd>New</kbd> (the last 7 days) show other recordings too. <kbd>Share lessons page</kbd> above the list gives the <a href="#lessons-page">link for your students</a>.</li>
+  <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, role, settings, this guide, templates and media (<a href="#more">below</a>).</li>
+</ul>
+
+<h3 id="teacher-start">Where to start</h3>
+<ol>
+  <li>On <strong>Classes</strong> <a href="#class-schedule-new">create a schedule</a>: paste your timetable or fill it in by hand.</li>
+  <li>Turn on <em>Will schedule a stream?</em> for the classes you stream and <a href="#class-schedule-lessons">schedule the lessons</a>.</li>
+  <li>Send each group <a href="#class-schedule-students">its page</a>, as a link or a QR code.</li>
+  <li>At lesson time open <strong>Today</strong>. After the lesson <a href="#lesson-materials">add the materials</a> on the Finish form.</li>
+</ol>
+
+<h2 id="lessons">Lessons</h2>
+<p>Teach online, or stream your classes for students who could not come? A lesson is a stream in the <em>Lesson</em> category. It can carry a <a href="#templates">template</a> and a link to your materials, <a href="#repeat">repeat every week</a>, and the recordings are collected on one page for your students. For a whole timetable at once, see <a href="#class-schedule">Class schedules</a>.</p>
+
+<h3 id="lesson-now">Start a lesson right now</h3>
+<p>Tap the round red <kbd>▶</kbd> button and then the <kbd>Lesson</kbd> tile. If you have templates, tick the one to show (or none) and tap <kbd>Start</kbd>. The lesson goes live from this phone's camera, titled <em>Lesson</em>, in the <em>Lesson</em> category. When you finish it, the Finish form has the <a href="#lesson-materials">Lesson</a> section open. A lesson planned ahead is a usual scheduled stream with the category <em>Lesson</em>; its <a href="#stream-form">form</a> also has the <em>Template</em> row.</p>
+
+<h3 id="lesson-materials">Lesson materials on the Finish form</h3>
+<p>When a lesson ends, the Finish form has a <strong>Lesson</strong> section with <em>Link to materials</em> — a link to a folder or a document with the slides, tasks and so on (Google Drive, Dropbox, OneDrive…). The app fills in the link from the last lesson of the same repeating stream or with the same title; change it if needed and tap <kbd>Done</kbd>. The link goes into the description on YouTube under <em>Materials:</em>, so students see it under the video. For a stream of another category, tap <kbd>Lesson materials</kbd> on the Finish form to open the section.</p>
+<p>YouTube chat cannot carry files, so share files through that folder. Students can hand in their homework there too, if you let them add files to it.</p>
+
+<h3 id="lessons-page">All lessons in one place</h3>
+<p>The <strong>Lessons</strong> tab (on Android <em>More → Classes → Lessons</em>) lists your channel's finished lessons, newest first: every stream of the <em>Lesson</em> category or of a repeating stream, with or without materials — date, title, the materials link and <kbd>Watch</kbd>. Every lesson finished with <kbd>Done</kbd> on the Finish form (or uploaded from the phone after <a href="#bad-internet">a lost connection</a>) is also added to an Unlisted playlist <em>Lessons</em> on your channel. Above the list tap <kbd>Share lessons page</kbd> and send the link: students open <em>emdalex.com/lessons</em> in a browser, with no app and no sign-in, and see each lesson with its video and materials. Private lessons are not shown there. For one page per group with the coming lessons, use <a href="#class-schedule-students">Class schedules</a>.</p>
+
+<h2 id="class-schedule">Class schedules</h2>
+<p>Teach the same classes every week? Put your timetable into the app once. Each class becomes a lesson stream on the <strong>Today</strong> tab, every week, with no need to fill in the form each time. Your students get one link per group, which shows today's and tomorrow's lessons and the recordings.</p>
+<p>Class schedules are on the <strong>Classes</strong> tab (on Android <em>More → Classes → Class schedules</em>). Each schedule is a tile with its name, groups, number of classes and whether its lessons are created (<em>Not created yet</em> or <em>Created</em> with the date), plus the buttons <kbd>Edit</kbd>, <kbd>Copy</kbd> and <kbd>Delete</kbd>. A schedule is kept on your phone.</p>
+
+<h3 id="class-schedule-new">Create a new schedule</h3>
+<p>Tap the first tile, <kbd>Create a new Class Schedule</kbd>. The schedule page opens with the class form on top and the table of classes below it. There are three ways to fill it.</p>
+<ul>
+  <li><strong>Copy your timetable.</strong> Copy it as text from a note, a message, an e-mail or a document, and tap <kbd>Paste</kbd> (the clipboard icon at the top of the page). See <a href="#class-schedule-copy">What to copy</a>.</li>
+  <li><strong>From a file.</strong> Tap the folder icon next to <kbd>Paste</kbd> and choose a text file (<em>.txt</em>).</li>
+  <li><strong>From another app.</strong> In Notes, Telegram, Files or another app, tap <kbd>Share</kbd> and choose <em>E-Streams</em>. You can share a whole note, selected text or a <em>.txt</em> file. In Notes, if the share sheet says <em>Collaborate</em> or <em>Share a Link</em> at the top, switch it to <em>Send Copy</em> first. The app opens and asks where to put the timetable: <em>New Class Schedule</em> or one of your schedules.</li>
+</ul>
+<p>Or fill the class form by hand, one class at a time (see <a href="#class-schedule-form">The class form</a>).</p>
+<p>If the timetable has pair numbers or lessons with only a start time, the <strong>Lesson Times</strong> step opens first. There you set when each pair starts and how long a pair lasts, or how long a lesson lasts. Below that is everything the app read from your text. The app remembers your pair times and your own words for a pair (<em>пара</em>, <em>п.</em>, <em>lesson</em>…) for the next time. Tap <kbd>Create a new Class Schedule</kbd> and the classes go into the table.</p>
+<p>Give the schedule a <strong>Name</strong> if you like, such as <em>Autumn 2026</em>. The name shows on the tile and on the lesson tiles on the Today tab.</p>
+
+<h3 id="class-schedule-copy">What to copy</h3>
+<p>Plain text, in any language, with one line per lesson, set out like this:</p>
+<ul>
+  <li>a line with the <strong>subject</strong>;</li>
+  <li>a line with the <strong>day</strong> (<em>Mon</em>, <em>Tuesday</em>, <em>Пн</em>…);</li>
+  <li>then one line per lesson on that day: the <strong>time</strong> or the <strong>pair number</strong>, a dash and the <strong>group</strong>.</li>
+</ul>
+<p>With times:</p>
+<pre>Mechanics
+Mon
+9:00 - 9A
+14:00 - 9A
+Wed
+10:30-12:00 - 10B</pre>
+<p>With pair numbers:</p>
+<pre>Math modelling
+Mon
+2 pair - 8C
+Tue
+1 pair - 9A
+4 pair - 9A</pre>
+<p>A line like <em>10:30-12:00</em> keeps its own end time. Group names written in Cyrillic, such as <em>9А</em>, are kept in Latin letters (<em>9A</em>). Lines the app could not read are listed under <em>Not understood</em> with the reason. Add those classes with the form, or tap <kbd>Hide These Lines</kbd>. If the text does not look like a timetable at all, the app opens this guide and leaves the table as it was.</p>
+
+<h3 id="class-schedule-form">The class form</h3>
+<ul>
+  <li><strong>Subject</strong> and <strong>Group</strong>: type them, or tap the arrow to pick one you used before.</li>
+  <li><strong>Days</strong>: tap one or several. Each day becomes its own row in the table.</li>
+  <li><strong>Start</strong>: tap <kbd>Set Time</kbd>. Then set the <strong>Length</strong> in hours or an <strong>End time</strong>.</li>
+  <li><strong>Notes</strong>, up to 600 characters. Students see them in each lesson's description.</li>
+  <li><strong>Will schedule a stream?</strong> This is off by default. Turn it on for the classes you want to stream. Only these become lessons on YouTube; the rest stay in the table so the timetable is complete.</li>
+</ul>
+<p>Subject, Group, a day and Start are required. Tap <kbd>Add to Schedule</kbd>. The buttons above the form are <kbd>Undo</kbd>, <kbd>Clear</kbd> (empties the form), <kbd>Preview</kbd> (the week as a calendar) and <kbd>i</kbd> (this guide).</p>
+
+<h3 id="class-schedule-edit">Change a schedule</h3>
+<p>Tap <kbd>Edit</kbd> on its tile. The first class is in the form. Tap any row of the table to change that class, then tap <kbd>Save Changes</kbd>. The button only appears once something has changed. Rows with a video icon will have a stream. Everything is saved as you go.</p>
+<p><strong>Your timetable changed?</strong> Copy the new version and tap <kbd>Paste</kbd>, or share it to the app and choose this schedule. Classes with the same subject, group, day and time are updated, and new ones are added. Every new or changed row is marked red. A pasted class keeps its notes and its stream setting; a new one comes without a stream.</p>
+<p><kbd>Copy</kbd> on a tile makes a copy of the schedule, such as one for the next term, which you can then change. <kbd>Delete</kbd> asks whether to delete its coming lessons from YouTube too or keep them.</p>
+
+<h3 id="class-schedule-lessons">Schedule the lessons</h3>
+<ol>
+  <li>On the schedule page, tap <kbd>Schedule</kbd> at the top right. The <strong>Schedule Lessons</strong> page shows what will happen: <em>New</em>, <em>Removed</em> and <em>Unchanged</em> classes, as a week calendar or as a list.</li>
+  <li>Tap <kbd>Schedule Lessons</kbd> at the bottom. Each class with a stream becomes a repeating lesson: its streams appear on the <strong>Today</strong> tab, Unlisted, category <em>Lesson</em>, titled <em>Subject · Group</em>.</li>
+</ol>
+<p>The app puts lessons on YouTube for the week ahead only, and the next ones follow day by day, so open the app now and then. When you schedule again after a change, a removed or changed class has its coming lessons deleted from YouTube, and a changed class starts anew.</p>
+<p>The lesson streams are like any scheduled stream. Start them from <em>Ready to start</em> on the Today tab, and they go to <a href="#finish">Finish</a> as usual.</p>
+
+<h3 id="class-schedule-students">Pages for students</h3>
+<p>Under <em>For students</em> on the schedule page, each group has its own page. Tap <kbd>Share</kbd> to send the link, or show the QR code. Students open it in a browser, with no app and no sign-in. They see the lesson that is live now, today's and tomorrow's lessons, and the recordings, and can add the lessons to their calendar. <kbd>Copy link</kbd> on a lesson copies that lesson's link, to send it on. Tell them to bookmark the page: the link stays the same all term. Lessons must be Unlisted or Public for students to watch them.</p>
+
+<h2 id="both" class="chapter">Both roles</h2>
+<p>Everything below works the same for a streamer and a teacher. It uses the streamer's names of the tabs; a teacher finds <strong>Scheduled</strong> and <strong>Live</strong> on <strong>Today</strong>, and <strong>Completed</strong> on <strong>Lessons</strong>.</p>
+<p id="stream-tab">The round red <kbd>▶</kbd> button opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now, in two sections: <strong>Start a stream</strong> — <a href="#go-live"><kbd>Camera</kbd></a>, <a href="#from-file"><kbd>Video file</kbd></a>, <a href="#always-on"><kbd>Always on</kbd></a> and <a href="#lesson-now"><kbd>Lesson</kbd></a>; <strong>Two phones</strong> — <a href="#use-as-camera"><kbd>Use as a camera</kbd></a>, then <a href="#another-phone-camera"><kbd>Remote camera</kbd></a> and <a href="#picture-in-picture"><kbd>Picture in Picture</kbd></a> (two phones on the same Wi-Fi and YouTube channel: one is the camera, the other streams its picture, full screen or in a corner). The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
+<p id="more">The <strong>More</strong> tab (<kbd>⋯</kbd>, the last one) has these sections:</p>
+<ul>
+  <li><strong>Profile</strong> — the channel you are signed in to, your <a href="#roles"><kbd>Role</kbd></a> (iPhone), <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, frame rate, quality and stream length, <a href="#always-on-recordings">Always on recordings</a>, subscribers) and <kbd>Log Out</kbd>.</li>
   <li><strong>Support</strong> — <kbd>Quick Start</kbd> (the introduction again), <kbd>Open the guide</kbd> (this page) and <kbd>About us</kbd>.</li>
-  <li><strong>Classes</strong> — <a href="#class-schedule"><kbd>Class schedules</kbd></a> and <a href="#lessons-page"><kbd>Lessons</kbd></a>, for teachers.</li>
+  <li><strong>Classes</strong> — <a href="#class-schedule"><kbd>Class schedules</kbd></a> and <a href="#lessons-page"><kbd>Lessons</kbd></a>, for teachers. Android only: on iPhone they are tabs of the <a href="#teacher">Teacher</a> role.</li>
   <li><strong>Templates</strong> — your <a href="#templates">templates</a>, with how many you have: texts, a logo, a frame and music shown on Always on streams and lessons.</li>
   <li><strong>Media</strong> — <kbd>Sounds</kbd> and <kbd>Images</kbd> for your templates, kept only on this phone. In Sounds you can also <a href="#make-music">make your own music</a>.</li>
 </ul>
@@ -209,6 +346,17 @@
   <li>Tap <kbd>Save</kbd>. The stream appears on <strong>Scheduled</strong>, and 15 minutes before the start it moves up to the <strong>Ready to start</strong> section.</li>
 </ol>
 <p><strong>At the start time</strong> the app goes live by itself if it is open. If the app is in the background, you get a <em>Time to go live</em> notification — tap it and the stream starts. You can also start earlier: on <strong>Scheduled</strong> → <em>Ready to start</em> tap your stream (<em>Tap to go live now</em>). Phone on a tripod and you won't be holding it at the start? Let it <a href="#wake">wake up for the stream</a>.</p>
+
+<h3 id="repeat">Repeating streams</h3>
+<p>For a stream at the same time every week — a lesson, a service, a training — schedule it once. The app calls each stream of the series a <em>lesson</em>.</p>
+<ol>
+  <li>On the <strong>Scheduled</strong> tab tap <kbd>+</kbd>, fill in the title and set the <strong>Start</strong> of the first lesson.</li>
+  <li>Under Start, set <strong>Repeat</strong>: <em>Every week</em> (on the day of the Start), <em>Every weekday</em> (Monday to Friday) or <em>Custom</em>, and tap the days. Then <strong>Ends</strong>: <em>Never</em>, <em>On date</em> or <em>After</em> a number of lessons. A line below sums it up, for example <em>Every Mon and Wed at 09:00 · until 20 Jun</em>.</li>
+  <li>Tap <kbd>Save</kbd>.</li>
+</ol>
+<p>Each lesson is a stream of its own, with its own link. The app puts them on YouTube <strong>one week ahead</strong>, and adds the next ones as the days go by — so open the app at least once a week. A lesson that would overlap another of your streams is skipped. Lessons show a repeat icon next to the date.</p>
+<p>The rule itself is on the <strong>Scheduled</strong> tab, in the <em>Repeating</em> section. Tap it (or <kbd>Edit</kbd>) to change the days, time or end: the coming lessons are replaced with new ones, so their links change. <kbd>⋯</kbd> → <kbd>Stop repeating</kbd> asks whether to delete the lessons already on YouTube or keep them. The rule is kept on the phone that created it. <a href="#stream-form">Add to Calendar</a> adds one repeating event.</p>
+<p id="schedule-again"><strong>Schedule again.</strong> On the <strong>Completed</strong> tab tap <kbd>⋯</kbd> on a stream → <kbd>Schedule again</kbd>: a new stream form opens with the same title, notes, category and settings, starting on the next same weekday at the same time.</p>
 
 <h3 id="wake">Wake the phone for your stream</h3>
 <p>Turn on <kbd>More</kbd> → <kbd>Settings</kbd> → <em>My scheduled streams</em> → <kbd>Wake me for my streams</kbd> (off by default). Then, at the start time of each stream you scheduled, the phone rings an alarm and wakes up — even when it is locked, the screen is off or the app is closed:</p>
@@ -351,94 +499,6 @@
 </ol>
 <p><strong>Play it on your stream.</strong> In <em>More → Templates</em> open a template, choose the <kbd>Sound</kbd> tab, tap <kbd>+</kbd> and pick your music. Start a stream with that template — the music plays under it for as long as the stream lasts and is not played aloud on your phone. Set its loudness with <em>Volume</em>, or choose <em>Only on pause</em> to hear it only while the stream is paused.</p>
 <p>The music is made by the app itself on your phone: no internet, no samples from other people's recordings. It stays on the phone with your other sounds.</p>
-
-<h2 id="lessons">Lessons for teachers</h2>
-<p>Teach online, or stream your classes for students who could not come? A lesson is a stream in the <em>Lesson</em> category. It can carry a <a href="#templates">template</a> and a link to your materials, repeat every week, and the recordings are collected on one page for your students. For a whole timetable at once, see <a href="#class-schedule">Class schedules</a>.</p>
-
-<h3 id="lesson-now">Start a lesson right now</h3>
-<p>Tap the round red <kbd>▶</kbd> button and then the <kbd>Lesson</kbd> tile. If you have templates, tick the one to show (or none) and tap <kbd>Start</kbd>. The lesson goes live from this phone's camera, titled <em>Lesson</em>, in the <em>Lesson</em> category. When you finish it, the Finish form has the <a href="#lesson-materials">Lesson</a> section open. A lesson planned ahead is a usual scheduled stream with the category <em>Lesson</em>; its <a href="#stream-form">form</a> also has the <em>Template</em> row.</p>
-
-<h3 id="repeat">Repeating streams</h3>
-<p>For a class at the same time every week, schedule it once:</p>
-<ol>
-  <li>On the <strong>Scheduled</strong> tab tap <kbd>+</kbd>, fill in the title and set the <strong>Start</strong> of the first lesson.</li>
-  <li>Under Start, set <strong>Repeat</strong>: <em>Every week</em> (on the day of the Start), <em>Every weekday</em> (Monday to Friday) or <em>Custom</em>, and tap the days. Then <strong>Ends</strong>: <em>Never</em>, <em>On date</em> or <em>After</em> a number of lessons. A line below sums it up, for example <em>Every Mon and Wed at 09:00 · until 20 Jun</em>.</li>
-  <li>Tap <kbd>Save</kbd>.</li>
-</ol>
-<p>Each lesson is a stream of its own, with its own link. The app puts them on YouTube <strong>one week ahead</strong>, and adds the next ones as the days go by — so open the app at least once a week. A lesson that would overlap another of your streams is skipped. Lessons show a repeat icon next to the date.</p>
-<p>The rule itself is on the <strong>Scheduled</strong> tab, in the <em>Repeating</em> section. Tap it (or <kbd>Edit</kbd>) to change the days, time or end: the coming lessons are replaced with new ones, so their links change. <kbd>⋯</kbd> → <kbd>Stop repeating</kbd> asks whether to delete the lessons already on YouTube or keep them. The rule is kept on the phone that created it. <a href="#stream-form">Add to Calendar</a> adds one repeating event.</p>
-<p id="schedule-again"><strong>Schedule again.</strong> On the <strong>Completed</strong> tab tap <kbd>⋯</kbd> on a stream → <kbd>Schedule again</kbd>: a new stream form opens with the same title, notes, category and settings, starting on the next same weekday at the same time.</p>
-
-<h3 id="lesson-materials">Lesson materials on the Finish form</h3>
-<p>When a lesson ends, the Finish form has a <strong>Lesson</strong> section with <em>Link to materials</em> — a link to a folder or a document with the slides, tasks and so on (Google Drive, Dropbox, OneDrive…). The app fills in the link from the last lesson of the same repeating stream or with the same title; change it if needed and tap <kbd>Done</kbd>. The link goes into the description on YouTube under <em>Materials:</em>, so students see it under the video. For a stream of another category, tap <kbd>Lesson materials</kbd> on the Finish form to open the section.</p>
-<p>YouTube chat cannot carry files, so share files through that folder. Students can hand in their homework there too, if you let them add files to it.</p>
-
-<h3 id="lessons-page">All lessons in one place</h3>
-<p><em>More → Classes → Lessons</em> lists your channel's finished lessons, newest first: every stream of the <em>Lesson</em> category or of a repeating stream, with or without materials — date, title, the materials link and <kbd>Watch</kbd>. Every lesson finished with <kbd>Done</kbd> on the Finish form (or uploaded from the phone after <a href="#bad-internet">a lost connection</a>) is also added to an Unlisted playlist <em>Lessons</em> on your channel. Under <em>For students</em> tap <kbd>Share lessons page</kbd> and send the link: students open <em>emdalex.com/lessons</em> in a browser, with no app and no sign-in, and see each lesson with its video and materials. Private lessons are not shown there. For one page per group with the coming lessons, use <a href="#class-schedule-students">Class schedules</a>.</p>
-
-<h2 id="class-schedule">Class schedules for teachers</h2>
-<p>Teach the same classes every week? Put your timetable into the app once. Each class becomes a lesson stream on the <strong>Scheduled</strong> tab, every week, with no need to fill in the form each time. Your students get one link per group, which shows today's and tomorrow's lessons and the recordings.</p>
-<p>Class schedules are in <em>More → Classes → Class schedules</em>. Each schedule is a tile with its name, groups, number of classes and whether its lessons are created (<em>Not created yet</em> or <em>Created</em> with the date), plus the buttons <kbd>Edit</kbd>, <kbd>Copy</kbd> and <kbd>Delete</kbd>. A schedule is kept on your phone.</p>
-
-<h3 id="class-schedule-new">Create a new schedule</h3>
-<p>Tap the first tile, <kbd>Create a new Class Schedule</kbd>. The schedule page opens with the class form on top and the table of classes below it. There are three ways to fill it.</p>
-<ul>
-  <li><strong>Copy your timetable.</strong> Copy it as text from a note, a message, an e-mail or a document, and tap <kbd>Paste</kbd> (the clipboard icon at the top of the page). See <a href="#class-schedule-copy">What to copy</a>.</li>
-  <li><strong>From a file.</strong> Tap the folder icon next to <kbd>Paste</kbd> and choose a text file (<em>.txt</em>).</li>
-  <li><strong>From another app.</strong> In Notes, Telegram, Files or another app, tap <kbd>Share</kbd> and choose <em>E-Streams</em>. You can share a whole note, selected text or a <em>.txt</em> file. In Notes, if the share sheet says <em>Collaborate</em> or <em>Share a Link</em> at the top, switch it to <em>Send Copy</em> first. The app opens and asks where to put the timetable: <em>New Class Schedule</em> or one of your schedules.</li>
-</ul>
-<p>Or fill the class form by hand, one class at a time (see <a href="#class-schedule-form">The class form</a>).</p>
-<p>If the timetable has pair numbers or lessons with only a start time, the <strong>Lesson Times</strong> step opens first. There you set when each pair starts and how long a pair lasts, or how long a lesson lasts. Below that is everything the app read from your text. The app remembers your pair times and your own words for a pair (<em>пара</em>, <em>п.</em>, <em>lesson</em>…) for the next time. Tap <kbd>Create a new Class Schedule</kbd> and the classes go into the table.</p>
-<p>Give the schedule a <strong>Name</strong> if you like, such as <em>Autumn 2026</em>. The name shows on the tile and on the lesson tiles on the Scheduled tab.</p>
-
-<h3 id="class-schedule-copy">What to copy</h3>
-<p>Plain text, in any language, with one line per lesson, set out like this:</p>
-<ul>
-  <li>a line with the <strong>subject</strong>;</li>
-  <li>a line with the <strong>day</strong> (<em>Mon</em>, <em>Tuesday</em>, <em>Пн</em>…);</li>
-  <li>then one line per lesson on that day: the <strong>time</strong> or the <strong>pair number</strong>, a dash and the <strong>group</strong>.</li>
-</ul>
-<p>With times:</p>
-<pre>Mechanics
-Mon
-9:00 - 9A
-14:00 - 9A
-Wed
-10:30-12:00 - 10B</pre>
-<p>With pair numbers:</p>
-<pre>Math modelling
-Mon
-2 pair - 8C
-Tue
-1 pair - 9A
-4 pair - 9A</pre>
-<p>A line like <em>10:30-12:00</em> keeps its own end time. Group names written in Cyrillic, such as <em>9А</em>, are kept in Latin letters (<em>9A</em>). Lines the app could not read are listed under <em>Not understood</em> with the reason. Add those classes with the form, or tap <kbd>Hide These Lines</kbd>. If the text does not look like a timetable at all, the app opens this guide and leaves the table as it was.</p>
-
-<h3 id="class-schedule-form">The class form</h3>
-<ul>
-  <li><strong>Subject</strong> and <strong>Group</strong>: type them, or tap the arrow to pick one you used before.</li>
-  <li><strong>Days</strong>: tap one or several. Each day becomes its own row in the table.</li>
-  <li><strong>Start</strong>: tap <kbd>Set Time</kbd>. Then set the <strong>Length</strong> in hours or an <strong>End time</strong>.</li>
-  <li><strong>Notes</strong>, up to 600 characters. Students see them in each lesson's description.</li>
-  <li><strong>Will schedule a stream?</strong> This is off by default. Turn it on for the classes you want to stream. Only these become lessons on YouTube; the rest stay in the table so the timetable is complete.</li>
-</ul>
-<p>Subject, Group, a day and Start are required. Tap <kbd>Add to Schedule</kbd>. The buttons above the form are <kbd>Undo</kbd>, <kbd>Clear</kbd> (empties the form), <kbd>Preview</kbd> (the week as a calendar) and <kbd>i</kbd> (this guide).</p>
-
-<h3 id="class-schedule-edit">Change a schedule</h3>
-<p>Tap <kbd>Edit</kbd> on its tile. The first class is in the form. Tap any row of the table to change that class, then tap <kbd>Save Changes</kbd>. The button only appears once something has changed. Rows with a video icon will have a stream. Everything is saved as you go.</p>
-<p><strong>Your timetable changed?</strong> Copy the new version and tap <kbd>Paste</kbd>, or share it to the app and choose this schedule. Classes with the same subject, group, day and time are updated, and new ones are added. Every new or changed row is marked red. A pasted class keeps its notes and its stream setting; a new one comes without a stream.</p>
-<p><kbd>Copy</kbd> on a tile makes a copy of the schedule, such as one for the next term, which you can then change. <kbd>Delete</kbd> asks whether to delete its coming lessons from YouTube too or keep them.</p>
-
-<h3 id="class-schedule-lessons">Schedule the lessons</h3>
-<ol>
-  <li>On the schedule page, tap <kbd>Schedule</kbd> at the top right. The <strong>Schedule Lessons</strong> page shows what will happen: <em>New</em>, <em>Removed</em> and <em>Unchanged</em> classes, as a week calendar or as a list.</li>
-  <li>Tap <kbd>Schedule Lessons</kbd> at the bottom. Each class with a stream becomes a repeating lesson: its streams appear on the <strong>Scheduled</strong> tab, Unlisted, category <em>Lesson</em>, titled <em>Subject · Group</em>.</li>
-</ol>
-<p>The app puts lessons on YouTube for the week ahead only, and the next ones follow day by day, so open the app now and then. When you schedule again after a change, a removed or changed class has its coming lessons deleted from YouTube, and a changed class starts anew.</p>
-<p>The lesson streams are like any scheduled stream. Start them from <em>Ready to start</em> on the Scheduled tab, and they go to <a href="#finish">Finish</a> as usual.</p>
-
-<h3 id="class-schedule-students">Pages for students</h3>
-<p>Under <em>For students</em> on the schedule page, each group has its own page. Tap <kbd>Share</kbd> to send the link, or show the QR code. Students open it in a browser, with no app and no sign-in. They see the lesson that is live now, today's and tomorrow's lessons, and the recordings, and can add the lessons to their calendar. <kbd>Copy link</kbd> on a lesson copies that lesson's link, to send it on. Tell them to bookmark the page: the link stays the same all term. Lessons must be Unlisted or Public for students to watch them.</p>
 
 <h2 id="finish">Finish a stream</h2>
 <ol>
