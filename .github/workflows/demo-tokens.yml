@@ -1,4 +1,4 @@
-# Checks the App Review demo tokens every 6 hours (and on demand).
+# Checks the App Store and Google Play review demo tokens every 6 hours (and on demand).
 # A failed run = a token was refused: GitHub emails the repo owner; make a new token
 # (`new-token` access code in a debug build) and update the file.
 name: Demo tokens
@@ -27,4 +27,6 @@ jobs:
         env:
           STREAMS_IOS_CLIENT_ID: ${{ secrets.STREAMS_IOS_CLIENT_ID }}
           STUDIO_IOS_CLIENT_ID: ${{ secrets.STUDIO_IOS_CLIENT_ID }}
+          STREAMS_ANDROID_CLIENT_ID: ${{ secrets.STREAMS_ANDROID_CLIENT_ID }}
+          STUDIO_ANDROID_CLIENT_ID: ${{ secrets.STUDIO_ANDROID_CLIENT_ID }}
         run: python3 tools/check_demo_tokens.py

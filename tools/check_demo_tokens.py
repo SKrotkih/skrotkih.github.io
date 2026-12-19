@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Checks that the App Review demo tokens (ADR 36) still work.
+"""Checks that the App Store and Google Play review demo tokens (ADR 36) still work.
 
 Each demo file holds a refresh token (XOR "emdalex-demo" + Base64, `token_x`). The script
 exchanges it at Google's token endpoint with the client it belongs to and prints only the
 status and scopes, never a token. Exit code 1 if any token is refused (expired or revoked).
 
 Client IDs come from the environment (GitHub Actions secrets; locally: export them):
-  STREAMS_IOS_CLIENT_ID -> demo/review-7k3m9q.json
-  STUDIO_IOS_CLIENT_ID  -> studio/demo/review-7k3m9q.json
+  STREAMS_IOS_CLIENT_ID     -> demo/review-7k3m9q.json
+  STUDIO_IOS_CLIENT_ID      -> studio/demo/review-7k3m9q.json
+  STREAMS_ANDROID_CLIENT_ID -> demo/android-5t8w2k.json
+  STUDIO_ANDROID_CLIENT_ID  -> studio/demo/android-5t8w2k.json
 A file whose client ID is not set is skipped.
 """
 import base64
@@ -23,6 +25,8 @@ KEY = b"emdalex-demo"
 TOKENS = [
     ("Streams iOS", "demo/review-7k3m9q.json", "STREAMS_IOS_CLIENT_ID"),
     ("Studio iOS", "studio/demo/review-7k3m9q.json", "STUDIO_IOS_CLIENT_ID"),
+    ("Streams Android", "demo/android-5t8w2k.json", "STREAMS_ANDROID_CLIENT_ID"),
+    ("Studio Android", "studio/demo/android-5t8w2k.json", "STUDIO_ANDROID_CLIENT_ID"),
 ]
 YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 
