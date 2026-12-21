@@ -32,6 +32,14 @@
   .doc figcaption { font-size: 15px; opacity: .75; margin-top: 6px; }
   .doc footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
   .doc footer a { margin-right: 18px; }
+  /* Role colours, as in the app (ADR 56): Streamer red, Teacher blue */
+  .doc { --streamer: light-dark(#C8261C, #ff8a80); --teacher: light-dark(#1A5FB4, #8ab4f8); }
+  .doc .toc-title.streamer a { color: var(--streamer); }
+  .doc .toc-title.teacher a { color: var(--teacher); }
+  .doc .in-streamer h2.chapter { border-top-color: var(--streamer); color: var(--streamer); }
+  .doc .in-teacher h2.chapter { border-top-color: var(--teacher); color: var(--teacher); }
+  .doc .in-teacher a { color: var(--teacher); }
+  .doc .in-teacher .note { border-left-color: var(--teacher); background: rgba(26,95,180,.08); }
 </style>
 </head>
 <body>
@@ -66,13 +74,13 @@
   <li><a href="#roles">Choose your role</a></li>
 </ul>
 
-<p class="toc-title"><strong><a href="#streamer">Streamer</a></strong></p>
+<p class="toc-title streamer"><strong><a href="#streamer">Streamer</a></strong></p>
 <ul class="toc">
   <li><a href="#screen">The streamer's tabs</a></li>
   <li><a href="#streamer-start">Where to start</a></li>
 </ul>
 
-<p class="toc-title"><strong><a href="#teacher">Teacher</a></strong></p>
+<p class="toc-title teacher"><strong><a href="#teacher">Teacher</a></strong></p>
 <ul class="toc">
   <li><a href="#teacher-tabs">The teacher's tabs</a></li>
   <li><a href="#lessons">Lessons</a></li>
@@ -96,6 +104,7 @@
   <li><a href="#templates">Templates: texts, a logo and music on your stream</a></li>
   <li><a href="#make-music">Make your own background music</a></li>
   <li><a href="#finish">Finish a stream</a></li>
+  <li><a href="#thumbnail">Thumbnails: the stream's cover picture</a></li>
   <li><a href="#watch">Watch streams and recordings</a></li>
   <li><a href="#notifications">Notifications when a stream starts</a></li>
   <li><a href="#dashboard">The web dashboard</a></li>
@@ -152,8 +161,10 @@
 
 <h2 id="roles">Choose your role</h2>
 <p>The app has two sets of tabs: one for a <a href="#streamer"><strong>Streamer</strong></a> and one for a <a href="#teacher"><strong>Teacher</strong></a>. The question <em>Who are you?</em> comes once, at the first start. Change your mind at any time, except while streaming: <kbd>More</kbd> → <em>Profile</em> → <kbd>Role</kbd>; the tabs change at once.</p>
+<p id="role-colors">Each role has its own colour: <strong style="color:var(--streamer)">red</strong> for a Streamer, <strong style="color:var(--teacher)">blue</strong> for a Teacher. It is the colour of the header, the tab bar, the round <kbd>▶</kbd> button, the switches, links and tiles, so you see at a glance which tabs you are in. <em>LIVE</em>, <em>Private</em>, <kbd>Delete</kbd>, a required field and the Favorites heart stay red in both roles. This guide marks the two chapters the same way, and where it says a <em>red</em> button, a teacher sees it blue.</p>
 <p>Only the tabs differ. Your channel, streams, recordings, class schedules and settings stay the same in both roles, and other members of a group channel do not see which role you chose. The role is kept on this phone.</p>
 
+<div class="in-streamer">
 <h2 id="streamer" class="chapter">Streamer</h2>
 <p>For live streams to your family, a group or your own channel.</p>
 
@@ -169,7 +180,7 @@
       <li><strong>Expired</strong> — your streams that were not started in time (red date); tap one to set a new time.</li>
     </ul>
     A number on the tab's icon shows streams in <em>Ready to start</em> you have not seen yet.
-    <br id="scheduled-filter">Under the header, choose what to see: <kbd>All</kbd>, <kbd>Ready</kbd> (only <em>Ready to start</em>), <kbd>Today</kbd> or <kbd>Mine</kbd>. When there are lessons on the tab, a funnel button appears in the header: it filters lessons by <strong>Subject</strong>, <strong>Group</strong> and <strong>Day</strong>. The active filter shows as a red capsule under the buttons — tap its <kbd>✕</kbd> to remove it. Your choice stays until you change it, also after the app is closed. Nothing matches? Tap <kbd>Show all</kbd>.</li>
+    <br id="scheduled-filter">Under the header, choose what to see: <kbd>All</kbd>, <kbd>Ready</kbd> (only <em>Ready to start</em>), <kbd>Today</kbd> or <kbd>Mine</kbd>. When there are lessons on the tab, a funnel button appears in the header: it filters lessons by <strong>Subject</strong>, <strong>Group</strong> and <strong>Day</strong>. The active filter shows as a capsule in your role's colour under the buttons — tap its <kbd>✕</kbd> to remove it. Your choice stays until you change it, also after the app is closed. Nothing matches? Tap <kbd>Show all</kbd>.</li>
   <li><strong>Live</strong> — streams on air right now, from this phone or any other phone signed in to the same channel.</li>
   <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: everything that starts a stream right now (<a href="#stream-tab">below</a>).</li>
   <li><strong>Completed</strong> — finished streams. Their recordings are on YouTube; search them by title and notes (your recent searches drop down under the field; <kbd>✕</kbd> forgets one) or sort by date. The list updates by itself: a recording's real length once YouTube has it, and copies <a href="#bad-internet">uploaded from the phone</a> — also from another member's phone. <kbd>⋯</kbd> in the header opens History, Favorites and Categories.</li>
@@ -185,6 +196,9 @@
   <li><strong>With your group:</strong> <a href="/streams/support/group/">A channel for your group</a>.</li>
 </ul>
 
+</div>
+
+<div class="in-teacher">
 <h2 id="teacher" class="chapter">Teacher</h2>
 <p>For lessons on air, a weekly timetable and recordings for your students.</p>
 
@@ -193,7 +207,7 @@
 <ul>
   <li><strong>Today</strong> — what is on air now is at the top, then <em>Ready to start</em> (the next 15 minutes, with a countdown), the rest of <em>Today</em> and <em>Coming up</em>. Streams that are not lessons are here too, as are your repeating streams, drafts and expired streams. A lesson starts by itself at its time while the app is open; tap your own in <em>Ready to start</em> to go live at once. The <a href="#scheduled-filter">filter</a> by subject, group and day is in the header.</li>
   <li><strong>Classes</strong> — your <a href="#class-schedule">class schedules</a>: put the timetable in once, and the lessons come every week.</li>
-  <li><strong>Stream</strong> — the round red <kbd>▶</kbd> button in the middle: start something right now, for example a <a href="#lesson-now">lesson</a>.</li>
+  <li><strong>Stream</strong> — the round blue <kbd>▶</kbd> button in the middle: start something right now, for example a <a href="#lesson-now">lesson</a>.</li>
   <li><strong>Lessons</strong> — the recordings. <kbd>Lessons</kbd> shows only lessons: tap one for its materials and <kbd>Watch the lesson</kbd>. <kbd>All</kbd>, <kbd>Mine</kbd> and <kbd>New</kbd> (the last 7 days) show other recordings too. <kbd>Share lessons page</kbd> above the list gives the <a href="#lessons-page">link for your students</a>.</li>
   <li><strong>More</strong> (<kbd>⋯</kbd>) — your account, role, settings, this guide, templates and media (<a href="#more">below</a>).</li>
 </ul>
@@ -210,7 +224,7 @@
 <p>Teach online, or stream your classes for students who could not come? A lesson is a stream in the <em>Lesson</em> category. It can carry a <a href="#templates">template</a> and a link to your materials, <a href="#repeat">repeat every week</a>, and the recordings are collected on one page for your students. For a whole timetable at once, see <a href="#class-schedule">Class schedules</a>.</p>
 
 <h3 id="lesson-now">Start a lesson right now</h3>
-<p>Tap the round red <kbd>▶</kbd> button and then the <kbd>Lesson</kbd> tile. If you have templates, tick the one to show (or none) and tap <kbd>Start</kbd>. The lesson goes live from this phone's camera, titled <em>Lesson</em>, in the <em>Lesson</em> category. When you finish it, the Finish form has the <a href="#lesson-materials">Lesson</a> section open. A lesson planned ahead is a usual scheduled stream with the category <em>Lesson</em>; its <a href="#stream-form">form</a> also has the <em>Template</em> row.</p>
+<p>Tap the round <kbd>▶</kbd> button and then the <kbd>Lesson</kbd> tile. If you have templates, tick the one to show (or none) and tap <kbd>Start</kbd>. The lesson goes live from this phone's camera, titled <em>Lesson</em>, in the <em>Lesson</em> category. When you finish it, the Finish form has the <a href="#lesson-materials">Lesson</a> section open. A lesson planned ahead is a usual scheduled stream with the category <em>Lesson</em>; its <a href="#stream-form">form</a> also has the <em>Template</em> row.</p>
 
 <h3 id="lesson-materials">Lesson materials on the Finish form</h3>
 <p>When a lesson ends, the Finish form has a <strong>Lesson</strong> section with <em>Link to materials</em> — a link to a folder or a document with the slides, tasks and so on (Google Drive, Dropbox, OneDrive…). The app fills in the link from the last lesson of the same repeating stream or with the same title; change it if needed and tap <kbd>Done</kbd>. The link goes into the description on YouTube under <em>Materials:</em>, so students see it under the video. For a stream of another category, tap <kbd>Lesson materials</kbd> on the Finish form to open the section.</p>
@@ -283,14 +297,16 @@ Tue
 <h3 id="class-schedule-students">Pages for students</h3>
 <p>Under <em>For students</em> on the schedule page, each group has its own page. Tap <kbd>Share</kbd> to send the link, or show the QR code. Students open it in a browser, with no app and no sign-in. They see the lesson that is live now, today's and tomorrow's lessons, and the recordings, and can add the lessons to their calendar. <kbd>Copy link</kbd> on a lesson copies that lesson's link, to send it on. Tell them to bookmark the page: the link stays the same all term. Lessons must be Unlisted or Public for students to watch them.</p>
 
+</div>
+
 <h2 id="both" class="chapter">Both roles</h2>
-<p>Everything below works the same for a streamer and a teacher. It uses the streamer's names of the tabs; a teacher finds <strong>Scheduled</strong> and <strong>Live</strong> on <strong>Today</strong>, and <strong>Completed</strong> on <strong>Lessons</strong>.</p>
-<p id="stream-tab">The round red <kbd>▶</kbd> button opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now, in two sections: <strong>Start a stream</strong> — <a href="#go-live"><kbd>Camera</kbd></a>, <a href="#from-file"><kbd>Video file</kbd></a>, <a href="#always-on"><kbd>Always on</kbd></a> and <a href="#lesson-now"><kbd>Lesson</kbd></a>; <strong>Two phones</strong> — <a href="#use-as-camera"><kbd>Use as a camera</kbd></a>, then <a href="#another-phone-camera"><kbd>Remote camera</kbd></a> and <a href="#picture-in-picture"><kbd>Picture in Picture</kbd></a> (two phones on the same Wi-Fi and YouTube channel: one is the camera, the other streams its picture, full screen or in a corner). The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
+<p>Everything below works the same for a streamer and a teacher. It uses the streamer's names of the tabs; a teacher finds <strong>Scheduled</strong> and <strong>Live</strong> on <strong>Today</strong>, and <strong>Completed</strong> on <strong>Lessons</strong>. Buttons described as red are <a href="#role-colors">blue for a teacher</a>.</p>
+<p id="stream-tab">The round red <kbd>▶</kbd> button opens the <strong>Stream</strong> tab — tiles for everything that starts a stream right now, in two sections: <strong>Start a stream</strong> — <a href="#go-live"><kbd>Camera</kbd></a>, <a href="#from-file"><kbd>Video file</kbd></a>, <a href="#always-on"><kbd>Always on</kbd></a> and <a href="#lesson-now"><kbd>Lesson</kbd></a>; <strong>Two phones</strong> — <a href="#use-as-camera"><kbd>Use as a camera</kbd></a> and <a href="#use-as-video-file"><kbd>Use as a video file</kbd></a>, then <a href="#another-phone-camera"><kbd>Remote camera</kbd></a> and <a href="#picture-in-picture"><kbd>Picture in Picture</kbd></a> (two phones on the same Wi-Fi and YouTube channel: one is the camera, the other streams its picture, full screen or in a corner). The red <kbd>i</kbd> in the corner of each tile opens its part of this guide.</p>
 <p id="more">The <strong>More</strong> tab (<kbd>⋯</kbd>, the last one) has these sections:</p>
 <ul>
-  <li><strong>Profile</strong> — the channel you are signed in to, your <a href="#roles"><kbd>Role</kbd></a> (iPhone), <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, frame rate, quality and stream length, <a href="#always-on-recordings">Always on recordings</a>, subscribers) and <kbd>Log Out</kbd>.</li>
+  <li><strong>Profile</strong> — the channel you are signed in to, your <a href="#roles"><kbd>Role</kbd></a>, <kbd>Settings</kbd> (an <a href="#wake">alarm for your scheduled streams</a>, where group streams play, frame rate, quality and stream length, <a href="#always-on-recordings">Always on recordings</a>, subscribers) and <kbd>Log Out</kbd>.</li>
   <li><strong>Support</strong> — <kbd>Quick Start</kbd> (the introduction again), <kbd>Open the guide</kbd> (this page) and <kbd>About us</kbd>.</li>
-  <li><strong>Templates</strong> — your <a href="#templates">templates</a>, with how many you have: texts, a logo, a frame and music shown on Always on streams and lessons.</li>
+  <li><strong>Templates</strong> — <kbd>Templates</kbd>: your <a href="#templates">templates</a>, with how many you have (texts, a logo, a frame and music shown on Always on streams and lessons); <kbd>Thumbnails</kbd>: your <a href="#thumbnail">cover pictures</a> for streams.</li>
   <li><strong>Media</strong> — <kbd>Sounds</kbd> and <kbd>Images</kbd> for your templates, kept only on this phone. In Sounds you can also <a href="#make-music">make your own music</a>.</li>
 </ul>
 
@@ -300,6 +316,7 @@ Tue
   <li>Hold the phone the way you want the video to look — upright or sideways. The orientation is fixed when the stream starts and stays the same until the end.</li>
   <li>Tap the round red <kbd>▶</kbd> button above the tabs and then the <kbd>Camera</kbd> tile. The first time, allow access to the camera, microphone and (optionally) location.</li>
   <li>The camera screen opens. While the stream gets ready, a ring turns at the bottom and the label says <em>Preparing</em>, then <em>Connecting</em>. Going live usually takes 10–30 seconds — YouTube needs that time to receive the first video.</li>
+  <li id="orientation">In the middle of the picture a card asks <em>Portrait or landscape?</em> and says which the stream will be. This is the last moment to turn the phone: turn it now and the picture turns with it. The card stays at least 5 seconds and goes away as the stream starts; from then on the stream keeps its shape. Tap <kbd>Back</kbd> instead if you change your mind.</li>
   <li>When you are on air, the ring gives way to the round stop button, the red timer starts at the top and the label says <em>You're live. Tap ■ to end the stream.</em> The app makes no sound — nothing leaks into the stream.</li>
 </ol>
 <p>The stream is titled <em>Emdalex Streams</em>; if you allowed location, its description holds the street address. You can change both when you finish.</p>
@@ -315,7 +332,7 @@ Tue
 <h2 id="chat">Live chat</h2>
 <p>Every stream on YouTube has a live chat. The app shows it while the stream is on air, so you can read your viewers and answer them without leaving the camera.</p>
 <ul>
-  <li><strong>While you stream:</strong> once you are live, a chat button appears in the top row of the camera screen. New messages float over the picture at the bottom left for a few seconds; tap one to open the chat. The chat card has the messages and a <em>Message</em> field with <kbd>Send</kbd>. The subtitles button on the card turns the floating messages off and on (for <a href="#always-on">Always on</a> they are off at first). Viewers do not see the chat on your picture — only on YouTube.</li>
+  <li><strong>While you stream:</strong> once you are live, a chat button appears in the top row of the camera screen. New messages float over the picture at the bottom left for a few seconds; tap one to open the chat. The chat card has the messages and a <em>Message</em> field with <kbd>Send</kbd>; it stays above the keyboard, also with the phone sideways. To hide the keyboard and see the picture again, tap the keyboard button at the top of the card, tap the messages, or tap Return with an empty field. The subtitles button on the card turns the floating messages off and on (for <a href="#always-on">Always on</a> they are off at first). Viewers do not see the chat on your picture — only on YouTube.</li>
   <li><strong>While you watch:</strong> in the app's player, a stream on air has a chat button at the top. Streams of a group channel open on YouTube instead (<a href="#watch">why</a>): for them use <kbd>⋯</kbd> on the <strong>Live</strong> tab → <kbd>Chat</kbd>, which opens the chat on its own page. On iPhone the built-in browser also has a chat button at the bottom right.</li>
   <li><strong>New messages:</strong> while the chat is closed, a red number on the chat button counts the messages you have not seen — on the camera screen and in the player (on iPhone also in the built-in browser). Not on the Always on camera screen.</li>
 </ul>
@@ -422,7 +439,7 @@ Tue
 <p>The first video sets the shape of the stream (upright or sideways); videos of another shape are shown with black bars. A stream runs at most 90 minutes (or the longer limit set in Settings), so the app takes the videos in order while they fit — one long video is always taken (the stream simply stops at the limit); the rest are left out and the app tells you. On Android a video whose sound is recorded differently from the first one's plays without sound — the app tells you that too.</p>
 
 <h2 id="another-phone">Use another phone as the camera</h2>
-<p>Have two phones? One can be the camera and the other the one that streams. Put the camera phone where the view is best — on a tripod, across the room — and keep the other one in your hands to start, pause and stop the stream. Or show both at once: your camera full screen and the other phone's picture in a corner. The tiles <kbd>Use as a camera</kbd>, <kbd>Remote camera</kbd> and <kbd>Picture in Picture</kbd> are in the <strong>Two phones</strong> section of the Stream tab.</p>
+<p>Have two phones? One can be the camera and the other the one that streams. Put the camera phone where the view is best — on a tripod, across the room — and keep the other one in your hands to start, pause and stop the stream. Or show both at once: your camera full screen and the other phone's picture in a corner. No second camera at hand? The other phone can send a video from its library instead. The tiles <kbd>Use as a camera</kbd>, <kbd>Use as a video file</kbd>, <kbd>Remote camera</kbd> and <kbd>Picture in Picture</kbd> are in the <strong>Two phones</strong> section of the Stream tab.</p>
 <div class="note"><strong>What you need.</strong> Both phones have Emdalex Streams (the latest version), are signed in to the same YouTube channel and are on the same Wi-Fi (no Wi-Fi? <a href="#no-wifi">use a hotspot</a>). iPhone and Android phones work with each other. Nothing goes through the internet between the two phones — only the finished stream goes to YouTube.</div>
 
 <h3 id="use-as-camera">This phone as the camera</h3>
@@ -432,6 +449,15 @@ Tue
   <li>The camera turns on and the screen says <em>Waiting for your other phone…</em> Put the phone on a stand where the view is best.</li>
   <li>When the other phone picks it, the screen shows <em>Camera for …</em> with that phone's name. Keep this screen open until the stream ends; <kbd>Back</kbd> stops the camera.</li>
 </ol>
+
+<h3 id="use-as-video-file">This phone sends a video</h3>
+<p>Like <a href="#use-as-camera">Use as a camera</a>, but instead of its camera this phone sends a video from its library — over and over, without sound. Use it for a picture in the corner of your stream (slides, a map, a product turning round) or for a whole stream from a video while your voice comes from the other phone.</p>
+<ol>
+  <li>Tap the round red <kbd>▶</kbd> button and then the <kbd>Use as a video file</kbd> tile, and pick one video.</li>
+  <li>The video plays and the screen says <em>Waiting for your other phone…</em></li>
+  <li>On the other phone choose <a href="#another-phone-camera"><kbd>Remote camera</kbd></a> or <a href="#picture-in-picture"><kbd>Picture in Picture</kbd></a> and pick this phone. It shows up there like any camera.</li>
+</ol>
+<p>When the video ends it starts again from the beginning. Keep this screen open until the stream ends; <kbd>Back</kbd> stops it.</p>
 
 <h3 id="another-phone-camera">Stream from the other phone's camera</h3>
 <p>The <kbd>Remote camera</kbd> tile starts a stream whose picture comes from your other phone, full screen instead of this phone's camera, in <a href="#use-as-camera">Use as a camera</a>. Under the tile you see how many such cameras are found nearby.</p>
@@ -459,7 +485,7 @@ Tue
 
 <h3 id="another-phone-problems">If something goes wrong</h3>
 <ul>
-  <li><strong>The other phone is not in the list.</strong> Check that it shows <em>Use as a camera</em> and that both phones are on the same Wi-Fi. On iPhone, allow <em>Local Network</em> for Emdalex Streams in Settings → Privacy &amp; Security → Local Network.</li>
+  <li><strong>The other phone is not in the list.</strong> Check that it shows <em>Use as a camera</em> or <em>Use as a video file</em> and that both phones are on the same Wi-Fi. On iPhone, allow <em>Local Network</em> for Emdalex Streams in Settings → Privacy &amp; Security → Local Network.</li>
   <li><strong>The phone is in the list but greyed out.</strong> <em>Signed in to another channel</em> — sign in to the same YouTube channel on both phones. <em>Update Emdalex Streams on both phones</em> — install the latest version on each.</li>
   <li><strong><em>Other phone lost — reconnecting…</em></strong> The camera phone left Wi-Fi, locked, or its camera screen was closed. Bring it back: the picture returns by itself, and meanwhile viewers see <em>Paused — back soon</em> (or, in picture in picture, just your camera).</li>
 </ul>
@@ -506,10 +532,31 @@ Tue
 <h2 id="finish">Finish a stream</h2>
 <ol>
   <li>Tap the round stop button at the bottom of the camera screen (or <kbd>Finish stream</kbd> on the <strong>Live</strong> tab).</li>
-  <li>The stream stops and is saved on your YouTube channel. A form opens where you can change the <strong>Title</strong>, the <strong>Notes</strong>, the <strong>Category</strong> and the <strong>Thumbnail</strong> (from your library or a new photo) — or just <a href="#voice">say what the stream was about</a>. Tap <kbd>Done</kbd> — your changes are saved; leave the thumbnail as it is and the app picks a frame from the video. The form also closes by itself after a minute (not while you are typing). A lesson has a <a href="#lesson-materials">Lesson</a> section with a link to its materials.</li>
+  <li>The stream stops and is saved on your YouTube channel. A form opens where you can change the <strong>Title</strong>, the <strong>Notes</strong>, the <strong>Category</strong> and the <a href="#thumbnail"><strong>Thumbnail</strong></a> — or just <a href="#voice">say what the stream was about</a>. Tap <kbd>Done</kbd> — your changes are saved; leave the thumbnail as it is and the app picks a frame from the video. The form also closes by itself after a minute (not while you are typing). A lesson has a <a href="#lesson-materials">Lesson</a> section with a link to its materials.</li>
   <li>The recording appears on the <strong>Completed</strong> tab a moment later.</li>
 </ol>
 <p>If the connection drops, the app reconnects by itself and keeps a copy on the phone; if the stream did not get through, that copy goes to YouTube afterwards (see <a href="#bad-internet">When the internet is bad</a>).</p>
+
+<h3 id="thumbnail">Thumbnails: the stream's cover picture</h3>
+<p>A thumbnail is the picture YouTube shows before the video is played: a photo, a photo of you, a title. Make your own in the app and keep them on the phone for the next streams.</p>
+<ol>
+  <li>On the Finish form tap the picture or <kbd>Thumbnail ›</kbd>. The <strong>Thumbnails</strong> page opens; it is also in <kbd>More</kbd> → <em>Templates</em> → <kbd>Thumbnails</kbd>.</li>
+  <li>The first tile, <kbd>Create New Thumbnail</kbd>, opens the editor with an empty picture. Each of your thumbnails has <kbd>Edit</kbd>, <kbd>Copy</kbd> and <kbd>Delete</kbd>.</li>
+  <li>In the editor, use the tabs at the bottom:
+    <ul>
+      <li><strong>Background</strong> — a colour or a photo behind everything;</li>
+      <li><strong>Photo</strong> — add photos; <kbd>Cut Out</kbd> keeps only the person or the object;</li>
+      <li><strong>Text</strong> — a title, with its font, colour and decoration;</li>
+      <li><strong>Frame</strong> — a frame around the whole thumbnail, or around a photo;</li>
+      <li><strong>Filter</strong> — change the colours of the background or a photo;</li>
+      <li><strong>Mask</strong> — give a photo a shape.</li>
+    </ul>
+    Tap a photo or a text to change it; drag it to move, pinch to resize, turn it with two fingers. The button in the corner shows the thumbnail on the whole screen.</li>
+  <li>Tap <kbd>Done</kbd> at the top. Leaving with <kbd>Back</kbd> after a change asks <kbd>Apply</kbd> or <kbd>Discard</kbd>. To rename a thumbnail, tap its name at the top of the editor.</li>
+  <li>From the Finish form, tick the thumbnail for this stream and tap <kbd>Done</kbd>. Tick none to keep the frame from the stream.</li>
+</ol>
+<p>Pictures come from <kbd>Import Image</kbd>, which adds them to <em>More → Media → Images</em> (from Photos, Files, the camera or the Emdalex gallery). <kbd>⋯</kbd> → <kbd>Save to Images</kbd> keeps the finished thumbnail there too. Thumbnails are kept only on this phone, for the account you are signed in with. Deleting one does not change streams that already have it on YouTube.</p>
+<p>YouTube takes custom thumbnails only from <a href="https://www.youtube.com/verify">verified channels</a>, and only so many in a row: if it refuses, the app says why, and you can set the picture later in YouTube Studio.</p>
 
 <h3 id="voice">Tell about the stream by voice</h3>
 <p>No need to type on the Finish form. Tap <kbd>Tell about the stream</kbd> (the red microphone at the top of the form) and speak:</p>
