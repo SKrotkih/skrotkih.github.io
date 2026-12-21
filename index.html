@@ -5,64 +5,97 @@
 <meta name="google-site-verification" content="glnySBJ8_cirzXLAOz8iwQ5V7Oirq-wndDcMXsmwH20" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emdalex — apps for your YouTube channel</title>
-<meta name="description" content="Emdalex makes phone apps for your own YouTube channel: Emdalex Streams goes live from your phone, Emdalex Studio helps you film and make family videos.">
-<style>
-  :root { color-scheme: light dark; --red: #C8261C; --cream: #FFEDB3; }
-  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  h1 { font-size: 32px; margin: 0 0 8px; }
-  .lead { opacity: .75; margin: 0 0 32px; }
-  a { color: var(--red); }
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-  .project { padding: 20px; border: 1px solid rgba(128,128,128,.35); border-radius: 16px; }
-  .project header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-  .logo { width: 48px; height: 48px; border-radius: 10px; background: var(--red); display: grid; place-items: center;
-          color: var(--cream); font: 900 28px/1 -apple-system, Helvetica, Arial, sans-serif; flex: none; }
-  .project h2 { font-size: 21px; margin: 0; }
-  .project h2 a { color: inherit; text-decoration: none; }
-  .project p { margin: 8px 0 16px; }
-  .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .badges img { display: block; height: 40px; width: auto; }
-  .badges .play img { height: 58px; margin: -9px -9px; } /* Google's badge has built-in padding */
-  .soon { font-size: 15px; opacity: .7; }
-  .more { margin-top: 12px; font-size: 15px; }
-  .more a { margin-right: 16px; }
-  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
-  footer a { margin-right: 18px; }
-</style>
+<meta name="description" content="Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<h1>Emdalex</h1>
-<p class="lead">Phone apps for your own YouTube channel.</p>
+<header class="top" id="top"></header>
+<nav class="side" id="side" aria-label="All pages"></nav>
+<script src="/assets/site.js"></script>
 
-<div class="projects">
-  <section class="project">
-    <header><div class="logo" aria-hidden="true">E</div><h2><a href="/streams/">Emdalex Streams</a></h2></header>
-    <p>Go live from your phone straight to your own YouTube channel: schedule streams, stream with your group, teach lessons.</p>
-    <div class="badges">
-      <a href="https://apps.apple.com/app/id6812639383"><img src="/images/app-store-badge.svg" alt="Download on the App Store"></a>
-      <a class="play" href="/android/#streams"><img src="/images/google-play-badge.png" alt="Get it on Google Play"></a>
+<main>
+  <div class="wrap">
+      <section class="hero">
+        <div>
+          <h1>Welcome to Emdalex</h1>
+          <p class="lead">We make mobile apps for your own YouTube channel. Go live from your phone, turn your clips into a finished video, and keep everything on your channel. Nothing goes through our servers.</p>
+          <div class="prods" id="prods"></div>
+        </div>
+        <svg class="art" viewBox="0 0 220 170" role="img" aria-label="A phone sending live video to a YouTube channel">
+          <rect x="18" y="16" width="74" height="138" rx="14" fill="#1d1b1a"/>
+          <rect x="24" y="28" width="62" height="112" rx="6" fill="#FFF3C4"/>
+          <circle cx="55" cy="72" r="18" fill="#D93A2F"/><circle cx="55" cy="72" r="7" fill="#FFF3C4"/>
+          <rect x="34" y="104" width="42" height="9" rx="4.5" fill="#D93A2F"/>
+          <text x="55" y="111.5" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">LIVE</text>
+          <path d="M100 85h40" stroke="#D93A2F" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <path d="M138 77l10 8-10 8" fill="none" stroke="#D93A2F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="152" y="58" width="60" height="54" rx="12" fill="#D93A2F"/>
+          <path d="M174 72v26l21-13z" fill="#fff"/>
+        </svg>
+      </section>
+
+    <div class="rest">
+      <h2 id="how-to">How to…</h2>
+      <p class="sub">Quick answers for what people do most. Each one opens the step-by-step guide.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by app"></div>
+      <div class="tiles" id="tiles"></div>
+
+      <footer>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/studio/privacy-policy/">Studio privacy policy</a>
+        <a href="/delete-data/">Delete your data</a>
+        <a href="https://github.com/SKrotkih/YTLiveStreaming">YTLiveStreaming on GitHub</a>
+        <span>Contact: <a href="mailto:emdalexdev@gmail.com">emdalexdev@gmail.com</a></span>
+      </footer>
     </div>
-    <p class="more"><a href="/streams/">About</a><a href="/streams/support/">Support</a></p>
-  </section>
 
-  <section class="project">
-    <header><div class="logo" aria-hidden="true">S</div><h2><a href="/studio/">Emdalex Studio</a></h2></header>
-    <p>An AI helper for filming: make clips and family videos on your phone, then upload or stream them to your channel.</p>
-    <div class="badges">
-      <a class="play" href="/android/#studio"><img src="/images/google-play-badge.png" alt="Get it on Google Play"></a>
-      <span class="soon">App Store: coming soon.</span>
-    </div>
-    <p class="more"><a href="/studio/">About</a><a href="/studio/support/">Support</a></p>
-  </section>
-</div>
+    <aside class="news" aria-labelledby="news-h">
+      <span class="lab">Testers wanted</span>
+      <h3 id="news-h">Help us release Emdalex on Android</h3>
+      <p>Streams and Studio for Android are in testing on Google Play. Google opens an app to everyone only after enough people have tried it, so every tester brings the release closer.</p>
+      <ol>
+        <li>Send us the e-mail of the Google account on your Android phone.</li>
+        <li>We add you to the testers, usually within a day.</li>
+        <li>Open the test link, tap Become a tester and install.</li>
+      </ol>
+      <a class="btn" href="/android/">Become a tester</a>
+    </aside>
+  </div>
+</main>
 
-<footer>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <a href="/delete-data/">Delete your data</a>
-  <a href="mailto:emdalexdev@gmail.com">Contact</a>
-</footer>
+<script>
+{
+const {PRODUCTS: P, esc, pico} = window.Emdalex;
+const tiles = [
+  {p:"streams",t:"Go live from your phone in one tap",d:"Press Stream and you are on your channel. Nothing is stored on the phone.",u:"/streams/support/#go-live"},
+  {p:"streams",t:"Stream my computer screen with me in a corner window",d:"Your screen full size and your face in a small window, live on YouTube.",soon:1},
+  {p:"streams",t:"Schedule a stream that starts by itself",d:"Set a time and a duration. The phone wakes up, even when locked.",u:"/streams/support/#schedule"},
+  {p:"streams",t:"Use a second phone as a camera",d:"Put one phone on a tripod and control the stream from the other.",u:"/streams/support/#another-phone"},
+  {p:"streams",t:"Show two cameras at once",d:"Your camera full screen and the other phone in a corner.",u:"/streams/support/#picture-in-picture"},
+  {p:"streams",t:"Send videos from Photos to YouTube",d:"Select videos, tap Share, and they land on your channel.",u:"/streams/support/share-video/"},
+  {p:"streams",t:"Create my own YouTube channel",d:"A Google account, a channel and live streaming turned on.",u:"/streams/support/channel/"},
+  {p:"streams",t:"Make one channel for my family or group",d:"Everyone streams to one shared channel.",u:"/streams/support/group/"},
+  {p:"streams",t:"Start and stop a stream with a clap",d:"Control the app by snaps or claps when your hands are busy.",u:"/streams/support/sound-control/"},
+  {p:"streams",t:"Give lessons on my YouTube channel",d:"Lessons by your timetable, with materials after each one.",u:"/streams/support/#lessons"},
+  {p:"studio",t:"Turn my clips into one video",d:"Trim clips, put them in order and build a video.",u:"/studio/support/#video"},
+  {p:"studio",t:"Add music to a video",d:"Free music that YouTube will not mute or claim.",u:"/studio/support/#add-music"},
+  {p:"studio",t:"Upload a finished video to my channel",d:"Upload now, schedule it as a stream, or save to Photos.",u:"/studio/support/#export"},
+  {p:"studio",t:"Watch my videos on a computer",d:"Sign in to the web dashboard and see every video and clip.",u:"/studio/support/#dashboard"}
+];
 
+document.getElementById("prods").innerHTML = Object.keys(P).map(k=>`<section class="prod">${pico(k)}<div><b><a href="${P[k].home}">${esc(P[k].name)}</a></b><span>${esc(P[k].line)}</span><div class="badges">${P[k].store}</div><p class="more"><a href="${P[k].home}">About</a><a href="${P[k].support}">Support</a></p></div></section>`).join("");
+
+let filter = "all";
+const fl = document.getElementById("filters");
+const drawFilters = () => fl.innerHTML = [["all","All"],["streams","Streams"],["studio","Studio"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("");
+const drawTiles = () => document.getElementById("tiles").innerHTML = tiles.filter(x=>filter==="all"||x.p===filter).map(x=>{
+  const inner = `<span class="tag"><i style="background:${P[x.p].color}"></i>${P[x.p].short}</span><b>How to ${esc(x.t.charAt(0).toLowerCase()+x.t.slice(1))}</b><p>${esc(x.d)}</p><span class="go">${x.soon?"Guide coming soon":"Open the guide →"}</span>`;
+  return x.soon ? `<div class="tile soon">${inner}</div>` : `<a class="tile" href="${x.u}">${inner}</a>`;
+}).join("");
+fl.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; filter=b.dataset.f; drawFilters(); drawTiles(); });
+drawFilters(); drawTiles();
+}
+</script>
 </body>
 </html>
