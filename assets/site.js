@@ -10,12 +10,14 @@ const PRODUCTS = {
 };
 const DASHBOARDS = [
   {t:"Streams",u:"/dashboard/"},
+  {t:"Lessons",u:"/dashboard/lessons/"},
   {t:"Studio",u:"/studio/dashboard/"}
 ];
 const TREE = [
   {p:"streams",items:[
     {t:"Overview",u:"/streams/"},
     {t:"Dashboard",u:"/dashboard/",lock:1},
+    {t:"Lessons dashboard",u:"/dashboard/lessons/",lock:1},
     {t:"Using the app",u:"/streams/support/"},
     {t:"Choose your role",u:"/streams/support/#roles"},
     {t:"For streamers",u:"/streams/support/#streamer"},
