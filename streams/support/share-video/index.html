@@ -113,7 +113,7 @@
 </ul>
 <div class="note"><strong>Keep in mind: it is a live stream, not an upload.</strong> The video plays in real time on the user's phone — a 10-minute video takes 10 minutes, with the internet on and Emdalex Streams open. The recording has the stream's quality (720p, or 1080p if the user chose it), a stream lasts at most 90 minutes (or the user's longer limit), and it is unlisted. Tell your users this next to the button.</div>
 
-<h3>iOS (Swift)</h3>
+<h3 id="ios-swift">iOS (Swift)</h3>
 <p>On iPhone an app cannot pick another app's share extension for the user: show the share sheet with the video file and the user taps <kbd>Emdalex Streams</kbd> in it.</p>
 <pre><code>// UIKit: one or several local video files (MP4 or MOV), in the order to play
 let sheet = UIActivityViewController(activityItems: videoURLs, applicationActivities: nil)
@@ -126,7 +126,7 @@ ShareLink(items: videoURLs) {
 }</code></pre>
 <p>Pass <code>file://</code> URLs of finished files that stay in place until the share sheet closes (Emdalex Streams copies them while it shows <em>Preparing video…</em>). To show your own button only when the app is installed, add <code>emdalex</code> to <code>LSApplicationQueriesSchemes</code> and check <code>UIApplication.shared.canOpenURL(URL(string: "emdalex://")!)</code>.</p>
 
-<h3>Android (Kotlin)</h3>
+<h3 id="android-kotlin">Android (Kotlin)</h3>
 <p>On Android you can send the videos straight to Emdalex Streams, without the chooser:</p>
 <pre><code>// The file shared through your FileProvider (or any content:// URI your app can read)
 val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", videoFile)
@@ -143,7 +143,7 @@ try {
 }</code></pre>
 <p>Several videos: <code>Intent.ACTION_SEND_MULTIPLE</code> with <code>putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)</code>, in the order to play. Without <code>setPackage</code> the system chooser opens and the user picks the app. On Android 11 and later, to check for the app in advance, declare <code>&lt;queries&gt;&lt;package android:name="com.skdev.emdalex" /&gt;&lt;/queries&gt;</code>.</p>
 
-<h3>The rules</h3>
+<h3 id="the-rules">The rules</h3>
 <ul>
   <li><strong>Video files only</strong> — what the phone itself plays (MP4 or MOV, H.264 or HEVC). Photos are left out. On Android, videos whose sound differs from the first one's (sample rate, channels) play without sound — keep a batch in one format.</li>
   <li><strong>The user decides.</strong> The user must be signed in to Emdalex Streams with their channel; if the app was not running, it asks <em>Stream this video?</em> before going live. While the user is streaming already, the videos are not taken.</li>

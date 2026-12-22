@@ -108,7 +108,7 @@
 <p><code>emdalex://open?v=VIDEO_ID</code></p>
 <p>Use it from your own app, a web page, a QR code, an automation or a notification — for example, a club or school app that schedules streams through the YouTube API and lets its users jump to a stream in Emdalex Streams to go live with it. The behavior is the same as with sharing: the right tab, the row outlined, sign-in first if needed, <em>Stream not found</em> for another channel.</p>
 
-<h3>iOS (Swift)</h3>
+<h3 id="ios-swift">iOS (Swift)</h3>
 <pre><code>let url = URL(string: "emdalex://open?v=\(videoID)")!
 if UIApplication.shared.canOpenURL(url) {
     UIApplication.shared.open(url)
@@ -118,7 +118,7 @@ if UIApplication.shared.canOpenURL(url) {
 }</code></pre>
 <p>For <code>canOpenURL</code> add <code>emdalex</code> to <code>LSApplicationQueriesSchemes</code> in your <code>Info.plist</code>. In the Shortcuts app, the <em>Open URLs</em> action with the same link does the job without code.</p>
 
-<h3>Android (Kotlin)</h3>
+<h3 id="android-kotlin">Android (Kotlin)</h3>
 <pre><code>val intent = Intent(Intent.ACTION_VIEW, Uri.parse("emdalex://open?v=$videoId"))
 try {
     startActivity(intent)
@@ -128,7 +128,7 @@ try {
 }</code></pre>
 <p>On Android 11 and later, to check for the app in advance, declare it in your manifest: <code>&lt;queries&gt;&lt;package android:name="com.skdev.emdalex" /&gt;&lt;/queries&gt;</code>. You can also send the YouTube link as text with <code>Intent.ACTION_SEND</code> to the package <code>com.skdev.emdalex</code>.</p>
 
-<h3>Web page or QR code</h3>
+<h3 id="web-page-or-qr-code">Web page or QR code</h3>
 <pre><code>&lt;a href="emdalex://open?v=VIDEO_ID"&gt;Open in Emdalex Streams&lt;/a&gt;</code></pre>
 <p>A tap on such a link opens the app on a phone where it is installed; the browser may ask to confirm. Where it is not installed nothing happens, so put an ordinary YouTube link next to it.</p>
 <p><strong>The rules:</strong> <code>VIDEO_ID</code> is the 11-character YouTube video ID (letters, digits, <code>-</code> and <code>_</code>). The link only opens the app on the stream — it never starts, changes or deletes anything by itself.</p>
