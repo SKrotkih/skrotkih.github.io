@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emdalex Gallery: rebuilds studio/gallery/gallery.json (read by the apps) and the credits page
-studio/gallery/index.html from the files in studio/gallery/, then the side menu (tools/menu.py). macOS only (uses sips and afinfo; videos also ffmpeg / ffprobe).
+studio/gallery/index.html from the files in studio/gallery/, then the side menu (tools/menu.py) and the search tags (tools/seo.py). macOS only (uses sips and afinfo; videos also ffmpeg / ffprobe).
 
 Layout:
   studio/gallery/images/<category>/<file>.jpg|jpeg|png   pictures (made <= 2560 px, JPEG)
@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 import menu
+import seo
 
 ROOT = Path(__file__).resolve().parent.parent / "studio" / "gallery"
 ALLOWED_LICENSES = {"CC0", "Public Domain", "Emdalex"}
@@ -205,6 +206,7 @@ def main():
     (ROOT / "gallery.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     (ROOT / "index.html").write_text(credits_page(manifest))
     menu.main()  # anchors of the new page and its lines in the site's side menu
+    seo.main()  # title, description and sharing tags of the new page
     n_img = sum(len(c["items"]) for c in manifest["images"])
     n_mus = sum(len(c["items"]) for c in manifest["music"])
     n_vid = sum(len(c["items"]) for c in manifest["videos"])
