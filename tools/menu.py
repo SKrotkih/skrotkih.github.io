@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Side menu: rebuilds the page sections (SECTIONS in assets/site.js) from the pages themselves.
 
-Run it after adding, renaming or moving a heading on any page of the menu, and after tools/gallery.py.
+Run it after adding, renaming or moving a heading on any page of the menu
+(tools/gallery.py runs it by itself).
 Usage (from the site repo root):  python3 tools/menu.py
 
 What it reads:

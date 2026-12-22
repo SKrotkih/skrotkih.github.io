@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Emdalex Gallery: rebuilds studio/gallery/gallery.json (read by the apps) and the credits page
-studio/gallery/index.html from the files in studio/gallery/. macOS only (uses sips and afinfo; videos also ffmpeg / ffprobe).
+studio/gallery/index.html from the files in studio/gallery/, then the side menu (tools/menu.py). macOS only (uses sips and afinfo; videos also ffmpeg / ffprobe).
 
 Layout:
   studio/gallery/images/<category>/<file>.jpg|jpeg|png   pictures (made <= 2560 px, JPEG)
@@ -25,6 +25,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+import menu
 
 ROOT = Path(__file__).resolve().parent.parent / "studio" / "gallery"
 ALLOWED_LICENSES = {"CC0", "Public Domain", "Emdalex"}
@@ -175,15 +177,22 @@ def credits_page(manifest):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emdalex Gallery — credits</title>
-<style>body{{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#1c1c1e}}
-h1{{color:#C8261C}}a{{color:#C8261C}}li{{margin:4px 0}}</style></head>
-<body><h1>Emdalex Gallery</h1>
+<link rel="stylesheet" href="/assets/site.css">
+<style>.doc {{font:16px/1.5 -apple-system,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}}
+.doc h1, .doc a {{color:var(--selink)}}.doc li {{margin:4px 0}}</style></head>
+<body>
+<header class="top" id="top"></header>
+<nav class="side" id="side" aria-label="All pages"></nav>
+<script src="/assets/site.js"></script>
+<main class="page"><div class="doc">
+<h1>Emdalex Gallery</h1>
 <p>Ready pictures and music for videos made with <a href="/studio/">Emdalex Studio</a>.
 Everything here is free to use, also on YouTube: public domain (CC0) or made by Emdalex.
 In the app: Images or Sounds → Add from Emdalex Gallery.</p>
 {section("Pictures", manifest["images"])}
 {section("Music", manifest["music"])}
 {section("Videos", manifest["videos"])}
+</div></main>
 </body></html>
 """
 
@@ -195,6 +204,7 @@ def main():
         print("Not added (fix and run again):\n  " + "\n  ".join(errors), file=sys.stderr)
     (ROOT / "gallery.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n")
     (ROOT / "index.html").write_text(credits_page(manifest))
+    menu.main()  # anchors of the new page and its lines in the site's side menu
     n_img = sum(len(c["items"]) for c in manifest["images"])
     n_mus = sum(len(c["items"]) for c in manifest["music"])
     n_vid = sum(len(c["items"]) for c in manifest["videos"])
