@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emdalex.com/sitemap.xml

@@ -4,6 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emdalex Streams — Dashboard</title>
+<!-- seo:begin (made by tools/seo.py, do not edit by hand) -->
+<meta name="description" content="Your YouTube channel&#x27;s streams on a computer: who is live now, what is scheduled and every recording, by member and by category. View only, right in your browser.">
+<link rel="canonical" href="https://emdalex.com/dashboard/">
+<link rel="icon" type="image/png" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emdalex">
+<meta property="og:title" content="Emdalex Streams — Dashboard">
+<meta property="og:description" content="Your YouTube channel&#x27;s streams on a computer: who is live now, what is scheduled and every recording, by member and by category. View only, right in your browser.">
+<meta property="og:url" content="https://emdalex.com/dashboard/">
+<meta property="og:image" content="https://emdalex.com/images/share-streams.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emdalex Streams", "item": "https://emdalex.com/streams/"}, {"@type": "ListItem", "position": 2, "name": "Dashboard", "item": "https://emdalex.com/dashboard/"}]}</script>
+<!-- seo:end -->
 <!--
   Read-only dashboard of the group channel's streams. Everything runs in the browser: Google
   sign-in (Google Identity Services, the access token kept in memory only) and the YouTube Data
@@ -111,7 +127,7 @@
 
 <footer>
   Read-only view of your channel's streams. Everything happens in your browser: the sign-in stays in this tab only, nothing is stored or sent anywhere but to YouTube. To schedule or go live, use the Emdalex Streams app. ·
-  <a href="/support/">Support</a> · <a href="/privacy-policy/">Privacy Policy</a>
+  <a href="/dashboard/lessons/">Lessons Dashboard</a> · <a href="/streams/support/">Support</a> · <a href="/privacy-policy/">Privacy Policy</a>
 </footer>
 
 <script>
@@ -255,7 +271,7 @@ function handleError(e) {
   if (e.reason === "quotaExceeded" || e.reason === "dailyLimitExceeded") {
     showMessage("YouTube's daily request limit for Emdalex Streams is reached. The list updates again after midnight, Pacific time.");
   } else if (e.reason === "liveStreamingNotEnabled") {
-    showMessage("Live streaming is not enabled on this channel yet. ", "How to enable it", () => location.href = "/support/channel/#enable-streaming");
+    showMessage("Live streaming is not enabled on this channel yet. ", "How to enable it", () => location.href = "/streams/support/channel/#enable-streaming");
   } else if (e.reason === "noChannel" || e.reason === "youtubeSignupRequired") {
     showMessage("This Google account has no YouTube channel. Sign out and choose the account (or the brand channel) you use in the app.");
   } else {

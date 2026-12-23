@@ -4,116 +4,122 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="glnySBJ8_cirzXLAOz8iwQ5V7Oirq-wndDcMXsmwH20" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Emdalex Streams — your camera, straight to your YouTube</title>
-<meta name="description" content="Out of space and need to film now? Emdalex Streams sends live video from your iPhone or Android phone straight to your own YouTube channel — nothing is stored on the phone, and no servers in between. Schedule streams, go live from the camera or share videos straight to YouTube, watch with your family or group.">
-<style>
-  :root { color-scheme: light dark; --red: #D93A2F; --cream: #FFF3C4; }
-  body { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  header { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-  .logo { width: 72px; height: 72px; border-radius: 16px; background: var(--red); display: grid; place-items: center;
-          color: var(--cream); font: 900 40px/1 -apple-system, Helvetica, Arial, sans-serif; flex: none; }
-  h1 { font-size: 30px; margin: 0; }
-  .tagline { opacity: .75; margin: 4px 0 0; }
-  .get { margin: 6px 0 0; font-weight: 600; }
-  h2 { font-size: 21px; margin-top: 36px; }
-  p { margin: 10px 0; }
-  a { color: var(--red); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
-  .card { padding: 14px 16px; border: 1px solid rgba(128,128,128,.35); border-radius: 12px; }
-  .card strong { display: block; margin-bottom: 4px; }
-  .help { margin: 0 0 24px; padding: 14px 18px; border-left: 4px solid var(--red); background: rgba(217,58,47,.08); border-radius: 8px; }
-  .help strong { display: block; font-size: 18px; margin-bottom: 4px; }
-  .help .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-weight: 600; }
-  .feature { margin: 24px 0 8px; padding: 18px 20px; border-radius: 12px; background: #C8261C; color: #fff; }
-  .feature strong { display: block; font-size: 20px; margin-bottom: 6px; }
-  .feature a { color: var(--cream); font-weight: 600; }
-  .feature .links { margin-top: 10px; }
-  nav { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
-  nav a { margin-right: 18px; }
-</style>
+<title>Emdalex — live streaming and video apps for your YouTube channel</title>
+<!-- seo:begin (made by tools/seo.py, do not edit by hand) -->
+<meta name="description" content="Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.">
+<link rel="canonical" href="https://emdalex.com/">
+<link rel="icon" type="image/png" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emdalex">
+<meta property="og:title" content="Emdalex — live streaming and video apps for your YouTube channel">
+<meta property="og:description" content="Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.">
+<meta property="og:url" content="https://emdalex.com/">
+<meta property="og:image" content="https://emdalex.com/images/share-emdalex.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Emdalex", "alternateName": "emdalex.com", "url": "https://emdalex.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Emdalex", "url": "https://emdalex.com/", "logo": "https://emdalex.com/images/icon-512.png", "email": "emdalexdev@gmail.com"}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header>
-  <div class="logo" aria-hidden="true">E</div>
-  <div>
-    <h1>Emdalex Streams</h1>
-    <p class="tagline">Your camera, straight to your YouTube. Nothing stored on your phone.</p>
-    <p class="get"><a href="https://apps.apple.com/app/id6812639383">Download for iPhone on the App Store</a></p>
+<header class="top" id="top"></header>
+<nav class="side" id="side" aria-label="All pages"></nav>
+<script src="/assets/site.js"></script>
+
+<main class="home">
+  <div class="wrap">
+      <section class="hero">
+        <div>
+          <h1>Welcome to Emdalex</h1>
+          <p class="lead">We make mobile apps for your own YouTube channel. Go live from your phone, turn your clips into a finished video, and keep everything on your channel. Nothing goes through our servers.</p>
+          <div class="prods" id="prods"></div>
+        </div>
+        <svg class="art" viewBox="0 0 220 170" role="img" aria-label="A phone sending live video to a YouTube channel">
+          <rect x="18" y="16" width="74" height="138" rx="14" fill="#1d1b1a"/>
+          <rect x="24" y="28" width="62" height="112" rx="6" fill="#FFF3C4"/>
+          <circle cx="55" cy="72" r="18" fill="#D93A2F"/><circle cx="55" cy="72" r="7" fill="#FFF3C4"/>
+          <rect x="34" y="104" width="42" height="9" rx="4.5" fill="#D93A2F"/>
+          <text x="55" y="111.5" font-size="7" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">LIVE</text>
+          <path d="M100 85h40" stroke="#D93A2F" stroke-width="4" stroke-dasharray="6 6" stroke-linecap="round"/>
+          <path d="M138 77l10 8-10 8" fill="none" stroke="#D93A2F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="152" y="58" width="60" height="54" rx="12" fill="#D93A2F"/>
+          <path d="M174 72v26l21-13z" fill="#fff"/>
+        </svg>
+      </section>
+
+    <div class="rest">
+      <h2 id="how-to">How to…</h2>
+      <p class="sub">Quick answers for what people do most. Each one opens the step-by-step guide.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter by app"></div>
+      <div class="tiles" id="tiles"></div>
+
+      <footer>
+        <a href="/streams/">Emdalex Streams</a>
+        <a href="/streams/support/">Streams support</a>
+        <a href="/teacher/">For teachers</a>
+        <a href="/studio/">Emdalex Studio</a>
+        <a href="/studio/support/">Studio support</a>
+        <a href="/privacy-policy/">Privacy policy</a>
+        <a href="/studio/privacy-policy/">Studio privacy policy</a>
+        <a href="/delete-data/">Delete your data</a>
+        <a href="https://github.com/SKrotkih/YTLiveStreaming">YTLiveStreaming on GitHub</a>
+        <span>Contact: <a href="mailto:emdalexdev@gmail.com">emdalexdev@gmail.com</a></span>
+      </footer>
+    </div>
+
+    <aside class="news" aria-labelledby="news-h">
+      <span class="lab">Testers wanted</span>
+      <h3 id="news-h">Help us release Emdalex on Android</h3>
+      <p>Streams and Studio for Android are in testing on Google Play. Google opens an app to everyone only after enough people have tried it, so every tester brings the release closer.</p>
+      <ol>
+        <li>Send us the e-mail of the Google account on your Android phone.</li>
+        <li>We add you to the testers, usually within a day.</li>
+        <li>Open the test link, tap Become a tester and install.</li>
+      </ol>
+      <a class="btn" href="/android/">Become a tester</a>
+    </aside>
   </div>
-</header>
+</main>
 
-<div class="help">
-  <strong>New here? Start with Support.</strong>
-  Step-by-step instructions — signing in, going live, scheduling, creating your YouTube channel and a shared channel for your group — are on the <a href="/support/">Support</a> pages.
-  <div class="links">
-    <a href="/support/">Using the app</a>
-    <a href="/dashboard/">Web dashboard</a>
-    <a href="/support/share-video/">Share a video</a>
-    <a href="/support/channel/">Your own YouTube channel</a>
-    <a href="/support/group/">A channel for your group</a>
-    <a href="/support/open-from-youtube/">Open from YouTube</a>
-  </div>
-</div>
+<script>
+{
+const {PRODUCTS: P, esc, pico} = window.Emdalex;
+const tiles = [
+  {p:"streams",t:"Go live from your phone in one tap",d:"Press Stream and you are on your channel. Nothing is stored on the phone.",u:"/streams/support/#go-live"},
+  {p:"streams",t:"Stream my computer screen with me in a corner window",d:"Your screen full size and your face in a small window, live on YouTube.",u:"/streams/support/#computer-screen"},
+  {p:"streams",t:"Schedule a stream that starts by itself",d:"Set a time and a duration. The phone wakes up, even when locked.",u:"/streams/support/#schedule"},
+  {p:"streams",t:"Use a second phone as a camera",d:"Put one phone on a tripod and control the stream from the other.",u:"/streams/support/#another-phone"},
+  {p:"streams",t:"Show two cameras at once",d:"Your camera full screen and the other phone in a corner.",u:"/streams/support/#picture-in-picture"},
+  {p:"streams",t:"Send videos from Photos to YouTube",d:"Select videos, tap Share, and they land on your channel.",u:"/streams/support/share-video/"},
+  {p:"streams",t:"Create my own YouTube channel",d:"A Google account, a channel and live streaming turned on.",u:"/streams/support/channel/"},
+  {p:"streams",t:"Make one channel for my family or group",d:"Everyone streams to one shared channel.",u:"/streams/support/group/"},
+  {p:"streams",t:"Start and stop a stream with a clap",d:"Control the app by snaps or claps when your hands are busy.",u:"/streams/support/sound-control/"},
+  {p:"streams",t:"Choose between Streamer and Teacher",d:"Two sets of tabs: red for streams, blue for lessons. Switch at any time.",u:"/streams/support/#roles"},
+  {p:"streams",t:"Give lessons on my YouTube channel",d:"Lessons by your timetable, with materials after each one.",u:"/streams/support/#teacher"},
+  {p:"streams",t:"Make a cover picture for my stream",d:"Photos, a title and a frame. Keep your covers for the next streams.",u:"/streams/support/#thumbnail"},
+  {p:"streams",t:"Show a video in the corner of my stream",d:"A second phone plays a video from its library as an extra camera.",u:"/streams/support/#use-as-video-file"},
+  {p:"studio",t:"Turn my clips into one video",d:"Trim clips, put them in order and build a video.",u:"/studio/support/#video"},
+  {p:"studio",t:"Add music to a video",d:"Free music that YouTube will not mute or claim.",u:"/studio/support/#add-music"},
+  {p:"studio",t:"Upload a finished video to my channel",d:"Upload now, schedule it as a stream, or save to Photos.",u:"/studio/support/#export"},
+  {p:"studio",t:"Watch my videos on a computer",d:"Sign in to the web dashboard and see every video and clip.",u:"/studio/support/#dashboard"}
+];
 
-<div class="feature">
-  <strong>Teachers: your lessons on your own YouTube channel</strong>
-  Lessons by your timetable that start by themselves, your logo and name on screen, chat with students, and after each lesson a link to the materials and your recommendations. Students watch every recorded lesson on one page — no sign-in.
-  <div class="links"><a href="/teacher/">For teachers: step by step</a></div>
-</div>
+document.getElementById("prods").innerHTML = Object.keys(P).map(k=>`<section class="prod">${pico(k)}<div><b><a href="${P[k].home}">${esc(P[k].name)}</a></b><span>${esc(P[k].line)}</span><div class="badges">${P[k].store}</div><p class="more"><a href="${P[k].home}">About</a><a href="${P[k].support}">Support</a></p></div></section>`).join("");
 
-<p><strong>Out of space and need to film now?</strong> Go live — the video lands on your own YouTube channel, ready to watch or download later. Nothing is stored on your phone.</p>
-
-<p>Emdalex Streams turns your iPhone or Android phone into a live camera for your own YouTube channel. Press <strong>Stream</strong> and you are live; or schedule a stream and the app starts it at the right moment by itself. Go live from the camera or from videos on your phone — or share a video to the app from Photos and it goes live by itself. When you are done, the recording is already on YouTube — it takes no space on your phone and is there for everyone you share the channel with.</p>
-
-<p><strong>No servers in between:</strong> your phone talks only to YouTube. No account with us, no data collected.</p>
-
-<div class="feature">
-  <strong>New: your second phone is a camera</strong>
-  Put one phone on a tripod where the view is best and stream its picture from the phone in your hands. Or show both at once: your camera full screen and the other phone's picture in a corner. On the second phone tap <em>Use as a camera</em>; on yours <em>Stream</em> → <em>Another phone</em>. iPhone and Android work together — just the same Wi-Fi and the same YouTube channel.
-  <div class="links"><a href="/support/#another-phone">How it works</a> · <a href="/support/#picture-in-picture">Picture in picture</a></div>
-</div>
-
-<div class="feature">
-  <strong>Share any video straight to your YouTube</strong>
-  In Photos, Gallery or Files select one video or several, tap <em>Share</em> → <em>Emdalex Streams</em> — and they go to your own YouTube channel as one stream, one after another. When it ends, the recording is on YouTube and the videos can leave your phone. Works with videos you filmed, videos sent to you in a chat, screen recordings — whatever is on the phone.
-  <div class="links"><a href="/support/share-video/">How it works</a> · <a href="/support/share-video/#developers">For app developers</a></div>
-</div>
-
-<div class="grid">
-  <div class="card"><strong>Quick or scheduled</strong>Go live with one button, or set a start time and a duration — the stream starts and finishes on its own.</div>
-  <div class="card"><strong>Camera or video files</strong>Stream live from the camera, or pick one or several videos from your library — they play one after another as a live stream, with a short black pause between them. Or simply share them to the app from Photos or Gallery.</div>
-  <div class="card"><strong>Two phones, two cameras</strong>Use another phone as the camera, or add its picture in a corner of your stream. No cables, no setup: the same Wi-Fi and the same channel. <a href="/support/#another-phone">How it works</a></div>
-  <div class="card"><strong>Your own background music</strong>Compose a tune in a few taps — pick a mood, a tempo and instruments, shuffle until you like it. It is yours, so YouTube will not mute or claim it: perfect under a calm stream of a garden or the sea. On iPhone. <a href="/support/#make-music">How it works</a></div>
-  <div class="card"><strong>Pause</strong>Need a moment? Pause the stream: viewers see “Paused — back soon”, the camera and microphone are off, and Resume goes on in the same stream.</div>
-  <div class="card"><strong>For a family or a group</strong>One shared YouTube channel for everyone. Your own streams are marked in the list: the app recognizes them by an ID it adds to the stream description on YouTube.</div>
-  <div class="card"><strong>Web dashboard</strong>On a computer, open <a href="/dashboard/">emdalex.com/dashboard</a> and sign in with your channel's account: who is live now, what is scheduled, every recording — by member, by category — one click from watching. View only, right in your browser.</div>
-  <div class="card"><strong>Built-in player</strong>Watch recordings right in the app and move from one stream to the next with the previous and next buttons.</div>
-  <div class="card"><strong>Open from YouTube</strong>Found one of your streams in the YouTube app? Tap <em>Share</em> → <em>Emdalex Streams</em>: the app opens right on that stream — scheduled, live or finished. Not signed in yet? It takes you there right after you sign in. <a href="/support/open-from-youtube/">How it works</a></div>
-  <div class="card"><strong>Wakes up for your stream</strong>Leave the phone on a tripod: at the start time an alarm wakes it, even locked. On Android the stream starts by itself after a 10-second countdown; on iPhone one tap on Go live. Turn it on in Settings. <a href="/support/#wake">How it works</a></div>
-  <div class="card"><strong>Never miss a start</strong>A reminder a minute before your stream and a notice when someone in the group goes live — even while you are streaming yourself. Notices about others are quiet: no sounds or vibration, so nothing leaks into a stream.</div>
-  <div class="card"><strong>Say it, don't type it</strong>When a stream ends, tap the microphone and say what it was about — the title, notes and category are filled in for you. Your voice and the text never leave the phone: the AI built into your iPhone or Android phone does it. <a href="/support/#voice">How it works</a></div>
-  <div class="card"><strong>Unlisted by default</strong>Streams are unlisted unless you choose private or public. Edit the title, notes and cover when you finish; delete a stream and it is gone from YouTube too.</div>
-  <div class="card"><strong>No servers in between</strong>Video goes from your phone straight to YouTube. We do not collect, store or see any of your data.</div>
-</div>
-
-<h2>Good to know</h2>
-<p>It is a live stream, so it needs an internet connection — mobile data or Wi-Fi. The recording on YouTube has the quality of the stream (720p, or 1080p if chosen in Settings); on a weak connection the app lowers the quality rather than stop. For a recording in your camera's full quality, use the phone's own camera app.</p>
-
-<h2>How it works with Google</h2>
-<p>The app signs you in with Google and uses the YouTube Data API on your behalf to create, start, stop and delete live streams on your channel and to list your recordings. It stores nothing outside your device and your YouTube account. Details are in the <a href="/privacy-policy/">Privacy Policy</a>.</p>
-<p>On iPhone, the app talks to YouTube through <a href="https://github.com/SKrotkih/YTLiveStreaming">YTLiveStreaming</a>, our open-source Swift library for the YouTube Live Streaming API. It has been on GitHub since 2016, and anyone can read its code.</p>
-
-<h2>Availability</h2>
-<p>Emdalex Streams is available for iPhone on the <a href="https://apps.apple.com/app/id6812639383">App Store</a>; the Android version is coming soon to Google Play. It requires a Google account with a YouTube channel that has live streaming enabled.</p>
-
-<nav>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <a href="/support/">Support</a>
-  <a href="/teacher/">For teachers</a>
-  <a href="mailto:sergey.krotkih@gmail.com">Contact</a>
-</nav>
-
+let filter = "all";
+const fl = document.getElementById("filters");
+const drawFilters = () => fl.innerHTML = [["all","All"],["streams","Streams"],["studio","Studio"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("");
+const drawTiles = () => document.getElementById("tiles").innerHTML = tiles.filter(x=>filter==="all"||x.p===filter).map(x=>{
+  const inner = `<span class="tag"><i style="background:${P[x.p].color}"></i>${P[x.p].short}</span><b>How to ${esc(x.t.charAt(0).toLowerCase()+x.t.slice(1))}</b><p>${esc(x.d)}</p><span class="go">${x.soon?"Guide coming soon":"Open the guide →"}</span>`;
+  return x.soon ? `<div class="tile soon">${inner}</div>` : `<a class="tile" href="${x.u}">${inner}</a>`;
+}).join("");
+fl.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; filter=b.dataset.f; drawFilters(); drawTiles(); });
+drawFilters(); drawTiles();
+}
+</script>
 </body>
 </html>
