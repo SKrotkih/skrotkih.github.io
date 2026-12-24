@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex">
 <!--
   A class's (group's) lessons for students (1.4, Class schedule). The teachers' apps add every
-  lesson of a repeating series with this group to the group's Unlisted playlist a week ahead;
-  Class schedule → Students' page gives /class/?list=<playlist ID> (link and QR code).
+  scheduled lesson with this group to the group's Unlisted playlist (up to 1.5 a week ahead by themselves);
+  Classes → For students → Students' page gives /class/?list=<playlist ID> (link and QR code).
   No sign-in, no backend: the page reads the playlist with the browser API key of /lessons/
   (playlists.list + playlistItems.list + videos.list, about 3 units per load) and shows the lesson
   on air, the next one with a countdown, today's and tomorrow's lessons and the recordings. "Add to calendar"
-  downloads an .ics: each lesson of the week as a weekly event with a reminder 10 minutes before,
+  downloads an .ics: each scheduled lesson as one event with a reminder 10 minutes before,
   linking back here (a calendar file does not update itself: add it again when the schedule changes).
   While a lesson is close or on air the page reloads its data every minute.
   /class/?demo=1 shows sample lessons (no API calls).
@@ -211,20 +211,16 @@ function icsTime(date) {
 }
 function icsText(text) { return String(text).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
 
-/** The week's lessons as weekly events with a reminder, each opening this page. */
+/** The scheduled lessons, each as one event with a reminder that opens this page. No weekly repeat: the teacher schedules every lesson. */
 function calendarFile(name, upcoming) {
   const page = location.origin + location.pathname + "?list=" + encodeURIComponent(new URLSearchParams(location.search).get("list") || "");
-  const seen = new Set();
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Emdalex Streams//Class//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"];
   for (const l of upcoming) {
     const start = new Date(l.start);
-    const key = l.title + "|" + start.getDay() + "|" + start.getHours() + ":" + start.getMinutes();
-    if (seen.has(key)) continue;
-    seen.add(key);
     const end = l.end ? new Date(l.end) : new Date(start.getTime() + 45 * 60000);
     lines.push("BEGIN:VEVENT", "UID:" + l.id + "@emdalex.com", "DTSTAMP:" + icsTime(new Date()),
-      "DTSTART:" + icsTime(start), "DTEND:" + icsTime(end), "RRULE:FREQ=WEEKLY",
-      "SUMMARY:" + icsText(l.title + " · " + name), "DESCRIPTION:" + icsText("Watch the lesson: " + page), "URL:" + page,
+      "DTSTART:" + icsTime(start), "DTEND:" + icsTime(end),
+      "SUMMARY:" + icsText(l.title.endsWith(" · " + name) ? l.title : l.title + " · " + name), "DESCRIPTION:" + icsText("Watch the lesson: " + page), "URL:" + page,
       "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsText(l.title), "TRIGGER:-PT10M", "END:VALARM", "END:VEVENT");
   }
   lines.push("END:VCALENDAR");
@@ -297,7 +293,7 @@ function render(data, currentID) {
   const upcoming = lessons.filter(l => l.state === "upcoming").sort((a, b) => a.start.localeCompare(b.start));
   const done = lessons.filter(l => l.state === "done").sort((a, b) => b.start.localeCompare(a.start));
   if (!lessons.length) {
-    main.append(el("div", { class: "center", text: "No lessons yet. They appear here a week ahead." }));
+    main.append(el("div", { class: "center", text: "No lessons yet. They appear here when your teacher schedules them." }));
     return;
   }
   const watchURL = id => { const u = new URL(location.href); u.searchParams.set("v", id); return u.pathname + u.search; };
@@ -322,7 +318,7 @@ function render(data, currentID) {
   info.append(copyLinkButton(new URL(watchURL(top.id), location.href).href));
   main.append(el("div", { class: "lesson" }, player(top), info));
 
-  // Today and tomorrow: what is on YouTube now (the apps create lessons a week ahead)
+  // Today and tomorrow: what is on YouTube now (since 1.6 the teacher schedules each lesson)
   const dayKey = d => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
   const today = new Date(), tomorrow = new Date(Date.now() + 86400000);
   const days = [["Today", dayKey(today)], ["Tomorrow", dayKey(tomorrow)]];
@@ -342,7 +338,7 @@ function render(data, currentID) {
         const a = el("a", { href: URL.createObjectURL(calendarFile(name, upcoming)), download: name.replace(/[^\w-]+/g, "_") + ".ics" });
         document.body.append(a); a.click(); a.remove();
       });
-      main.append(button, el("p", { class: "notes", text: "Your calendar reminds you 10 minutes before each lesson. If the schedule changes, add it again." }));
+      main.append(button, el("p", { class: "notes", text: "Your calendar reminds you 10 minutes before each lesson. It gets the lessons scheduled so far: add them again when new ones appear here." }));
     }
   }
   if (done.length) {
