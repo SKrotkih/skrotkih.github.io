@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "classes": [
+    {"day": "monday", "start": "10:00", "minutes": 45, "subject": "Mathematics", "group": "9A", "notes": "Topic: Quadratic equations"},
+    {"day": "monday", "start": "18:00", "minutes": 60, "subject": "English", "group": "B1", "notes": "Topic: Travel and directions"},
+    {"day": "tuesday", "start": "16:00", "minutes": 45, "subject": "Physics", "group": "10B", "notes": "Topic: Newton's laws"},
+    {"day": "wednesday", "start": "10:00", "minutes": 45, "subject": "Mathematics", "group": "9A", "notes": "Topic: Graphs of functions"},
+    {"day": "wednesday", "start": "18:00", "minutes": 60, "subject": "English", "group": "B1", "notes": "Topic: Past tenses"},
+    {"day": "thursday", "start": "16:00", "minutes": 45, "subject": "Physics", "group": "10B", "notes": "Topic: Energy and work"},
+    {"day": "friday", "start": "12:00", "minutes": 45, "subject": "Mathematics", "group": "9A", "notes": "Topic: Review and questions"},
+    {"day": "saturday", "start": "11:00", "minutes": 60, "subject": "English", "group": "B1", "notes": "Topic: Conversation club"},
+    {"day": "saturday", "start": "18:00", "minutes": 45, "subject": "Physics", "group": "10B", "notes": "Topic: Experiments at home"},
+    {"day": "sunday", "start": "12:00", "minutes": 45, "subject": "Mathematics", "group": "9A", "notes": "Topic: Problem solving"},
+    {"day": "sunday", "start": "19:00", "minutes": 60, "subject": "English", "group": "B1", "notes": "Topic: Book of the week"}
+  ]
+}
