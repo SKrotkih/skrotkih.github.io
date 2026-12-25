@@ -25,7 +25,7 @@ const TREE = [
   {p:"studio",items:[
     {t:"Overview",u:"/studio/"},
     {t:"Dashboard",u:"/studio/dashboard/",lock:1},
-    {t:"Using the app",u:"/studio/support/"},
+    {t:"The guide",u:"/studio/support/",guide:1},
     {t:"Free pictures and music",u:"/studio/gallery/"},
     {t:"Privacy policy",u:"/studio/privacy-policy/"}
   ]}
@@ -56,26 +56,6 @@ const SECTIONS = {
     ["Good to know","good-to-know"],
     ["How it works with Google","how-it-works-with-google"],
     ["Availability","availability"]
-  ],
-  "/studio/support/":[
-    ["Clips and videos","words"],
-    ["Before you start","before"],
-    ["The main screen","screen"],
-    ["Record a clip","clip",[["From Google Photos","google-photos"]]],
-    ["Your other phone as a second camera","use-as-camera"],
-    ["Edit Clip — trim, cut, replace, repeat, speed","edit-clip",[["Tags","tag"],["Description","clip-description"]]],
-    ["Video Builder","video",[["Transition, trailer and frame rate","video-settings"]]],
-    ["The video's cover","cover"],
-    ["Video Clips: order and turning clips off","clips-page"],
-    ["Video Description","description"],
-    ["Edit Video — text, pictures, music and voice","edit-video"],
-    ["How to add music to a video","add-music"],
-    ["Create Video and share it","export",[["Share on YouTube","share-on-youtube"],["Upload to Channel","save-to-youtube"],["Schedule Stream","schedule-stream"],["Go Live right now","stream-now"],["Save to Photos","save-to-photos"],["Resulting Video","resulting-video"]]],
-    ["The Media tab: clips, sounds and images","media",[["Clips","media-clips"],["Sounds","sounds-tab"],["Images","images-tab"]]],
-    ["iCloud: your videos on all your iPhones","icloud",[["Web dashboard","dashboard"],["More → iCloud: turn it on or off, see what it takes","icloud-settings"]]],
-    ["Streams and My Channel","streams"],
-    ["Questions and problems","faq",[["Where are my clips and videos kept?","where-are-my-clips-and-videos-kept"],["I added a video from Photos — is it moved out of Photos?","i-added-a-video-from-photos-is-it-moved-out-of-photos"],["Do my clips go to YouTube?","do-my-clips-go-to-youtube"],["A video on my other iPhone has no clips yet","a-video-on-my-other-iphone-has-no-clips-yet"],["Recording stopped by itself","recording-stopped-by-itself"],["The video says “In progress”","the-video-says-in-progress"],["The second camera is not in the list","the-second-camera-is-not-in-the-list"],["I deleted the sample video","i-deleted-the-sample-video"],["The check mark next to the title is greyed out","the-check-mark-next-to-the-title-is-greyed-out"],["The app says “This Google account has no YouTube channel yet”","the-app-says-this-google-account-has-no-youtube-channel-yet"],["The app says “Live streaming is not enabled yet”","the-app-says-live-streaming-is-not-enabled-yet"],["The app opened on the sign-in screen by itself","the-app-opened-on-the-sign-in-screen-by-itself"]]],
-    ["Remove the app's access to your Google Account","revoke-access"]
   ],
   "/studio/gallery/":[
     ["Pictures","pictures",[["Flowers","flowers"],["Dolls","dolls"],["Toy Cars","toy-cars"]]],

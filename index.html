@@ -103,10 +103,10 @@ const tiles = [
   {p:"streams",t:"Plan my lessons on a calendar",d:"Paste your timetable once, then schedule each lesson with one tap.",u:"/streams/support/teacher/calendar/"},
   {p:"streams",t:"Make a cover picture for my stream",d:"Photos, a title and a frame. Keep your covers for the next streams.",u:"/streams/support/look-and-sound/thumbnails/"},
   {p:"streams",t:"Show a video in the corner of my stream",d:"A second phone plays a video from its library as an extra camera.",u:"/streams/support/second-phone/video-file/"},
-  {p:"studio",t:"Turn my clips into one video",d:"Trim clips, put them in order and build a video.",u:"/studio/support/#video"},
-  {p:"studio",t:"Add music to a video",d:"Free music that YouTube will not mute or claim.",u:"/studio/support/#add-music"},
-  {p:"studio",t:"Upload a finished video to my channel",d:"Upload now, schedule it as a stream, or save to Photos.",u:"/studio/support/#export"},
-  {p:"studio",t:"Watch my videos on a computer",d:"Sign in to the web dashboard and see every video and clip.",u:"/studio/support/#dashboard"}
+  {p:"studio",t:"Turn my clips into one video",d:"Trim clips, put them in order and build a video.",u:"/studio/support/video/"},
+  {p:"studio",t:"Add music to a video",d:"Free music that YouTube will not mute or claim.",u:"/studio/support/edit-video/add-music/"},
+  {p:"studio",t:"Upload a finished video to my channel",d:"Upload now, schedule it as a stream, or save to Photos.",u:"/studio/support/share/"},
+  {p:"studio",t:"Watch my videos on a computer",d:"Sign in to the web dashboard and see every video and clip.",u:"/studio/support/icloud/web-dashboard/"}
 ];
 
 document.getElementById("prods").innerHTML = Object.keys(P).map(k=>`<section class="prod">${pico(k)}<div><b><a href="${P[k].home}">${esc(P[k].name)}</a></b><span>${esc(P[k].line)}</span><div class="badges">${P[k].store}</div><p class="more"><a href="${P[k].home}">About</a><a href="${P[k].support}">Support</a></p></div></section>`).join("");

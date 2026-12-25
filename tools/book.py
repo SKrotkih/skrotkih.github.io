@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""The guide as a textbook: [Home] [Chapter] on top of every page, [Prev] [Next] at the bottom.
+"""The two guides, Streams and Studio, as textbooks: [Home] [Chapter] on top of every page, [Prev] [Next] at the bottom.
 
-BOOK below is the order of the pages. To add a page: add its line here, make
+STREAMS_BOOK and STUDIO_BOOK below are the order of the pages. To add a page: add its line here, make
 <chapter>/<page>/index.html with <!-- book:top --> and <!-- book:nav --> marks (copy a neighbour), and run
-    python3 tools/book.py     (then tools/menu.py and tools/seo.py; seo.py takes titles from BOOK)
+    python3 tools/book.py     (then tools/menu.py and tools/seo.py; seo.py takes titles from here)
 
 What it writes, between the marks:
   - book:top    Home (the guide's contents) and the chapter's first page;
@@ -11,7 +11,7 @@ What it writes, between the marks:
   - book:pages  the list of the chapter's pages, on its first page;
   - book:nav    Prev and Next, through all the chapters;
   - book:moved  on the contents page: old address (#anchor) -> the page where that section is now. The apps,
-                also the released ones, open emdalex.com/support/#anchor, so an id must never disappear.
+                also the released ones, open emdalex.com/support/#anchor and /studio/support/#anchor, so an id must never disappear.
 It also points links to moved sections straight at their pages, and stops if a guide link leads nowhere.
 """
 import html
@@ -21,12 +21,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = "/streams/support/"
-
 # (chapter, folder, colour in assets/guide.css, [(page, folder, search title, description)])
 # The first page of a chapter has the folder "". A page with a full address keeps the address it always had;
 # its title and description are in tools/seo.py.
-BOOK = [
+STREAMS_BOOK = [
     ("Start here", "start", "", [
         ("Start here", "", "What you need before your first stream",
          "Two things to have before the first live stream from your phone: a Google account with a YouTube channel, and live streaming switched on."),
@@ -143,11 +141,109 @@ BOOK = [
 ]
 
 
-def pages():
+STUDIO_BOOK = [
+    ("Start here", "start", "", [
+        ("Start here", "", "Clips, videos and what you need",
+         "What a clip and a video are in Emdalex Studio, the sample video, and the Google account you sign in with."),
+        ("The main screen", "main-screen", "The five tabs of the app",
+         "Videos, Media, Create, My Channel and More: what is on each tab of Emdalex Studio on the iPhone."),
+    ]),
+    ("Record a clip", "clips", "", [
+        ("Record a clip", "", "Record a clip or add videos and photos",
+         "Film a clip upright or sideways, or add videos and photos you already have on the iPhone."),
+        ("From Google Photos", "google-photos", "Add videos and photos from Google Photos",
+         "Pick videos and photos in Google Photos and turn them into clips. The app sees only what you pick."),
+        ("Your other phone as a second camera", "second-camera", "Film with two phones at once",
+         "Record a clip with your phone and show another phone's picture in a small window in the corner."),
+    ]),
+    ("Edit a clip", "edit-clip", "", [
+        ("Edit a clip", "", "Trim a clip on your iPhone",
+         "The Edit Clip screen: the strip of frames, trimming the start and the end, picking a frame and watching the result."),
+        ("Cut, trim and replace", "cut", "Cut out a part of a video clip",
+         "Delete a part of a clip, keep only a part, or put another video in its place, down to a single frame."),
+        ("Repeat and speed", "repeat-and-speed", "Slow motion, fast forward and a held frame",
+         "Hold a frame of a clip for a moment, slow a part down or play it up to four times faster."),
+        ("Tags and description", "tags", "Tag frames and describe a clip",
+         "Mark frames with a word and say what is in the clip, by typing or by voice, for the video's description."),
+        ("Undo, long clips and the ⋯ menu", "undo", "Undo changes in a clip",
+         "Take changes back step by step or all at once, work with clips longer than 15 minutes, film a clip again."),
+    ]),
+    ("Video Builder", "video", "", [
+        ("Video Builder", "", "Build a video from clips",
+         "From the first clip to the finished video: title, cover, clips, transition, editing and description."),
+        ("Video Clips: order and turning clips off", "clips", "Change the order of clips in a video",
+         "Move clips to their place, leave a clip out without deleting it, and play them one after another."),
+        ("Transition, trailer and frame rate", "transition", "Transitions between clips and a trailer",
+         "Choose the transition between clips, make a short trailer for the start, and set the frame rate."),
+        ("The video's cover", "cover", "Make a cover for your video",
+         "Put a cover together from a picture, photos, text, a frame, a filter and masks, in the size YouTube expects."),
+        ("Video Description", "description", "Write the description of a video",
+         "Type or say the text under the video on YouTube, with the descriptions and tags of its clips at hand."),
+    ]),
+    ("Edit Video", "edit-video", "", [
+        ("Edit Video", "", "Edit the whole video at once",
+         "All the clips as one strip: add text, pictures, music and your voice, then watch the result."),
+        ("Text on the video", "text", "Put text on a video",
+         "Titles and captions: style, place and duration, turned text, and running text across the picture."),
+        ("A picture or a logo on the video", "image", "Put a logo or a picture on a video",
+         "Add a picture from Images, move, resize and turn it, and choose how long it shows."),
+        ("Your voice and music", "sound", "Add a voiceover and music to a video",
+         "Record your voice while the video plays, put music under it, and set the volume of each."),
+        ("How to add music to a video", "add-music", "Free music for your video and which files work",
+         "Three ways to add music: the Emdalex Gallery, Pixabay Music or your own file, and what to know about rights."),
+    ]),
+    ("Create and share", "share", "", [
+        ("Create and share", "", "Create the video file",
+         "Put clips, transitions, edits and music together into one video, watch it and save it to Photos."),
+        ("Share on YouTube", "youtube", "Upload a video to YouTube or stream it",
+         "Upload the video to your channel, plan a stream of it for a chosen time, or go live with it right now."),
+    ]),
+    ("The Media tab", "media", "", [
+        ("The Media tab", "", "Clips, sounds and images in one place",
+         "Everything your videos are made of: clips, voice recordings, music and pictures."),
+        ("All your clips", "clips", "All clips, and how to free up space",
+         "Every clip and the videos that use it, a clip in another video, and removing downloaded clips from the iPhone."),
+        ("Sounds", "sounds", "Your voice recordings and music",
+         "Record your voice, collect music, rename and trim sounds."),
+        ("Images", "images", "Pictures for covers, clips and logos",
+         "Collect pictures from Photos, Google Photos, Files, the camera or the Emdalex Gallery."),
+    ]),
+    ("iCloud", "icloud", "", [
+        ("iCloud", "", "Your videos on all your iPhones",
+         "How videos sync between your iPhones through your private iCloud, and what stays on one phone."),
+        ("Turn iCloud on or off", "settings", "Turn iCloud sync on or off",
+         "See how much space the app takes in iCloud and whether everything is synced, and what turning it off does."),
+        ("Your videos on a computer", "web-dashboard", "See your videos on a computer",
+         "Open the web dashboard and watch the clips and videos from your private iCloud in a browser."),
+    ]),
+    ("Streams and My Channel", "my-channel", "", [
+        ("Streams and My Channel", "", "Go live and see what is on your channel",
+         "Stream your videos on YouTube and find uploads, coming streams and recordings on My Channel."),
+        ("Send a video to your subscribers", "subscribers", "Send a video by e-mail",
+         "Keep your own list of addresses on the iPhone and send them the link to a video or a stream."),
+    ]),
+    ("Help", "help", "", [
+        ("Help", "", "Help and contact",
+         "Common questions, privacy, and how to write to us."),
+        ("Questions and problems", "questions", "Questions and problems",
+         "Where clips are kept, recording stopped, a video says In progress, the second camera is not found, and more."),
+        ("Remove the app's access to your Google Account", "remove-access", "Remove the app's access to Google",
+         "Take away the permission you gave Emdalex Studio, for your own channel or for a group channel."),
+    ]),
+]
+
+# (contents page, chapters, product, its page, picture for shared links)
+GUIDES = [
+    ("/streams/support/", STREAMS_BOOK, "Emdalex Streams", "/streams/", "streams"),
+    ("/studio/support/", STUDIO_BOOK, "Emdalex Studio", "/studio/", "studio"),
+]
+
+
+def pages(home, book):
     """[(title, url, chapter title, chapter url, search title, description)] in reading order."""
     out = []
-    for chapter, folder, _, items in BOOK:
-        root = f"{HOME}{folder}/"
+    for chapter, folder, _, items in book:
+        root = f"{home}{folder}/"
         for title, sub, search, about in items:
             url = sub if sub.startswith("/") else f"{root}{sub}/" if sub else root
             out.append((title, url, chapter, root, search, about))
@@ -156,10 +252,14 @@ def pages():
 
 def seo_pages():
     """The guide's lines for PAGES in tools/seo.py."""
-    streams, support = ("Emdalex Streams", "/streams/"), ("Support", HOME)
-    return {url: (f"{search} — Emdalex Streams", about, "streams",
-                  [streams, support, title] if url == root else [streams, support, (chapter, root), title])
-            for title, url, chapter, root, search, about in pages() if search}
+    out = {}
+    for home, book, product, about_page, picture in GUIDES:
+        up = [(product, about_page), ("Support", home)]
+        for title, url, chapter, root, search, about in pages(home, book):
+            if search:
+                crumbs = [*up, title] if url == root else [*up, (chapter, root), title]
+                out[url] = (f"{search} — {product}", about, picture, crumbs)
+    return out
 
 
 def file_of(url):
@@ -175,12 +275,12 @@ def put(page, name, body, url):
     return page
 
 
-def build():
-    order, moved, texts = pages(), {}, {}
+def build(home, book):
+    order, moved, texts = pages(home, book), {}, {}
     for i, (_, url, chapter, root, search, _) in enumerate(order):
         page = file_of(url).read_text(encoding="utf-8")
         esc = html.escape
-        top = [f'<a href="{HOME}">Home</a>'] + ([f'<a href="{root}">{esc(chapter)}</a>'] if url != root else [])
+        top = [f'<a href="{home}">Home</a>'] + ([f'<a href="{root}">{esc(chapter)}</a>'] if url != root else [])
         page = put(page, "top", '<nav class="booktop" aria-label="Guide">' + "".join(top) + "</nav>", url)
         nav = [f'<a class="{side}" rel="{side}" href="{order[j][1]}"><b>{label}</b><span>{esc(order[j][0])}</span></a>'
                for side, label, j in (("prev", "‹ Prev", i - 1), ("next", "Next ›", i + 1)) if 0 <= j < len(order)]
@@ -201,53 +301,66 @@ def build():
     return moved, texts
 
 
-def contents():
+def contents(home, book):
     """The chapters with their pages, for the contents page."""
     out = []
-    for n, (chapter, folder, colour, _) in enumerate(BOOK, 1):
-        root = f"{HOME}{folder}/"
-        rows = "".join(f'<li><a href="{p[1]}">{html.escape(p[0])}</a></li>' for p in pages() if p[3] == root and p[1] != root)
+    for n, (chapter, folder, colour, _) in enumerate(book, 1):
+        root = f"{home}{folder}/"
+        rows = "".join(f'<li><a href="{p[1]}">{html.escape(p[0])}</a></li>' for p in pages(home, book) if p[3] == root and p[1] != root)
         out.append(f'<h2 class="{colour}"><a href="{root}">{n}. {html.escape(chapter)}</a></h2>\n<ul class="contents {colour}">{rows}</ul>')
     return "\n".join(out)
 
 
-def main():
-    moved, texts = build()
+def write(home, book):
+    """Writes one guide; returns its moved anchors and the number of pages."""
+    moved, texts = build(home, book)
     for url, page in texts.items():
         file_of(url).write_text(page, encoding="utf-8")
-    home = file_of(HOME)
-    page = home.read_text(encoding="utf-8")
+    file = file_of(home)
+    page = file.read_text(encoding="utf-8")
     ids = set(re.findall(r'\bid="([^"]+)"', page))
     if ids & moved.keys():
-        sys.exit(f"{HOME}: still has {sorted(ids & moved.keys())}")
+        sys.exit(f"{home}: still has {sorted(ids & moved.keys())}")
     table = json.dumps(moved, separators=(",", ":"))
     page = put(page, "moved", f"<script>{{const moved={table},go=()=>{{const to=moved[location.hash.slice(1)];if(to)location.replace(to)}};"
-               f"go();addEventListener(\"hashchange\",go)}}</script>", HOME)
-    page = put(page, "top", '<nav class="booktop" aria-label="Site"><a href="/">emdalex.com</a></nav>', HOME)
-    page = put(page, "contents", contents(), HOME)
-    title, first, *_ = pages()[0]
+               f"go();addEventListener(\"hashchange\",go)}}</script>", home)
+    page = put(page, "top", '<nav class="booktop" aria-label="Site"><a href="/">emdalex.com</a></nav>', home)
+    page = put(page, "contents", contents(home, book), home)
+    title, first, *_ = pages(home, book)[0]
     page = put(page, "nav", '<nav class="booknav" aria-label="First page">'
-               f'<a class="next" rel="next" href="{first}"><b>Next ›</b><span>{html.escape(title)}</span></a></nav>', HOME)
-    home.write_text(page, encoding="utf-8")
+               f'<a class="next" rel="next" href="{first}"><b>Next ›</b><span>{html.escape(title)}</span></a></nav>', home)
+    file.write_text(page, encoding="utf-8")
+    return moved, len(texts)
 
-    # Links to moved sections go straight to their pages; then every guide link is checked.
+
+def check_links(home, moved):
+    """Points links to moved sections straight at their pages; returns how many guide links lead nowhere."""
     bad = 0
     for f in sorted(ROOT.rglob("*.html")):
         old = text = f.read_text(encoding="utf-8")
-        own = "/" + f.parent.relative_to(ROOT).as_posix().strip(".") + "/"
-        text = re.sub(rf'"{HOME}#([^"]+)"', lambda m: f'"{moved[m[1]]}"' if m[1] in moved else m[0], text)
-        text = text.replace(f'href="{own}#', 'href="#') if own.startswith(HOME) else text
+        own = f"/{f.parent.relative_to(ROOT).as_posix()}/".replace("/./", "/")
+        text = re.sub(rf'"{home}#([^"]+)"', lambda m: f'"{moved[m[1]]}"' if m[1] in moved else m[0], text)
+        if own.startswith(home):
+            text = text.replace(f'href="{own}#', 'href="#')
         if text != old:
             f.write_text(text, encoding="utf-8")
             print(f"{own}: links updated")
-        for path, _, name in re.findall(rf'href="({HOME}[^"#]*|)(#([^"]*))?"', text):
-            if not path and not own.startswith(HOME):
+        for path, _, name in re.findall(rf'href="({home}[^"#]*|)(#([^"]*))?"', text):
+            if not path and not own.startswith(home):
                 continue
             target = file_of(path) if path else f
             if not target.exists() or (name and f'id="{name}"' not in target.read_text(encoding="utf-8")):
                 print(f"{own}: the link {path}#{name} leads nowhere", file=sys.stderr)
                 bad += 1
-    print(f"{len(texts)} pages, {len(moved)} moved anchors")
+    return bad
+
+
+def main():
+    bad = 0
+    for home, book, *_ in GUIDES:
+        moved, count = write(home, book)
+        bad += check_links(home, moved)
+        print(f"{home}: {count} pages, {len(moved)} moved anchors")
     sys.exit(1 if bad else 0)
 
 
