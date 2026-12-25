@@ -29,7 +29,7 @@ STUDIO = ("Emdalex Studio", "/studio/")
 PAGES = {
     "/": (
         "Emdalex — live streaming and video apps for your YouTube channel",
-        "Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.",
+        "Teach live on your own YouTube channel: plan lessons and go live from your iPhone or Android phone with Emdalex Streams. Emdalex Studio turns your clips into a finished video.",
         "emdalex", []),
     "/streams/": (
         "Emdalex Streams — live stream from your phone to YouTube",

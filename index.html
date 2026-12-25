@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emdalex — live streaming and video apps for your YouTube channel</title>
 <!-- seo:begin (made by tools/seo.py, do not edit by hand) -->
-<meta name="description" content="Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.">
+<meta name="description" content="Teach live on your own YouTube channel: plan lessons and go live from your iPhone or Android phone with Emdalex Streams. Emdalex Studio turns your clips into a finished video.">
 <link rel="canonical" href="https://emdalex.com/">
 <link rel="icon" type="image/png" href="/images/icon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Emdalex">
 <meta property="og:title" content="Emdalex — live streaming and video apps for your YouTube channel">
-<meta property="og:description" content="Emdalex makes mobile apps for your own YouTube channel: Emdalex Streams sends live video from your iPhone or Android phone straight to YouTube, Emdalex Studio turns your clips into a finished video.">
+<meta property="og:description" content="Teach live on your own YouTube channel: plan lessons and go live from your iPhone or Android phone with Emdalex Streams. Emdalex Studio turns your clips into a finished video.">
 <meta property="og:url" content="https://emdalex.com/">
 <meta property="og:image" content="https://emdalex.com/images/share-emdalex.png">
 <meta property="og:image:width" content="1200">
@@ -32,9 +32,38 @@
 
 <main class="home">
   <div class="wrap">
+    <section class="teach" aria-labelledby="teach-h">
+      <h1 id="teach-h">Teach live on your own YouTube channel</h1>
+      <p class="lead">Do you run a course or teach at a school? With Emdalex Streams, your phone and your YouTube channel are all you need for remote lessons.</p>
+      <!-- Photos: Pexels licence (free for commercial use, no credit required). Teacher: Vanessa Garcia,
+           pexels.com/photo/6326370. Student: Julia M Cameron, pexels.com/photo/4144225. -->
+      <ol class="steps">
+        <li>
+          <div class="pic app"><img src="/images/lesson-calendar.jpg" width="598" height="860" alt="The app's calendar with the lessons of the week"></div>
+          <b>Plan your lessons</b>
+          <p>Put your timetable in once, then choose on the calendar which lessons to stream.</p>
+        </li>
+        <li>
+          <div class="pic"><img src="/images/lesson-teacher.jpg" width="960" height="640" alt="A teacher at a whiteboard explains a lesson in front of a phone on a tripod"></div>
+          <b>Go live from your phone</b>
+          <p>Put the phone on a stand and teach. Your lesson goes straight to YouTube.</p>
+        </li>
+        <li>
+          <div class="pic"><img src="/images/lesson-student.jpg" width="960" height="641" alt="A student at home watches the lesson on a computer and takes notes"></div>
+          <b>Students watch on YouTube</b>
+          <p>Live or later, on a phone or a computer. They do not need our app.</p>
+        </li>
+      </ol>
+      <div class="yours">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg>
+        <p><b>Your lessons stay yours.</b> We have no servers for your data and never receive it. Recordings are on your YouTube channel, your timetable is only on your phone. <a href="/privacy-policy/">Privacy policy</a></p>
+      </div>
+      <p class="acts"><a class="btn" href="/teacher/">How to start teaching</a><a href="/streams/support/teacher/">Teacher's guide</a></p>
+    </section>
+
       <section class="hero">
         <div>
-          <h1>Welcome to Emdalex</h1>
+          <h2>Our apps</h2>
           <p class="lead">We make mobile apps for your own YouTube channel. Go live from your phone, turn your clips into a finished video, and keep everything on your channel. Nothing goes through our servers.</p>
           <div class="prods" id="prods"></div>
         </div>
@@ -89,7 +118,7 @@
 {
 const {PRODUCTS: P, esc, pico} = window.Emdalex;
 const tiles = [
-  {p:"streams",t:"Go live from your phone in one tap",d:"Press Stream and you are on your channel. Nothing is stored on the phone.",u:"/streams/support/ways-to-stream/go-live/"},
+  {p:"streams",t:"Go live from your phone in one tap",d:"Press Stream and you are on your channel. The recording stays on YouTube, not on your phone.",u:"/streams/support/ways-to-stream/go-live/"},
   {p:"streams",t:"Stream my computer screen with me in a corner window",d:"Your screen full size and your face in a small window, live on YouTube.",u:"/streams/support/ways-to-stream/computer-screen/"},
   {p:"streams",t:"Schedule a stream that starts by itself",d:"Set a time and a duration. The phone wakes up, even when locked.",u:"/streams/support/streamer/schedule/"},
   {p:"streams",t:"Use a second phone as a camera",d:"Put one phone on a tripod and control the stream from the other.",u:"/streams/support/ways-to-stream/another-phone/"},

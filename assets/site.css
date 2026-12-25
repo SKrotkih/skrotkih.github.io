@@ -64,10 +64,29 @@ html{scroll-padding-top:72px}
 /* main */
 main{margin-left:var(--sw);padding:28px clamp(16px,3vw,40px) 64px}
 main.page{padding:0 clamp(0px,2vw,24px)}
-.wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"hero news" "rest news";column-gap:32px;align-items:start}
+.wrap{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"teach teach" "hero news" "rest news";column-gap:32px;align-items:start}
 .hero{grid-area:hero}.news{grid-area:news}.rest{grid-area:rest}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .home h1{font-size:clamp(32px,4vw,46px);line-height:1.05;margin:0 0 12px}
+/* home: lessons on YouTube, in the teacher's blue */
+.teach{--blue:light-dark(#1A5FB4,#8ab8f5);grid-area:teach;margin-bottom:32px;padding:clamp(20px,3vw,36px);border-radius:20px;background:light-dark(#e9f1fb,#14202f)}
+.teach .lead{max-width:64ch}
+.steps{list-style:none;counter-reset:step;margin:24px 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.steps li{counter-increment:step}
+.steps .pic{aspect-ratio:3/2;border-radius:14px;overflow:hidden;margin-bottom:12px}
+.steps .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.steps .app{background:#1A5FB4;padding:18px 0 0}
+.steps .app img{width:62%;height:auto;margin:0 auto;border:5px solid #1d1b1a;border-bottom:0;border-radius:22px 22px 0 0}
+.steps b{display:flex;align-items:center;gap:10px;font-size:18px;line-height:1.3}
+.steps b::before{content:counter(step);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1A5FB4;color:#fff;font-size:15px}
+.steps p{margin:6px 0 0;color:var(--mute)}
+.yours{display:flex;gap:14px;align-items:flex-start;padding-top:18px;border-top:1px solid light-dark(#c5d8ef,#2b4059)}
+.yours svg{flex:none;color:var(--blue)}
+.yours p{margin:0;max-width:80ch}
+.teach .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin:20px 0 0}
+.teach .acts a:not(.btn){font-weight:600;color:var(--blue)}
+.teach .btn{background:#1A5FB4}
+.home .hero h2{margin-top:0}
 .home .lead{font-size:18px;max-width:60ch;margin:0 0 16px}
 .prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .prod{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--tile)}
@@ -107,7 +126,8 @@ main.page{padding:0 clamp(0px,2vw,24px)}
 
 .home footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:8px 20px}
 
-@media (max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "news" "rest"}.news{position:static;margin-top:24px}.art{display:none}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"teach" "hero" "news" "rest"}.news{position:static;margin-top:24px}.art{display:none}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media (max-width:860px){
   .side{transform:translateX(-100%)}body.open .side{box-shadow:4px 0 24px rgba(0,0,0,.2)}
   body.open .side{transform:none}
