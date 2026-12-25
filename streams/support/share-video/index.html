@@ -21,47 +21,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emdalex Streams", "item": "https://emdalex.com/streams/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://emdalex.com/streams/support/"}, {"@type": "ListItem", "position": 3, "name": "Share a video", "item": "https://emdalex.com/streams/support/share-video/"}]}</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="/assets/site.css">
-<style>
-  .doc { color-scheme: light dark; }
-  .doc { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  .doc h1 { font-size: 30px; margin-bottom: 4px; }
-  .doc h2 { font-size: 23px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(128,128,128,.35); }
-  .doc h3 { font-size: 17px; margin-top: 26px; }
-  .doc .meta { opacity: .7; margin-top: 0; }
-  .doc a { color: #B3261E; }
-  .doc ol, .doc ul { padding-left: 22px; }
-  .doc li { margin: 8px 0; }
-  .doc .note { padding: 12px 16px; border-left: 4px solid #B3261E; background: rgba(179,38,30,.07); border-radius: 6px; margin: 16px 0; }
-  .doc .contact { padding: 16px 20px; border: 1px solid rgba(128,128,128,.35); border-radius: 12px; margin-top: 12px; }
-  .doc code { font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .doc pre { overflow-x: auto; padding: 12px 14px; background: rgba(128,128,128,.12); border-radius: 8px; }
-  .doc p code, .doc li code { overflow-wrap: anywhere; }
-  .doc pre code { font-size: 14px; }
-  .doc kbd { font: inherit; font-weight: 600; }
-  .doc .pages { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 8px; font-size: 15px; }
-  .doc .pages b { color: inherit; }
-  .doc .toc { font-size: 15px; }
-  .doc .toc li { margin: 4px 0; }
-  .doc footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
-  .doc footer a { margin-right: 18px; }
-</style>
+<link rel="stylesheet" href="/assets/guide.css">
 </head>
 <body>
-<header class="top" id="top"></header>
-<nav class="side" id="side" aria-label="All pages"></nav>
-<script src="/assets/site.js"></script>
-<main class="page"><div class="doc">
-
-<p class="meta"><a href="/streams/">Emdalex Streams</a> · Support</p>
-<nav class="pages">
-  <a href="/streams/support/">Using the app</a>
-  <b>Share a video</b>
-  <a href="/streams/support/sound-control/">Sound control</a>
-  <a href="/streams/support/channel/">Your own YouTube channel</a>
-  <a href="/streams/support/group/">A channel for your group</a>
-  <a href="/streams/support/open-from-youtube/">Open from YouTube</a>
-</nav>
+<main class="book"><div class="doc">
+<!-- book:top -->
+<nav class="booktop" aria-label="Guide"><a href="/streams/support/">Home</a><a href="/streams/support/ways-to-stream/">Ways to stream</a></nav>
+<!-- /book:top -->
 
 <h1>Share a video straight to your YouTube</h1>
 <p>Any video on your phone can go to <strong>your own YouTube channel</strong> in two taps: <kbd>Share</kbd> → <kbd>Emdalex Streams</kbd>. The app opens and streams it at once — one video or several, one after another. When it ends, the recording is on YouTube and the video can leave your phone. Works on iPhone and Android.</p>
@@ -106,13 +72,13 @@
   <li><strong>The app was closed:</strong> it starts, signs you in if needed, loads your streams and then asks <em>Stream this video?</em> — tap <kbd>Go Live</kbd> or <kbd>Cancel</kbd>.</li>
   <li><strong>You are already streaming:</strong> the current stream is not touched; the app says to finish it first and share the video again.</li>
   <li><strong>Another stream of yours is due at this time:</strong> the app says which one, the same as for the <kbd>▶</kbd> button.</li>
-  <li><strong>When the last video ends</strong>, the usual <a href="/streams/support/#finish">Finish form</a> opens: change the title, notes or cover, or tap <kbd>Done</kbd>. The recording is in the <strong>Completed</strong> tab.</li>
+  <li><strong>When the last video ends</strong>, the usual <a href="/streams/support/after/">Finish form</a> opens: change the title, notes or cover, or tap <kbd>Done</kbd>. The recording is in the <strong>Completed</strong> tab.</li>
 </ul>
 
 <h2 id="good-to-know">Good to know</h2>
 <ul>
   <li><strong>It is a live stream, not an upload.</strong> A video plays in real time: a 10-minute video takes 10 minutes, and the phone needs the internet all that time. Keep the app open — the screen does not go dark by itself.</li>
-  <li><strong>Quality:</strong> the recording has the stream's quality — 720p, or 1080p if chosen in <a href="/streams/support/#limits-settings">Settings</a>; lower on a weak connection. A 4K video is scaled down.</li>
+  <li><strong>Quality:</strong> the recording has the stream's quality — 720p, or 1080p if chosen in <a href="/streams/support/help/limits/#limits-settings">Settings</a>; lower on a weak connection. A 4K video is scaled down.</li>
   <li><strong>Length:</strong> a stream runs at most 90 minutes, or the longer limit set in Settings. Several videos are taken in order while they fit; one long video is always taken and simply stops at the limit. The app tells you what was left out.</li>
   <li><strong>Several videos:</strong> they play in the order you selected them, with 3 seconds of black screen between them; the first one sets the shape of the stream (upright or sideways).</li>
   <li><strong>Only videos:</strong> photos are left out — Live Photos too, even with the Loop or Bounce effect that makes them look like a video. On iPhone the app says how many were left out; on Android the share sheet offers the app only when the selection is videos.</li>
@@ -167,13 +133,9 @@ try {
 </ul>
 <p>Questions or a use case we have not thought of? Write to <a href="mailto:emdalexdev@gmail.com">emdalexdev@gmail.com</a>.</p>
 
-<footer>
-  <a href="/streams/">Home</a>
-  <a href="/streams/support/">Support</a>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <a href="mailto:emdalexdev@gmail.com">Contact</a>
-</footer>
-
+<!-- book:nav -->
+<nav class="booknav" aria-label="Previous and next page"><a class="prev" rel="prev" href="/streams/support/ways-to-stream/videos/"><b>‹ Prev</b><span>Stream videos from your library</span></a><a class="next" rel="next" href="/streams/support/ways-to-stream/another-phone/"><b>Next ›</b><span>Use another phone as the camera</span></a></nav>
+<!-- /book:nav -->
 </div></main>
 </body>
 </html>

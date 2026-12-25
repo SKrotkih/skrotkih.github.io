@@ -1,0 +1,73 @@
+/* Guide pages (textbook): /streams/support/<chapter>/<page>/. Made by tools/book.py, together with /assets/site.css. */
+main.book{margin-left:0;padding:0}
+.doc{color-scheme:light dark;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;max-width:720px;margin:0 auto;padding:0 20px 40px;
+  --streamer:light-dark(#C8261C,#ff8a80);--teacher:light-dark(#1A5FB4,#8ab4f8);--phone:light-dark(#5B616A,#AEAEB2);--accent:light-dark(#B3261E,#ff8a80)}
+.doc.streamer{--accent:var(--streamer)}
+.doc.teacher{--accent:var(--teacher)}
+.doc.phone{--accent:var(--phone)}
+html{scroll-padding-top:12px}
+.doc h1{font-size:28px;line-height:1.2;margin:20px 0 12px}
+.doc h2{font-size:22px;line-height:1.25;margin:36px 0 8px}
+.doc h3{font-size:17px;margin-top:26px}
+.doc a{color:var(--accent)}
+.doc ol,.doc ul{padding-left:22px}
+.doc li{margin:8px 0}
+.doc .note{padding:12px 16px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:6px;margin:16px 0}
+.doc kbd{font:inherit;font-weight:600}
+.doc pre{padding:12px 16px;background:rgba(127,127,127,.1);border-radius:6px;font-size:15px;overflow-x:auto}
+.doc figure{margin:16px 0;text-align:center}
+.doc figure img{width:280px;max-width:100%;height:auto;border-radius:16px}
+.doc figcaption{font-size:15px;opacity:.75;margin-top:6px}
+
+/* [Home] [Chapter] on top, [Prev] [Next] at the bottom */
+.booktop{display:flex;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.doc .booktop a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;text-decoration:none;font-weight:600;font-size:16px;background:var(--tile)}
+.booknav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
+.doc .booknav a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;background:var(--tile)}
+.booknav b{font-size:17px}
+.booknav span{font-size:14px;line-height:1.3;color:var(--mute)}
+.booknav .next{grid-column:2;text-align:right}
+.doc .booktop a:hover,.doc .booknav a:hover{border-color:var(--accent)}
+/* The pages of a chapter, on its first page */
+.doc .inchapter{list-style:none;margin:16px 0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.doc .inchapter li{margin:0}
+.doc .inchapter li+li{border-top:1px solid var(--line)}
+.doc .inchapter a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:8px 16px;text-decoration:none;font-weight:600}
+.doc .inchapter a::after{content:"›";font-size:22px;line-height:1}
+
+/* The contents page */
+.doc h2>a{text-decoration:none}
+.doc h2.streamer>a,.doc .contents.streamer a{color:var(--streamer)}
+.doc h2.teacher>a,.doc .contents.teacher a{color:var(--teacher)}
+.doc h2.phone>a,.doc .contents.phone a{color:var(--phone)}
+.doc .contents{list-style:none;padding:0;margin:4px 0 0}
+.doc .contents li{margin:0}
+.doc .contents a{display:flex;align-items:center;min-height:44px;padding:4px 0;line-height:1.35;border-bottom:1px solid var(--line);text-decoration:none}
+.doc .toc{font-size:16px}
+.doc .contact{padding:16px 20px;border:1px solid rgba(128,128,128,.35);border-radius:12px;margin-top:32px}
+.doc dt{margin-top:16px}.doc dd{margin:4px 0 0 18px}
+.doc code{font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+.doc p code,.doc li code{overflow-wrap:anywhere}
+.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+.doc th,.doc td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.35)}
+
+/* The legend of the teacher's Scheduled tab: the same blocks as in the app (LessonLegendView) */
+.doc{--warn:light-dark(#8A6100,#FFD60A);--unsched:light-dark(#8944AB,#DA8FFF)}
+.doc .legend{list-style:none;padding:0}
+.doc .legend li{display:flex;gap:14px;align-items:flex-start;margin:14px 0}
+.doc .legend li>span:last-child{flex:1;min-width:0}
+.doc .legend .block{flex:0 0 112px;box-sizing:border-box;min-height:66px;padding:6px 8px;border:2px solid transparent;border-radius:6px;font-size:13px;line-height:1.35}
+.doc .legend .block>*{display:block}
+.doc .legend .unplanned{border:2px dashed var(--teacher);background:rgba(26,95,180,.18)}
+.doc .legend .unplanned .st{color:var(--teacher)}
+.doc .legend .choice{border:2px dashed var(--warn);background:rgba(255,204,0,.12)}
+.doc .legend .choice .st{color:var(--warn)}
+.doc .legend .scheduled,.doc .legend .ready,.doc .legend .live{background:#C8261C;color:#fff}
+.doc .legend .ready{border-color:#34C759}
+.doc .legend .live{border-color:light-dark(#000,#fff)}
+.doc .legend .unscheduled{border-color:var(--unsched);background:rgba(137,68,171,.14)}
+.doc .legend .unscheduled .st{color:var(--unsched)}
+.doc .legend .past,.doc .legend .plain{border:1px solid rgba(128,128,128,.45)}
+.doc .legend .past{color:light-dark(#6C6C70,#AEAEB2)}
+.doc .legend .plain .st{color:var(--streamer)}
+.doc .dot{display:inline-block;width:9px;height:9px;border-radius:50%}

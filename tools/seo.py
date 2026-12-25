@@ -16,6 +16,8 @@ import re
 import sys
 from pathlib import Path
 
+import book
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://emdalex.com"
 
@@ -94,6 +96,8 @@ PAGES = {
         "What data Emdalex Studio uses, why, and where it goes. We have no servers and collect no data: your videos stay on your iPhone and in your private iCloud.",
         "studio", [STUDIO, "Privacy Policy"]),
 }
+
+PAGES.update(book.seo_pages())  # the guide's chapters: titles and descriptions are in tools/book.py
 
 # Public pages with tags of their own, only listed in the sitemap. /teacher/ is on the main branch.
 OWN_TAGS = ["/teacher/"]

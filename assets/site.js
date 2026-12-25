@@ -19,12 +19,7 @@ const TREE = [
     {t:"Overview",u:"/streams/"},
     {t:"Dashboard",u:"/dashboard/",lock:1},
     {t:"Lessons dashboard",u:"/dashboard/lessons/",lock:1},
-    {t:"Using the app",u:"/streams/support/",open:1},
-    {t:"Share a video",u:"/streams/support/share-video/"},
-    {t:"Open from YouTube",u:"/streams/support/open-from-youtube/"},
-    {t:"Snaps and claps",u:"/streams/support/sound-control/"},
-    {t:"Your own YouTube channel",u:"/streams/support/channel/"},
-    {t:"A channel for your group",u:"/streams/support/group/"},
+    {t:"The guide",u:"/streams/support/",guide:1},
     {t:"Privacy policy",u:"/privacy-policy/"}
   ]},
   {p:"studio",items:[
@@ -44,53 +39,6 @@ const SECTIONS = {
     ["Good to know","good-to-know"],
     ["How it works with Google","how-it-works-with-google"],
     ["Availability","availability"]
-  ],
-  "/streams/support/":[
-    ["Start here","",[["Before you start","before"],["Sign in","sign-in",[["No YouTube channel yet","sign-in-no-channel"]]],["Choose your role","roles"]]],
-    ["Streamer","streamer",[["The streamer's tabs","screen"],["Where to start","streamer-start"]]],
-    ["Teacher","teacher",[["The teacher's tabs","teacher-tabs"],["Where to start","teacher-start"],["Your class schedule","class-schedule",[["Add your classes","class-schedule-new"],["What to copy","class-schedule-copy"],["The class form","class-schedule-form"],["Change the schedule","class-schedule-edit"],["Pages for students","class-schedule-students"]]],["Your lessons on the calendar","lesson-calendar",[["Schedule a lesson","lesson-schedule"],["What the colours mean","lesson-colors"],["Before the lesson","lesson-start"]]],["Lessons","lessons",[["Start a lesson right now","lesson-now"],["Lesson materials on the Finish form","lesson-materials"],["All lessons in one place","lessons-page"]]]]],
-    ["Second Phone","second-phone",[["Turn a phone into a second phone","second-phone-on"],["This phone as the camera","use-as-camera"],["This phone sends a video","use-as-video-file"]]],
-    ["Streamer and Teacher","both",[["The Stream and More tabs","stream-tab"],["Go live right now","go-live"],["Schedule a stream","schedule",[["Repeating streams","repeat"],["Wake the phone for your stream","wake"]]],["The stream form, field by field","stream-form"],["Pause a stream","pause",[["Start, pause and stop with snaps or claps","sound-control"]]],["Live chat","chat"],["When the internet is bad","bad-internet"],["Stream videos from your library","from-file"],["Use another phone as the camera","another-phone",[["Stream from the other phone's camera","another-phone-camera"],["Corner picture: two cameras at once","picture-in-picture"],["No Wi-Fi nearby","no-wifi"],["If something goes wrong","another-phone-problems"]]],["Stream your computer screen","computer-screen",[["Start","computer-screen-start"],["Video from: choose the picture beforehand","video-from"],["The Emdalex Screen panel","computer-screen-mac"],["If something goes wrong","computer-screen-problems"]]],["Always on: a stream with no end","always-on",[["Recordings","always-on-recordings"],["Watch an Always on stream","always-on-watch"]]],["Templates: texts, a logo and music on your stream","templates"],["Make your own background music","make-music"],["Finish a stream","finish",[["Tell about the stream by voice","voice"]]],["Thumbnails: the stream's cover picture","thumbnail"],["Watch streams and recordings","watch",[["Recordings you have not watched yet","unseen"],["Find recordings by category","categories"],["Send a recording to your subscribers","subscribers"]]],["Notifications when a stream starts","notifications"],["The web dashboard","dashboard"],["Limits on streaming","limits",[["The app's limits","limits-app"],["Limits you can raise in Settings","limits-settings"],["YouTube's limits on a channel","limits-youtube"],["What gives a channel higher limits","limits-raise"],["What makes the limits stricter","limits-penalties"],["What you can do","limits-around"]]],["Questions and problems","faq",[["Can I open a stream from a YouTube link?","can-i-open-a-stream-from-a-youtube-link"],["The app says “This Google account has no YouTube channel yet”","no-channel"],["I created a channel for my group, but the app still says there is no channel","i-created-a-channel-for-my-group-but-the-app-still-says-there-is-no-channel"],["The app says “Live streaming is not enabled yet”","the-app-says-live-streaming-is-not-enabled-yet"],["I don't see the group channel when signing in","i-dont-see-the-group-channel-when-signing-in"],["My phone is full — can I film with the app instead?","my-phone-is-full-can-i-film-with-the-app-instead"],["Where are my videos?","where-are-my-videos"],["Who can see my streams?","who-can-see-my-streams"],["A stream did not start at its scheduled time","a-stream-did-not-start-at-its-scheduled-time"],["The connection dropped during a stream","the-connection-dropped-during-a-stream"],["The viewer count shows fewer people than are watching — or none","viewers"],["My stream is not marked as mine on another phone","my-stream-is-not-marked-as-mine-on-another-phone"],["The thumbnail was not saved","the-thumbnail-was-not-saved"],["I deleted a stream in the app — is it gone from YouTube?","i-deleted-a-stream-in-the-app-is-it-gone-from-youtube"],["Sign-in keeps failing","sign-in-keeps-failing"],["The app opened on the sign-in screen by itself","the-app-opened-on-the-sign-in-screen-by-itself"]]],["Remove the app's access to your Google Account","revoke-access"]]]
-  ],
-  "/streams/support/share-video/":[
-    ["Why it is useful","why"],
-    ["On iPhone","iphone"],
-    ["On Android","android"],
-    ["What happens in the app","what-happens"],
-    ["Good to know","good-to-know"],
-    ["For developers: send videos from your app","developers",[["iOS (Swift)","ios-swift"],["Android (Kotlin)","android-kotlin"],["The rules","the-rules"]]]
-  ],
-  "/streams/support/open-from-youtube/":[
-    ["Why it is useful","why"],
-    ["On iPhone","iphone"],
-    ["On Android","android"],
-    ["What happens in the app","what-happens"],
-    ["Which links work","links"],
-    ["For developers: the emdalex:// link","developers",[["iOS (Swift)","ios-swift"],["Android (Kotlin)","android-kotlin"],["Web page or QR code","web-page-or-qr-code"]]]
-  ],
-  "/streams/support/sound-control/":[
-    ["Turn it on","turn-on"],
-    ["The commands","commands"],
-    ["How to snap so the phone hears you","how"],
-    ["What the sounds mean","signals"],
-    ["When the phone listens","when"],
-    ["Good to know","good-to-know"],
-    ["Your privacy","privacy"]
-  ],
-  "/streams/support/channel/":[
-    ["1. A Google account","account"],
-    ["2. Create the channel","create-channel",[["The easiest way: from Emdalex Streams","the-easiest-way-from-emdalex-streams"],["On the phone, in the YouTube app","on-the-phone-in-the-youtube-app"],["Or on a computer","or-on-a-computer"]]],
-    ["3. Enable live streaming","enable-streaming",[["If it still does not work after 24 hours","if-it-still-does-not-work-after-24-hours"]]],
-    ["4. Check in the app","check"]
-  ],
-  "/streams/support/group/":[
-    ["How it works","how"],
-    ["Step 1 — Create the group channel","create"],
-    ["Step 2 — Enable live streaming","enable"],
-    ["Step 3 — Check how members are managed","managers"],
-    ["Step 4 — Invite the members","invite"],
-    ["For members: accept and sign in","members"],
-    ["Later: add, remove, change roles","manage"]
   ],
   "/privacy-policy/":[
     ["1. Information the app accesses","information-the-app-accesses",[["1.1 Google account information (via Google Sign-In)","google-account-information-via-google-sign-in"],["1.2 YouTube data (via the YouTube Data API)","youtube-data-via-the-youtube-data-api"],["1.3 Camera and microphone","camera-and-microphone"],["1.4 Location","location"],["1.5 Notifications, alarms and calendar","notifications-alarms-and-calendar"],["1.6 Web dashboard","web-dashboard"],["1.7 Google Photos (Emdalex Studio for iPhone)","google-photos-emdalex-studio-for-iphone"],["1.8 Pages for students","pages-for-students"],["1.9 Things you make in the app","things-you-make-in-the-app"]]],

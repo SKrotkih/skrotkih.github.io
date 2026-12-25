@@ -21,43 +21,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emdalex Streams", "item": "https://emdalex.com/streams/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://emdalex.com/streams/support/"}, {"@type": "ListItem", "position": 3, "name": "A channel for your group", "item": "https://emdalex.com/streams/support/group/"}]}</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="/assets/site.css">
-<style>
-  .doc { color-scheme: light dark; }
-  .doc { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  .doc h1 { font-size: 30px; margin-bottom: 4px; }
-  .doc h2 { font-size: 23px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(128,128,128,.35); }
-  .doc h3 { font-size: 17px; margin-top: 26px; }
-  .doc .meta { opacity: .7; margin-top: 0; }
-  .doc a { color: #B3261E; }
-  .doc ol, .doc ul { padding-left: 22px; }
-  .doc li { margin: 8px 0; }
-  .doc .note { padding: 12px 16px; border-left: 4px solid #B3261E; background: rgba(179,38,30,.07); border-radius: 6px; margin: 16px 0; }
-  .doc .contact { padding: 16px 20px; border: 1px solid rgba(128,128,128,.35); border-radius: 12px; margin-top: 12px; }
-  .doc kbd { font: inherit; font-weight: 600; }
-  .doc .pages { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 8px; font-size: 15px; }
-  .doc .pages b { color: inherit; }
-  .doc .toc { font-size: 15px; }
-  .doc .toc li { margin: 4px 0; }
-  .doc footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
-  .doc footer a { margin-right: 18px; }
-</style>
+<link rel="stylesheet" href="/assets/guide.css">
 </head>
 <body>
-<header class="top" id="top"></header>
-<nav class="side" id="side" aria-label="All pages"></nav>
-<script src="/assets/site.js"></script>
-<main class="page"><div class="doc">
-
-<p class="meta"><a href="/streams/">Emdalex Streams</a> · Support</p>
-<nav class="pages">
-  <a href="/streams/support/">Using the app</a>
-  <a href="/streams/support/share-video/">Share a video</a>
-  <a href="/streams/support/sound-control/">Sound control</a>
-  <a href="/streams/support/channel/">Your own YouTube channel</a>
-  <b>A channel for your group</b>
-  <a href="/streams/support/open-from-youtube/">Open from YouTube</a>
-</nav>
+<main class="book"><div class="doc">
+<!-- book:top -->
+<nav class="booktop" aria-label="Guide"><a href="/streams/support/">Home</a><a href="/streams/support/start/">Start here</a></nav>
+<!-- /book:top -->
 
 <h1>A channel for your group</h1>
 <p>A family, a team or a class can stream into <strong>one shared YouTube channel</strong>. Everyone sees what is scheduled, who is on air and all recordings in one place. Each member signs in with their <em>own</em> Google account — nobody shares a password.</p>
@@ -77,7 +47,7 @@
 <ul>
   <li>The group channel belongs to the organizer's Google account but has its own name and picture.</li>
   <li>Members are added as <em>Managers</em> of the channel. A manager can stream to it and see its videos; the channel does not get their password, and they do not get the organizer's.</li>
-  <li>In Emdalex Streams everyone signs in with their own Google account and then picks the group channel instead of their own — see <a href="/streams/support/#sign-in">Sign in</a>.</li>
+  <li>In Emdalex Streams everyone signs in with their own Google account and then picks the group channel instead of their own — see <a href="/streams/support/start/sign-in/">Sign in</a>.</li>
   <li>Each stream belongs to the person who created it: only they can start, edit, finish or delete it. The app marks your own streams with a green dot.</li>
 </ul>
 <p>The organizer does steps 1–4 once, <strong>on a computer, in a web browser</strong>. It takes about ten minutes, plus a one-time wait of up to 24 hours before YouTube allows the new channel to stream.</p>
@@ -117,7 +87,7 @@
   <li>Open Emdalex Streams. If it is already signed in to your own channel, open the <kbd>More</kbd> tab (<kbd>⋯</kbd>) and tap <kbd>Log Out</kbd>.</li>
   <li>Tap <kbd>Sign in with Google</kbd> and choose <strong>your own</strong> Google account.</li>
   <li>On the next screen, <em>Choose your account or a brand account</em>, tap the <strong>group channel</strong> — not your own name.</li>
-  <li>Allow access: tick the box next to <em>See, edit, and permanently delete your YouTube videos…</em> and tap <kbd>Continue</kbd> — see the <a href="/streams/support/#sign-in">screenshot</a>.</li>
+  <li>Allow access: tick the box next to <em>See, edit, and permanently delete your YouTube videos…</em> and tap <kbd>Continue</kbd> — see the <a href="/streams/support/start/sign-in/">screenshot</a>.</li>
 </ol>
 <p>The <kbd>More</kbd> tab now shows the group's name at the top. You see the same lists as everyone in the group, and you get a notification when someone goes live. To go back to your own channel, log out and sign in choosing your own name.</p>
 <p>You do not need a YouTube channel of your own, and you do not need to enable live streaming — the organizer did that for the group channel.</p>
@@ -130,13 +100,9 @@
 </ul>
 <p>Streams stay on the channel when a member leaves. Streams are <em>unlisted</em> by default, so only people with the link — in practice, the group — can watch them.</p>
 
-<footer>
-  <a href="/streams/">Home</a>
-  <a href="/streams/support/">Support</a>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <a href="mailto:emdalexdev@gmail.com">Contact</a>
-</footer>
-
+<!-- book:nav -->
+<nav class="booknav" aria-label="Previous and next page"><a class="prev" rel="prev" href="/streams/support/channel/"><b>‹ Prev</b><span>Your own YouTube channel</span></a><a class="next" rel="next" href="/streams/support/start/roles/"><b>Next ›</b><span>Choose your role</span></a></nav>
+<!-- /book:nav -->
 </div></main>
 </body>
 </html>

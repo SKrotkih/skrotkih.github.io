@@ -21,45 +21,13 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emdalex Streams", "item": "https://emdalex.com/streams/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://emdalex.com/streams/support/"}, {"@type": "ListItem", "position": 3, "name": "Snaps and claps", "item": "https://emdalex.com/streams/support/sound-control/"}]}</script>
 <!-- seo:end -->
 <link rel="stylesheet" href="/assets/site.css">
-<style>
-  .doc { color-scheme: light dark; }
-  .doc { font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-         max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-  .doc h1 { font-size: 30px; margin-bottom: 4px; }
-  .doc h2 { font-size: 23px; margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(128,128,128,.35); }
-  .doc h3 { font-size: 17px; margin-top: 26px; }
-  .doc .meta { opacity: .7; margin-top: 0; }
-  .doc a { color: #B3261E; }
-  .doc ol, .doc ul { padding-left: 22px; }
-  .doc li { margin: 8px 0; }
-  .doc .note { padding: 12px 16px; border-left: 4px solid #B3261E; background: rgba(179,38,30,.07); border-radius: 6px; margin: 16px 0; }
-  .doc kbd { font: inherit; font-weight: 600; }
-  .doc .pages { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 16px 0 8px; font-size: 15px; }
-  .doc .pages b { color: inherit; }
-  .doc .toc { font-size: 15px; }
-  .doc .toc li { margin: 4px 0; }
-  .doc table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 16px; }
-  .doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(128,128,128,.35); }
-  .doc th { font-weight: 600; }
-  .doc footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid rgba(128,128,128,.35); font-size: 15px; }
-  .doc footer a { margin-right: 18px; }
-</style>
+<link rel="stylesheet" href="/assets/guide.css">
 </head>
 <body>
-<header class="top" id="top"></header>
-<nav class="side" id="side" aria-label="All pages"></nav>
-<script src="/assets/site.js"></script>
-<main class="page"><div class="doc">
-
-<p class="meta"><a href="/streams/">Emdalex Streams</a> · Support</p>
-<nav class="pages">
-  <a href="/streams/support/">Using the app</a>
-  <a href="/streams/support/share-video/">Share a video</a>
-  <b>Sound control</b>
-  <a href="/streams/support/channel/">Your own YouTube channel</a>
-  <a href="/streams/support/group/">A channel for your group</a>
-  <a href="/streams/support/open-from-youtube/">Open from YouTube</a>
-</nav>
+<main class="book"><div class="doc">
+<!-- book:top -->
+<nav class="booktop" aria-label="Guide"><a href="/streams/support/">Home</a><a href="/streams/support/on-air/">On air</a></nav>
+<!-- /book:top -->
 
 <h1>Control the app with snaps or claps</h1>
 <p>Phone on a tripod a few steps away? You don't have to walk over to it. Snap your fingers or clap — <strong>three times to start or stop a stream, twice to pause it</strong> — and the app answers with a short sound. Works on iPhone and Android.</p>
@@ -85,8 +53,8 @@
 <table>
   <tr><th>Sound</th><th>Where</th><th>What happens</th></tr>
   <tr><td><strong>3 snaps or claps</strong></td><td>Main screen</td><td>Starts a stream from the camera. If one of your streams is in <strong>Scheduled</strong> → <em>Ready to start</em>, counting down to its start, that one goes live now; otherwise a new stream starts, just like <kbd>▶</kbd> → <kbd>Camera</kbd>.</td></tr>
-  <tr><td><strong>3 snaps or claps</strong></td><td>Camera screen</td><td>Stops the stream, like <kbd>■</kbd>. On air, the stream ends and the <a href="/streams/support/#finish">Finish form</a> appears — if you don't touch it, it closes by itself after a minute and keeps what is there. Before the stream is on air, it works like <kbd>Back</kbd>: nothing was broadcast, and the stream is removed.</td></tr>
-  <tr><td><strong>2 snaps or claps</strong></td><td>Camera screen, on air</td><td><a href="/streams/support/#pause">Pauses</a> the stream: viewers see <em>Paused — back soon</em> and hear nothing. Twice more and it resumes.</td></tr>
+  <tr><td><strong>3 snaps or claps</strong></td><td>Camera screen</td><td>Stops the stream, like <kbd>■</kbd>. On air, the stream ends and the <a href="/streams/support/after/">Finish form</a> appears — if you don't touch it, it closes by itself after a minute and keeps what is there. Before the stream is on air, it works like <kbd>Back</kbd>: nothing was broadcast, and the stream is removed.</td></tr>
+  <tr><td><strong>2 snaps or claps</strong></td><td>Camera screen, on air</td><td><a href="/streams/support/on-air/pause/">Pauses</a> the stream: viewers see <em>Paused — back soon</em> and hear nothing. Twice more and it resumes.</td></tr>
 </table>
 <p>These are the only commands, and they cannot be changed. On other screens — Settings, the stream form, the player — the phone does not listen.</p>
 
@@ -118,19 +86,15 @@
 <ul>
   <li><strong>The phone hears the rhythm, not what makes the sound.</strong> A snap, a clap, a knock on the table — all count the same. So does a slow tapping on a keyboard right next to the phone, or a door knocked three times. If you are working next to the phone and don't need it, turn Sound control off.</li>
   <li>Pause works for camera streams only, as with the button.</li>
-  <li>For a stream that should start at a set time with nobody near the phone, use <a href="/streams/support/#wake">Wake me for my streams</a> as well.</li>
+  <li>For a stream that should start at a set time with nobody near the phone, use <a href="/streams/support/streamer/wake/">Wake me for my streams</a> as well.</li>
 </ul>
 
 <h2 id="privacy">Your privacy</h2>
 <p>The phone only measures how loud each moment is, to find short sharp sounds. Nothing is recorded, stored or sent anywhere — not to us, not to any service. Before you go live, the sound does not leave the phone; on air, the stream carries your microphone as always. See the <a href="/privacy-policy/">Privacy Policy</a>.</p>
 
-<footer>
-  <a href="/streams/">Home</a>
-  <a href="/streams/support/">Support</a>
-  <a href="/privacy-policy/">Privacy Policy</a>
-  <a href="mailto:emdalexdev@gmail.com">Contact</a>
-</footer>
-
+<!-- book:nav -->
+<nav class="booknav" aria-label="Previous and next page"><a class="prev" rel="prev" href="/streams/support/on-air/chat/"><b>‹ Prev</b><span>Live chat</span></a><a class="next" rel="next" href="/streams/support/on-air/bad-internet/"><b>Next ›</b><span>When the internet is bad</span></a></nav>
+<!-- /book:nav -->
 </div></main>
 </body>
 </html>
