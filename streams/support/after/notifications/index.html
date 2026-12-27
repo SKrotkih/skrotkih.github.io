@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Know when a stream starts — Emdalex Streams</title>
+<!-- seo:begin (made by tools/seo.py, do not edit by hand) -->
+<meta name="description" content="How the app tells you about streams of your group on iPhone and Android, and how to be told on time.">
+<link rel="canonical" href="https://emdalex.com/streams/support/after/notifications/">
+<link rel="icon" type="image/png" href="/images/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Emdalex">
+<meta property="og:title" content="Know when a stream starts — Emdalex Streams">
+<meta property="og:description" content="How the app tells you about streams of your group on iPhone and Android, and how to be told on time.">
+<meta property="og:url" content="https://emdalex.com/streams/support/after/notifications/">
+<meta property="og:image" content="https://emdalex.com/images/share-streams.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Emdalex Streams", "item": "https://emdalex.com/streams/"}, {"@type": "ListItem", "position": 2, "name": "Support", "item": "https://emdalex.com/streams/support/"}, {"@type": "ListItem", "position": 3, "name": "After the stream", "item": "https://emdalex.com/streams/support/after/"}, {"@type": "ListItem", "position": 4, "name": "Notifications when a stream starts", "item": "https://emdalex.com/streams/support/after/notifications/"}]}</script>
+<!-- seo:end -->
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/guide.css">
+</head>
+<body>
+<main class="book"><div class="doc">
+<!-- book:top -->
+<nav class="booktop" aria-label="Guide"><a href="/streams/support/">Home</a><a href="/streams/support/after/">After the stream</a></nav>
+<!-- /book:top -->
+
+<h1 id="notifications">Notifications when a stream starts</h1>
+<p>Emdalex Streams has no server of its own: your phone talks only to YouTube. That keeps your streams between you and YouTube — but it also means nobody can send your phone a message the moment another member goes live. The app has to find out by itself, and an app that is asleep cannot do that at any moment it likes. So the app does what can be done without a server:</p>
+<ul>
+  <li><strong>Scheduled streams — on time (iPhone).</strong> Whenever the app sees the list of streams, it asks iPhone to show <em>“Anna is going live”</em> at the start time of every stream another member has scheduled. iPhone shows it itself — even when the app is asleep or closed. Tap it: the app opens on the <strong>Live</strong> tab, and as soon as the stream is on air (usually within half a minute) it is outlined there.
+    <br>The app has to have seen the stream once after it was scheduled: when you open the app, or when iPhone wakes it in the background. A stream moved or deleted in the meantime is updated the same way.</li>
+  <li><strong>Streams started right away</strong> (the <kbd>▶</kbd> button, videos shared from Photos) cannot be known in advance. iPhone wakes the app in the background now and then and the app checks the list — but when is up to iPhone: after a few minutes or a few hours, and not at all in Low Power Mode or after you swipe the app away. So such a notification may come late, or not come.</li>
+  <li><strong>While the app is open</strong> you see a banner within half a minute, and the <strong>Live</strong> tab shows the number of streams on air.</li>
+  <li><strong>Your own scheduled streams</strong> remind you with a sound a minute before the start (<em>Your stream starts in a minute</em>) and with <em>Time to go live</em> at the start time — or with an alarm, if you turned on <a href="/streams/support/streamer/wake/">Wake me for my streams</a>.</li>
+  <li id="add-to-calendar"><strong>Put a member's stream in your calendar.</strong> On the <strong>Scheduled</strong> tab tap <kbd>⋯</kbd> on another member's stream → <kbd>Add to Calendar</kbd>: your phone's calendar opens with the stream (title, time, link) — tap Add there. The calendar reminds you whatever the app is doing: on iPhone a minute before the start, on Android with the calendar's usual reminder. If the stream is moved later, the calendar is not updated — add it again. For your own streams use the <a href="/streams/support/streamer/stream-form/">Add to Calendar</a> switch on the stream form.</li>
+  <li><strong>Android:</strong> the same notification at the start time of every scheduled stream. On the minute when the app may set alarms: on Android 12 and later it asks once — tap <kbd>Allow</kbd> and turn on <em>Allow setting alarms and reminders</em> (or later: Settings → Apps → Special app access → Alarms &amp; reminders). Without it the notification comes within 10 minutes of the start. And Android lets the app check the list every 15 minutes in the background, so a stream started right away is announced too — <em>“Anna is live now”</em>, up to about 15 minutes late. The app asks once for permission to show notifications.</li>
+</ul>
+<p>Notifications about other members' streams arrive silently — a phone ringing next to someone who is streaming would be heard on air. Only your own stream sounds: the reminder a minute before it and the <a href="/streams/support/streamer/wake/">alarm</a> at its start, when nothing is on air yet.</p>
+<div class="note"><strong>Want the group to be told on time?</strong> Schedule the stream instead of starting it with <kbd>▶</kbd>, and the earlier the better: each phone learns about it the next time its app is opened or woken in the background. And allow notifications for Emdalex Streams (iPhone Settings → Notifications; Android Settings → Apps → Emdalex Streams → Notifications).</div>
+<p><strong>No notifications on Android?</strong> Some phones (Xiaomi, Huawei, some Samsung models) stop apps in the background to save battery. Open Settings → Apps → Emdalex Streams → Battery and allow it to run in the background (the item is called <em>Unrestricted</em>, <em>No restrictions</em> or similar).</p>
+
+<!-- book:nav -->
+<nav class="booknav" aria-label="Previous and next page"><a class="prev" rel="prev" href="/streams/support/after/subscribers/"><b>‹ Prev</b><span>Send a recording to your subscribers</span></a><a class="next" rel="next" href="/streams/support/open-from-youtube/"><b>Next ›</b><span>Open a stream from YouTube</span></a></nav>
+<!-- /book:nav -->
+</div></main>
+</body>
+</html>

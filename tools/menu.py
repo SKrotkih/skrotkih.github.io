@@ -6,7 +6,7 @@ Run it after adding, renaming or moving a heading on any page of the menu
 Usage (from the site repo root):  python3 tools/menu.py
 
 What it reads:
-  - every page listed in TREE and MORE in assets/site.js, except the dashboards (lock:1);
+  - every page listed in TREE and MORE in assets/site.js, except the dashboards (lock:1) and the guide (guide:1);
   - a page with a contents list (<ul class="toc">, chapters in <p class="toc-title">): the list gives
     the order and the names; <h3> headings go under their <h2>. Links to other pages are left out:
     those pages have their own line in the menu;
@@ -138,7 +138,7 @@ def main():
     menu = js[js.index("const TREE"):js.index("const LOCK")]
     lines = []
     for url, rest in re.findall(r'\{t:"[^"]*",u:"([^"#]+)"([^}]*)\}', menu):
-        if "lock:1" in rest:
+        if "lock:1" in rest or "guide:1" in rest:  # the guide has contents of its own (tools/book.py)
             continue
         file = ROOT / url.strip("/") / "index.html"
         old = file.read_text(encoding="utf-8")
