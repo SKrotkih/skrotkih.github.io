@@ -80,12 +80,12 @@ PAGES = {
         "Emdalex Streams and Emdalex Studio for Android are in testing on Google Play. Join as a tester and help us release them.",
         "emdalex", []),
     "/studio/": (
-        "Emdalex Studio — make a family video on your iPhone",
-        "Emdalex Studio helps families and beginners turn the clips on their iPhone into a real video: trim them, put them in order, add text, music and their voice, make a cover, and share it on their own YouTube channel.",
+        "Emdalex Studio — make a family video on your phone",
+        "Emdalex Studio helps families and beginners turn the clips on their iPhone or Android phone into a real video: trim them, put them in order, add text, music and their voice, make a cover, and share it on their own YouTube channel.",
         "studio", []),
     "/studio/support/": (
         "Emdalex Studio Support — trim clips, add music, share on YouTube",
-        "Step by step: record and trim clips on your iPhone, build a video from them, add text, music and your voice, make a cover and upload the video to your YouTube channel.",
+        "Step by step: record and trim clips on your iPhone or Android phone, build a video from them, add text, music and your voice, make a cover and upload the video to your YouTube channel.",
         "studio", [STUDIO, "Support"]),
     "/studio/gallery/": (
         "Free pictures and music for your videos — Emdalex Gallery",
@@ -93,7 +93,7 @@ PAGES = {
         "studio", [STUDIO, "Free pictures and music"]),
     "/studio/privacy-policy/": (
         "Emdalex Studio — Privacy Policy",
-        "What data Emdalex Studio uses, why, and where it goes. We have no servers and collect no data: your videos stay on your iPhone and in your private iCloud.",
+        "What data Emdalex Studio uses, why, and where it goes. For iPhone and Android. We have no servers and collect no data: your videos stay on your phone, on iPhone also in your private iCloud.",
         "studio", [STUDIO, "Privacy Policy"]),
 }
 

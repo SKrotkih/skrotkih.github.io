@@ -55,6 +55,7 @@ const SECTIONS = {
   "/studio/":[
     ["Good to know","good-to-know"],
     ["How it works with Google","how-it-works-with-google"],
+    ["iPhone and Android","iphone-and-android"],
     ["Availability","availability"]
   ],
   "/studio/gallery/":[
@@ -63,7 +64,7 @@ const SECTIONS = {
     ["Videos","videos",[["Backgrounds","backgrounds"]]]
   ],
   "/studio/privacy-policy/":[
-    ["1. Data the app uses","data-the-app-uses",[["Your Google / YouTube account","your-google-youtube-account"],["Google Photos","google-photos"],["Camera, microphone, Photos and Files","camera-microphone-photos-and-files"],["iCloud","icloud"],["Web dashboard","web-dashboard"],["Second camera (local network)","second-camera-local-network"],["Free music and pictures","free-music-and-pictures"],["Speech and Apple Intelligence","speech-and-apple-intelligence"],["Location","location"],["Contacts and e-mail addresses","contacts-and-e-mail-addresses"],["Notifications and alarms","notifications-and-alarms"],["App Store","app-store"]]],
+    ["1. Data the app uses","data-the-app-uses",[["Your Google / YouTube account","your-google-youtube-account"],["Google Photos (iPhone)","google-photos"],["Camera, microphone, photos and files","camera-microphone-photos-and-files"],["iCloud (iPhone)","icloud"],["Android backup","android-backup"],["Web dashboard (iPhone)","web-dashboard"],["Second camera (local network)","second-camera-local-network"],["Free music, pictures and our pages","free-music-and-pictures"],["Speech, Apple Intelligence and Gemini Nano","speech-and-apple-intelligence"],["Location","location"],["Contacts and e-mail addresses","contacts-and-e-mail-addresses"],["Notifications and alarms","notifications-and-alarms"],["App Store and Google Play","app-store"]]],
     ["2. Data we collect","data-we-collect"],
     ["3. Google API Services — Limited Use","google-api-services-limited-use"],
     ["4. Third parties","third-parties"],
