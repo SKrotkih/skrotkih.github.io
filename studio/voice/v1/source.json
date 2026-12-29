@@ -1,0 +1,5 @@
+{
+  "model": "hf://gradium/phonon-31m-en@92741c5b07d085ff840e26fea8ce43110b87852f",
+  "weights": "model.safetensors",
+  "voices": "hf://gradium/phonon-voices@48cc4f312168a83651a71485b58640f09ad4bc36"
+}

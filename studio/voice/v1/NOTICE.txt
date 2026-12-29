@@ -1,0 +1,4 @@
+Phonon 31m (English) and its voices, by Gradium: https://huggingface.co/gradium/phonon-31m-en,
+https://huggingface.co/gradium/phonon-voices. Licensed under the Apache License 2.0 (LICENSE).
+Core ML export from https://github.com/gradium-ai/xn-ptts (v0.10.2). Changed: only some of the
+voices are kept. Phonon builds on Pocket TTS and the Mimi codec by Kyutai.

@@ -1,0 +1,175 @@
+{
+ "built": 1797317237,
+ "conditions": {},
+ "ctx": 1200,
+ "default_voice": null,
+ "dims": {
+  "attn": 512,
+  "d": 512,
+  "ff": 2048,
+  "flow_blocks": 6,
+  "flow_d": 512,
+  "heads": 8,
+  "kv_heads": 8,
+  "layers": 6,
+  "ldim": 32,
+  "z": null
+ },
+ "eos_threshold": 4.0,
+ "files": [
+  {
+   "path": "flow-c1200.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+   "sha256": "3e9931a9f0a67c7dad77d4073cd0d69f435e7bfeae2f8e73b972031152ef0bfd",
+   "size": 734654
+  },
+  {
+   "path": "flow-c1200.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+   "sha256": "41ea56cf0daaeeb89280d8162a5a206d39f7048f7039c5f6570d4be79edeb032",
+   "size": 55118784
+  },
+  {
+   "path": "flow-c1200.mlpackage/Manifest.json",
+   "sha256": "7fb607462d051161471b7cd74bedcd1791dbce8d329d23b4b1cae9b703843eda",
+   "size": 534
+  },
+  {
+   "path": "host.safetensors",
+   "sha256": "0f12ba46901604a50b79bf8c644f5481a327392d5eb8a254377572dc19b65d65",
+   "size": 8262120
+  },
+  {
+   "path": "mimi-c266.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+   "sha256": "e588b29e3a36d418f63ad813d85247e49b52414f5f34cd36cb02ead403f38708",
+   "size": 391337
+  },
+  {
+   "path": "mimi-c266.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+   "sha256": "c8c7e199a2d6b2253a0bd0a402855008e6afb67e1b4a83523acdc1498d4d4e12",
+   "size": 41182464
+  },
+  {
+   "path": "mimi-c266.mlpackage/Manifest.json",
+   "sha256": "4a9ad9a48d709f78c5441c2aabb4f9c30a155343863347dc3c1b047186519b1a",
+   "size": 534
+  },
+  {
+   "path": "tokenizer.json",
+   "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936",
+   "size": 277967
+  },
+  {
+   "path": "voices/Captain Silas Blackwater.safetensors",
+   "sha256": "6738fcd4a55ab742399aec336c143220ba3707bea525dec6111fdc68ffa5dc00",
+   "size": 256080
+  },
+  {
+   "path": "voices/Easton.safetensors",
+   "sha256": "0c4f202676fa9d3a145c7f67fe671f119b6843c90987ef501c31d5d7fdae043f",
+   "size": 256080
+  },
+  {
+   "path": "voices/Everly.safetensors",
+   "sha256": "5e40608feab857153b76bba00973ab303065aae1d005dcf6b8ffafa9ba9f484c",
+   "size": 256080
+  },
+  {
+   "path": "voices/Fairy Godmother.safetensors",
+   "sha256": "9818c9e58f07e2199ed2984ca9a11252406272e6f4685c2df9dc52bf0495174d",
+   "size": 256080
+  },
+  {
+   "path": "voices/Freya.safetensors",
+   "sha256": "ee09c8b9489ad7531c0f4edb9f6e829200c1ccb2aeac630683f348bdb81fe00a",
+   "size": 256080
+  },
+  {
+   "path": "voices/Grub the Ogre.safetensors",
+   "sha256": "312da125e167ea5ef68d73e6711068960940dd838e1ad15307a2b8f288548ca7",
+   "size": 256080
+  },
+  {
+   "path": "voices/Harper.safetensors",
+   "sha256": "007d6468bcc85bad68590a567d2bc6ab37b14730ba302eba2b0b6152c263ad77",
+   "size": 256080
+  },
+  {
+   "path": "voices/Hugh.safetensors",
+   "sha256": "ad1a4c6cdc5a1bed165b6aa6e28ce9d1deb1a9e1ab3d4d6b1aa3442292464d2b",
+   "size": 256080
+  },
+  {
+   "path": "voices/Maeve.safetensors",
+   "sha256": "5cf22b2ee74b2033180bb3fc14af79c58bbc02f0f0fa0db10f70172915c21599",
+   "size": 256080
+  },
+  {
+   "path": "voices/Master Aldric.safetensors",
+   "sha256": "c5f5cbca031859f1ae560455e512c9c44cba89968e1933e85efac3bc93efca56",
+   "size": 256080
+  },
+  {
+   "path": "voices/Miles.safetensors",
+   "sha256": "ec7785c2747f7360797cfdfcf440aa06685dc9de7f7c781491ef46647d6be17f",
+   "size": 256080
+  },
+  {
+   "path": "voices/Russell.safetensors",
+   "sha256": "9477c11856e3be342aef7a95e1ff18c3b20722d51372104e8c61df6fe903e7ca",
+   "size": 256080
+  },
+  {
+   "path": "voices/Toby.safetensors",
+   "sha256": "e5bf5a2f2b590f5de19894e65d908263799765a9c63aeaf34cf2c25e86938faf",
+   "size": 256080
+  },
+  {
+   "path": "voices/Zoey.safetensors",
+   "sha256": "6b572207f2de3df786b25053605d4470d183f112477b827da149fadb001cc33d",
+   "size": 256080
+  }
+ ],
+ "languages": [
+  "en"
+ ],
+ "max_frames": 859,
+ "mimi": {
+  "compress": 2,
+  "d_model": 512,
+  "dim": 512,
+  "ff": 2048,
+  "heads": 8,
+  "kernel_size": 7,
+  "last_kernel_size": 3,
+  "layers": 2,
+  "ldim": 32,
+  "n_filters": 64,
+  "out_dim": 512,
+  "ratios": [
+   6,
+   5,
+   4
+  ],
+  "residual_kernel_size": 3,
+  "steps": 16
+ },
+ "mimi_window": 250,
+ "prefill_len": 200,
+ "s2s": null,
+ "temperature": 0.30000001192092896,
+ "voices": [
+  "Captain Silas Blackwater",
+  "Easton",
+  "Everly",
+  "Fairy Godmother",
+  "Freya",
+  "Grub the Ogre",
+  "Harper",
+  "Hugh",
+  "Maeve",
+  "Master Aldric",
+  "Miles",
+  "Russell",
+  "Toby",
+  "Zoey"
+ ]
+}
