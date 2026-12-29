@@ -1,0 +1,89 @@
+{
+ "files": [
+  {
+   "path": "config.json",
+   "size": 4634,
+   "sha256": "b5d0f88353638370d94035b7d73d7d6577c0554d78f8d7ecfd40490aae39ae85"
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 277967,
+   "sha256": "691a00068fa7b989f2f3e5ae5daa2d1a5bb319f2d5360deafcfb19a8bb6e7936"
+  },
+  {
+   "path": "model.q8.gguf",
+   "size": 64512352,
+   "sha256": "a7d9aad2cd6dc66473f24a08bc6d2939030ef4d751ef82349361fbef3272dbae"
+  },
+  {
+   "path": "voices/Captain Silas Blackwater.safetensors",
+   "size": 256080,
+   "sha256": "6738fcd4a55ab742399aec336c143220ba3707bea525dec6111fdc68ffa5dc00"
+  },
+  {
+   "path": "voices/Easton.safetensors",
+   "size": 256080,
+   "sha256": "0c4f202676fa9d3a145c7f67fe671f119b6843c90987ef501c31d5d7fdae043f"
+  },
+  {
+   "path": "voices/Everly.safetensors",
+   "size": 256080,
+   "sha256": "5e40608feab857153b76bba00973ab303065aae1d005dcf6b8ffafa9ba9f484c"
+  },
+  {
+   "path": "voices/Fairy Godmother.safetensors",
+   "size": 256080,
+   "sha256": "9818c9e58f07e2199ed2984ca9a11252406272e6f4685c2df9dc52bf0495174d"
+  },
+  {
+   "path": "voices/Freya.safetensors",
+   "size": 256080,
+   "sha256": "ee09c8b9489ad7531c0f4edb9f6e829200c1ccb2aeac630683f348bdb81fe00a"
+  },
+  {
+   "path": "voices/Grub the Ogre.safetensors",
+   "size": 256080,
+   "sha256": "312da125e167ea5ef68d73e6711068960940dd838e1ad15307a2b8f288548ca7"
+  },
+  {
+   "path": "voices/Harper.safetensors",
+   "size": 256080,
+   "sha256": "007d6468bcc85bad68590a567d2bc6ab37b14730ba302eba2b0b6152c263ad77"
+  },
+  {
+   "path": "voices/Hugh.safetensors",
+   "size": 256080,
+   "sha256": "ad1a4c6cdc5a1bed165b6aa6e28ce9d1deb1a9e1ab3d4d6b1aa3442292464d2b"
+  },
+  {
+   "path": "voices/Maeve.safetensors",
+   "size": 256080,
+   "sha256": "5cf22b2ee74b2033180bb3fc14af79c58bbc02f0f0fa0db10f70172915c21599"
+  },
+  {
+   "path": "voices/Master Aldric.safetensors",
+   "size": 256080,
+   "sha256": "c5f5cbca031859f1ae560455e512c9c44cba89968e1933e85efac3bc93efca56"
+  },
+  {
+   "path": "voices/Miles.safetensors",
+   "size": 256080,
+   "sha256": "ec7785c2747f7360797cfdfcf440aa06685dc9de7f7c781491ef46647d6be17f"
+  },
+  {
+   "path": "voices/Russell.safetensors",
+   "size": 256080,
+   "sha256": "9477c11856e3be342aef7a95e1ff18c3b20722d51372104e8c61df6fe903e7ca"
+  },
+  {
+   "path": "voices/Toby.safetensors",
+   "size": 256080,
+   "sha256": "e5bf5a2f2b590f5de19894e65d908263799765a9c63aeaf34cf2c25e86938faf"
+  },
+  {
+   "path": "voices/Zoey.safetensors",
+   "size": 256080,
+   "sha256": "6b572207f2de3df786b25053605d4470d183f112477b827da149fadb001cc33d"
+  }
+ ]
+}
