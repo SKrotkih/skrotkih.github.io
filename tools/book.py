@@ -155,6 +155,8 @@ STUDIO_BOOK = [
          "Pick videos and photos in Google Photos and turn them into clips. The app sees only what you pick."),
         ("Your other phone as a second camera", "second-camera", "Film with two phones at once",
          "Record a clip with your phone and show another phone's picture in a small window in the corner."),
+        ("Split a video into clips", "split-video", "Split a finished video into clips",
+         "Turn a video you already made into clips: the app finds the scenes on your phone. Reorder them, add a cover and upload to YouTube."),
     ]),
     ("Edit a clip", "edit-clip", "", [
         ("Edit a clip", "", "Trim a clip on your phone",

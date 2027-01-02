@@ -71,6 +71,7 @@ main.page{padding:0 clamp(0px,2vw,24px)}
 /* home: the opening block, lessons in the teacher's blue or a journey in the streamer's red (.show) */
 .teach{--fill:#1A5FB4;--link:light-dark(#1A5FB4,#8ab8f5);--rule:light-dark(#c5d8ef,#2b4059);grid-area:teach;margin-bottom:32px;padding:clamp(20px,3vw,36px);border-radius:20px;background:light-dark(#e9f1fb,#14202f)}
 .teach.show{--fill:#C8261C;--link:light-dark(#a8231a,#ff9d93);--rule:light-dark(#f0cdc9,#57302c);background:light-dark(#fdefed,#2a1816)}
+.teach.studio{--fill:#3557C9;--link:light-dark(#2f4db3,#a9baf7);--rule:light-dark(#cdd6f4,#2f3a63);background:light-dark(#eef1fc,#161b30)}
 .teach .lead{max-width:64ch}
 /* the arrow to the next opening, in the block's top right corner; the title keeps clear of it */
 .teach{position:relative}.teach h1{padding-right:56px}
